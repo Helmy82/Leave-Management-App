@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b4a"><link rel="manifest" href="manifest.json">
+<title>نظام إدارة الإجازات</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">إ</span><div><b>إدارة الإجازات</b><small>نظام شؤون الموظفين</small></div></div><div id="userbar" class="hidden"><span id="userlabel"></span><button id="logout" class="ghost">خروج</button></div></header>
+<main>
+<section id="login" class="auth card">
+  <div class="auth-icon">إ</div><h1>مرحبًا بك</h1><p>سجّل الدخول إلى حسابك لمتابعة الإجازات</p>
+  <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" placeholder="name@company.com"></label>
+  <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+  <button id="loginBtn" class="primary wide">تسجيل الدخول</button><p id="loginMsg" class="msg"></p>
+  <small class="muted">يتم إنشاء حسابات الموظفين بواسطة مدير النظام فقط.</small>
+</section>
+<section id="app" class="hidden">
+  <nav class="tabs"><button class="tab active" data-tab="dashboard">الرئيسية</button><button class="tab" data-tab="calendar">تقويم الإجازات</button><button class="tab" data-tab="requests">طلبات الإجازات</button><button class="tab admin-only" data-tab="employees">الموظفون والفروع</button><button class="tab admin-only" data-tab="settings">سياسة الإجازات</button><button class="tab" data-tab="history">السجل والتقارير</button></nav>
+  <section id="dashboard" class="panel active">
+    <div class="pagehead"><div><h1>لوحة المتابعة</h1><p>ملخص الإجازات وحالة التشغيل</p></div><button class="primary" id="quickRequest">+ طلب إجازة</button></div>
+    <div class="stats"><article class="stat"><span>إجازات اليوم</span><b id="todayCount">0</b></article><article class="stat"><span>طلبات معلقة</span><b id="pendingCount">0</b></article><article class="stat"><span>إجازات هذا الشهر</span><b id="monthCount">0</b></article><article class="stat"><span>عدد الموظفين</span><b id="employeeCount">0</b></article></div>
+    <div class="grid2"><article class="card"><h3>الإجازات القادمة</h3><div id="upcoming" class="tablewrap"></div></article><article class="card"><h3>ملخص الفروع اليوم</h3><div id="branchSummary"></div></article></div>
+  </section>
+  <section id="calendar" class="panel"><div class="pagehead"><div><h1>تقويم الإجازات</h1><p>عرض إجازات جميع الفروع المعتمدة والمعلقة</p></div><div class="inline"><input id="calMonth" type="month"><select id="calBranch"><option value="">كل الفروع</option></select></div></div><div id="calendarGrid" class="calendar"></div><div class="legend"><span><i class="approved"></i> معتمدة</span><span><i class="pending"></i> معلقة</span></div></section>
+  <section id="requests" class="panel"><div class="pagehead"><div><h1>طلبات الإجازات</h1><p>تقديم الطلبات ومراجعة القرارات</p></div><button class="primary" id="newRequest">+ طلب جديد</button></div><div class="filters"><select id="requestFilter"><option value="all">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">مقبولة</option><option value="rejected">مرفوضة</option></select><select id="requestBranch"><option value="">كل الفروع</option></select></div><div id="requestList" class="tablewrap"></div></section>
+  <section id="employees" class="panel"><div class="pagehead"><div><h1>الموظفون والفروع</h1><p>إدارة بيانات الموظفين والفروع</p></div></div><div class="grid2"><article class="card"><h3>إضافة موظف</h3><form id="employeeForm" class="formgrid"><label>اسم الموظف<input id="empName" required></label><label>البريد الإلكتروني<input id="empEmail" type="email" required></label><label>كلمة مرور مؤقتة<input id="empPass" type="password" minlength="6" required></label><label>الفرع<select id="empBranch" required></select></label><label>المسمى الوظيفي<input id="empTitle"></label><button class="primary" type="submit">إنشاء حساب الموظف</button></form><p id="employeeMsg" class="msg"></p></article><article class="card"><h3>الفروع</h3><form id="branchForm" class="inline"><input id="branchName" placeholder="اسم الفرع" required><button class="primary">إضافة فرع</button></form><div id="branchList"></div></article></div><article class="card"><h3>قائمة الموظفين</h3><div id="employeeList" class="tablewrap"></div></article></section>
+  <section id="settings" class="panel"><div class="pagehead"><div><h1>سياسة الإجازات</h1><p>حدود مستقلة لكل فرع وحد إجمالي للشركة</p></div></div><article class="card"><h3>الحد الأقصى للموظفين في إجازة متزامنة</h3><p class="muted">يُطبّق النظام الحدين معًا: حد الفرع وحد الشركة. لا يمكن اعتماد طلب يتجاوز أيًا منهما.</p><form id="limitsForm" class="formgrid"><label>الحد اليومي للشركة<input id="coDay" type="number" min="0" required></label><label>الحد الأسبوعي للشركة<input id="coWeek" type="number" min="0" required></label><label>الحد الشهري للشركة<input id="coMonth" type="number" min="0" required></label><label>حد 3 شهور للشركة<input id="coQuarter" type="number" min="0" required></label><label>حد 6 شهور للشركة<input id="coHalf" type="number" min="0" required></label><label>الحد السنوي للشركة<input id="coYear" type="number" min="0" required></label><div class="full"><h4>حدود كل فرع</h4><div id="branchLimits"></div></div><button class="primary">حفظ السياسة</button></form><p class="muted">ملاحظة: حدود الأسبوع والشهر والفترات الأطول تُحسب كعدد طلبات الإجازة المتداخلة مع الفترة، مع فحص كل يوم داخل مدة الإجازة. يلزم اعتماد السياسة النهائية قبل التشغيل الرسمي.</p></article></section>
+  <section id="history" class="panel"><div class="pagehead"><div><h1>السجل والتقارير</h1><p>سجل الطلبات وقرارات المدير</p></div><div class="inline"><select id="reportPeriod"><option value="month">شهري</option><option value="quarter">ربع سنوي</option><option value="half">نصف سنوي</option><option value="year">سنوي</option></select><button class="secondary" id="exportCsv">تصدير CSV</button></div></div><div id="historyList" class="tablewrap"></div></section>
+</section>
+</main>
+<div id="requestModal" class="modal hidden"><div class="modalbox"><button class="close" id="closeModal">×</button><h2>طلب إجازة</h2><form id="requestForm" class="formgrid"><label id="managerTarget" class="full hidden">تسجيل الإجازة للموظف<select id="targetEmployee"></select></label><label>نوع الإجازة<select id="leaveType"><option>اعتيادية</option><option>عارضة</option><option>مرضية</option><option>بدون أجر</option><option>أخرى</option></select></label><label>تاريخ البداية<input id="startDate" type="date" required></label><label>تاريخ النهاية<input id="endDate" type="date" required></label><label class="full">ملاحظات أو سبب الإجازة<textarea id="reason" rows="3"></textarea></label><div class="full availability" id="availability"></div><button class="primary">إرسال الطلب</button></form></div></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>

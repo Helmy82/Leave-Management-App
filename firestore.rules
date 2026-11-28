@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return signedIn() && userDoc().role == 'admin'; }
+    function isActive() { return signedIn() && userDoc().active == true; }
+    match /users/{uid} {
+      allow read: if isActive() && (isAdmin() || uid == request.auth.uid || resource.data.active == true);
+      allow create, update, delete: if isAdmin();
+    }
+    match /branches/{id} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+    match /requests/{id} {
+      allow read: if isActive() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isActive() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.branchId == userDoc().branchId
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+  }
+}
