@@ -33,8 +33,36 @@ function renderAll(){
  $("todayCount").textContent=requests.filter(x=>x.status==="approved"&&x.startDate<=today()&&x.endDate>=today()).length;
  const m=today().slice(0,7);$("monthCount").textContent=requests.filter(x=>x.status==="approved"&&x.startDate.slice(0,7)===m).length;
  const upcoming=requests.filter(x=>x.status==="approved"&&x.endDate>=today()).sort((a,b)=>a.startDate.localeCompare(b.startDate)).slice(0,7);
- $("upcoming").innerHTML=table(["الموظف","الفرع","من","إلى"],upcoming.map(x=>[esc(x.ownerName),esc(x.branchName),fmt(x.startDate),fmt(x.endDate)]));
- $("branchSummary").innerHTML=branches.map(b=>{let n=requests.filter(x=>x.status==="approved"&&x.branchId===b.id&&x.startDate<=today()&&x.endDate>=today()).length;return `<div class="branchrow"><span>${esc(b.name)}</span><b>${n} في إجازة اليوم</b></div>`}).join("");
+ $("upcoming").innerHTML = upcoming.length
+    ? `<div class="upcoming-list">
+        ${upcoming.map(x => `
+          <div class="upcoming-item">
+            <div class="upcoming-person">
+              <b>${esc(x.ownerName)}</b>
+              <span>${esc(x.branchName)}</span>
+            </div>
+            <div class="upcoming-dates">
+              <span><i>من</i> ${fmt(x.startDate)}</span>
+              <span><i>إلى</i> ${fmt(x.endDate)}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>`
+    : '<p class="muted">لا توجد إجازات قادمة</p>';
+ $("branchSummary").innerHTML = branches.length
+    ? branches.map(b => {
+        const n = requests.filter(x =>
+          x.status === "approved" &&
+          x.branchId === b.id &&
+          x.startDate <= today() &&
+          x.endDate >= today()
+        ).length;
+        return `<div class="branch-card">
+          <span class="branch-name">${esc(b.name)}</span>
+          <span class="branch-count">${n} في إجازة اليوم</span>
+        </div>`;
+      }).join("")
+    : '<p class="muted">لا توجد فروع مضافة</p>';
  fillBranches();renderRequests();renderEmployees();renderCalendar();renderHistory();renderLimits();
 }
 function table(headers,rows){if(!rows.length)return '<p class="muted">لا توجد بيانات لعرضها</p>';return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??""}</td>`).join("")}</tr>`).join("")}</tbody></table>`}

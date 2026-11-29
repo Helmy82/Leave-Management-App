@@ -116,10 +116,157 @@ button {
     padding: 7px 5px;
   }
 }
-body {
-  background: #e8f1f8 !important;
+
+
+/* تحسين لوحة المتابعة وعرضها على الموبايل */
+#dashboard,
+#dashboard .grid2,
+#dashboard .grid2 > .card,
+#upcoming,
+#branchSummary {
+  min-width: 0;
+  max-width: 100%;
 }
 
-.card {
-  border: 3px solid red !important;
+#dashboard .grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upcoming-item {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.upcoming-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.upcoming-person b {
+  min-width: 0;
+  color: var(--navy);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.upcoming-person span {
+  flex-shrink: 0;
+  color: var(--muted);
+  background: #edf3f8;
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 10px;
+}
+
+.upcoming-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.upcoming-dates i {
+  color: var(--blue);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.branch-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 11px;
+  margin-bottom: 7px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+.branch-name {
+  min-width: 0;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.branch-count {
+  flex-shrink: 0;
+  color: #087f7a;
+  background: #e7f5f4;
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+  #dashboard .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 8px;
+    margin: 12px auto;
+  }
+
+  #dashboard .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  #dashboard .grid2 > .card {
+    width: 100%;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  #dashboard .card h3 {
+    font-size: 14px;
+  }
+
+  .upcoming-item {
+    padding: 9px;
+  }
+
+  .upcoming-person b {
+    font-size: 12px;
+  }
+
+  .upcoming-dates {
+    font-size: 10px;
+  }
+
+  .branch-card {
+    padding: 9px;
+  }
 }
