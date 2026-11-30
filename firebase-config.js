@@ -10,4 +10,4 @@ window.LEAVE_FIREBASE_CONFIG = {
 };
 
 /* سيتم وضع UID المدير بعد إنشاء حسابه */
-window.LEAVE_ADMIN_UID = "PUT_ADMIN_UID_HERE";
+window.LEAVE_ADMIN_UID = "7F8O3GEfg7dBRURVILlCFWLNPLB2";
