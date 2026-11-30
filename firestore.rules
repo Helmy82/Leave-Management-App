@@ -2,27 +2,54 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
-    function isAdmin() { return signedIn() && userDoc().role == 'admin'; }
-    function isActive() { return signedIn() && userDoc().active == true; }
+    function admin() { return signedIn() && request.auth.uid == 'PUT_ADMIN_UID_HERE'; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function employee() { return signedIn() && userDoc().data.role == 'employee'
+      && get(/databases/$(database)/documents/staff/$(userDoc().data.employeeId)).data.status != 'غير نشط'; }
+    function myEmployeeId() { return userDoc().data.employeeId; }
+
     match /users/{uid} {
-      allow read: if isActive() && (isAdmin() || uid == request.auth.uid || resource.data.active == true);
-      allow create, update, delete: if isAdmin();
+      allow read: if admin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['employeeId','role','email','inviteCode'])
+        && request.resource.data.role == 'employee'
+        && existsAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode))
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.used == true
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.claimedBy == uid
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.employeeId == request.resource.data.employeeId
+        && (getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.email == '' || getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.email == request.resource.data.email);
+      allow update, delete: if admin();
     }
-    match /branches/{id} {
-      allow read: if isActive();
-      allow write: if isAdmin();
+
+    match /invites/{code} {
+      allow get: if admin() || (signedIn() && resource.data.used == false);
+      allow list: if admin();
+      allow create, delete: if admin();
+      allow update: if admin() || (signedIn() && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.claimedBy == request.auth.uid
+        && request.resource.data.employeeId == resource.data.employeeId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used','claimedBy','claimedAt']));
     }
+
+    match /staff/{id} {
+      allow read: if admin() || (employee() && id == myEmployeeId());
+      allow create, update, delete: if admin();
+    }
+    match /branches/{id} { allow read: if admin() || employee(); allow write: if admin(); }
     match /requests/{id} {
-      allow read: if isActive() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
-      allow create: if isActive() && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.branchId == userDoc().branchId
-        && request.resource.data.status == 'pending';
-      allow update, delete: if isAdmin();
+      allow read: if admin() || (employee() && resource.data.staffId == myEmployeeId());
+      allow create: if employee() && request.resource.data.staffId == myEmployeeId()
+        && request.resource.data.status == 'معلق'
+        && request.resource.data.keys().hasOnly(['staffId','employeeName','branchId','branchName','type','from','to','days','note','status','createdAt']);
+      allow update, delete: if admin();
     }
-    match /settings/{id} {
-      allow read: if isActive();
-      allow write: if isAdmin();
+    match /calendar/{id} {
+      allow read: if admin() || employee();
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['requestId','staffId','employeeName','branchName','type','from','to']);
+      allow delete: if admin();
     }
+    match /settings/{id} { allow read: if admin() || employee(); allow write: if admin(); }
+    match /audit/{id} { allow read, write: if admin(); }
   }
 }
