@@ -59,7 +59,7 @@ service cloud.firestore {
     }
 
     match /calendar/{id} {
-      allow read: if admin() || (employee() && resource.data.staffId == myEmployeeId());
+      allow read: if admin() || employee();
       allow create, update: if admin()
         && request.resource.data.keys().hasOnly([
           'requestId','staffId','employeeName','branchName','type','from','to'
