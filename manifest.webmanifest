@@ -5,8 +5,8 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f7fb",
-  "theme_color": "#17324f",
+  "background_color": "#0b4fc4",
+  "theme_color": "#0b4fc4",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -21,7 +21,7 @@
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
