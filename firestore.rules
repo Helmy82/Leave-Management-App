@@ -21,7 +21,13 @@ service cloud.firestore {
     match /users/{uid} {
       allow get: if admin() || (signedIn() && request.auth.uid == uid);
       allow list: if admin();
-      allow create, delete: if admin();
+      allow create: if admin() || (signedIn()
+        && request.resource.data.role == 'employee'
+        && request.resource.data.inviteCode is string
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.claimedBy == request.auth.uid
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.employeeId == request.resource.data.employeeId
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.employeeNo == request.resource.data.employeeNo);
+      allow delete: if admin();
       allow update: if admin()
         || (signedIn() && request.auth.uid == uid
             && resource.data.mustChangePassword == true
@@ -42,18 +48,18 @@ service cloud.firestore {
 
     match /requests/{id} {
       allow read: if admin() || (employee() && resource.data.staffId == myEmployeeId());
-      allow create: if employee()
+      allow create: if admin() || (employee()
         && request.resource.data.staffId == myEmployeeId()
         && request.resource.data.status == 'معلق'
         && request.resource.data.keys().hasOnly([
           'staffId','employeeName','branchId','branchName','type',
           'from','to','days','note','status','createdAt'
-        ]);
+        ]));
       allow update, delete: if admin();
     }
 
     match /calendar/{id} {
-      allow read: if admin() || employee();
+      allow read: if admin() || (employee() && resource.data.staffId == myEmployeeId());
       allow create, update: if admin()
         && request.resource.data.keys().hasOnly([
           'requestId','staffId','employeeName','branchName','type','from','to'
@@ -67,7 +73,20 @@ service cloud.firestore {
     }
 
     match /audit/{id} { allow read, write: if admin(); }
-    match /invites/{id} { allow read, write: if false; }
+    match /invites/{id} {
+      // Activation codes are high-entropy, one-time tokens. Employees may fetch
+      // only a known document ID; listing and creation remain administrator-only.
+      allow get: if admin() || signedIn();
+      allow list, create, delete: if admin();
+      allow update: if admin() || (signedIn()
+        && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.claimedBy == request.auth.uid
+        && request.resource.data.employeeId == resource.data.employeeId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used','claimedBy','claimedAt'])
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.employeeId == resource.data.employeeId
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.employeeNo == resource.data.employeeNo);
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }
