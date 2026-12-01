@@ -1,12 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() {
-      return request.auth != null;
-    }
-    function admin() {
-      return signedIn() && request.auth.uid == '7F8O3GEfg7dBRURVILlCFWLNPLB2';
-    }
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.uid == '7F8O3GEfg7dBRURVILlCFWLNPLB2'; }
     function userExists() {
       return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
     }
@@ -20,9 +16,7 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/staff/$(userData().employeeId))
         && get(/databases/$(database)/documents/staff/$(userData().employeeId)).data.status != 'غير نشط';
     }
-    function myEmployeeId() {
-      return userData().employeeId;
-    }
+    function myEmployeeId() { return userData().employeeId; }
 
     match /users/{uid} {
       allow get: if admin() || (signedIn() && request.auth.uid == uid);
@@ -72,18 +66,8 @@ service cloud.firestore {
       allow write: if admin();
     }
 
-    match /audit/{id} {
-      allow read, write: if admin();
-    }
-
-    // دعوات التفعيل القديمة لم تعد مستخدمة في هذا الإصدار.
-    match /invites/{id} {
-      allow read, write: if false;
-    }
-
-    // منع الوصول إلى أي مجموعات غير معرفة صراحةً.
-    match /{document=**} {
-      allow read, write: if false;
-    }
+    match /audit/{id} { allow read, write: if admin(); }
+    match /invites/{id} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
   }
 }
