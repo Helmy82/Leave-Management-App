@@ -75,6 +75,33 @@ main{max-width:640px;margin:10px auto;padding:0 10px}
 #homePage .home-admin-info{display:block}
 .home-admin-info b{color:var(--navy)}
 
+
+/* تحسين بصري خاص بصفحة الموظفين فقط */
+#page-staff .panel{box-shadow:0 7px 22px rgba(32,62,94,.09),0 2px 5px rgba(32,62,94,.04);border-color:#dce6ef}
+#page-staff .panel h2{display:flex;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid #edf1f5}
+#page-staff .panel h2:before{content:"";width:5px;height:19px;border-radius:8px;background:linear-gradient(180deg,#159b8a,#3478a8);display:inline-block}
+#page-staff #staffForm{background:linear-gradient(135deg,#fbfdff,#f5f9fc);border:1px solid #e5edf4;border-radius:13px;padding:12px;box-shadow:inset 0 1px 0 #fff}
+#page-staff .field input,#page-staff .field select{border:1px solid #d5e0ea;border-radius:11px;background:#fff;box-shadow:0 2px 5px rgba(32,62,94,.045);transition:border-color .18s,box-shadow .18s,transform .18s}
+#page-staff .field input:focus,#page-staff .field select:focus{border-color:#159b8a;box-shadow:0 0 0 3px rgba(21,155,138,.12),0 4px 10px rgba(32,62,94,.08);outline:none}
+#page-staff #staffTable .list{gap:10px}
+#page-staff #staffTable .item{position:relative;overflow:hidden;background:linear-gradient(115deg,#fff 0%,#fbfdff 100%);border:1px solid #dfe8f0;border-radius:15px;padding:12px 13px;gap:9px;box-shadow:0 4px 12px rgba(32,62,94,.065),0 1px 3px rgba(32,62,94,.04);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#page-staff #staffTable .item:before{content:"";position:absolute;right:0;top:10px;bottom:10px;width:4px;border-radius:5px 0 0 5px;background:linear-gradient(180deg,#159b8a,#65b6d1)}
+#page-staff #staffTable .item:hover{transform:translateY(-2px);border-color:#c6d8e7;box-shadow:0 9px 20px rgba(32,62,94,.11)}
+#page-staff #staffTable .item-head{padding-right:5px}
+#page-staff #staffTable .item-head b{font-size:14px;font-weight:800;color:#173b5c;line-height:1.6}
+#page-staff #staffTable .item-head .tag{padding:5px 10px;border:1px solid transparent;box-shadow:0 2px 5px rgba(32,62,94,.06)}
+#page-staff #staffTable .item-head .tag.green{border-color:#ccebdc}
+#page-staff #staffTable .item-head .tag.yellow{border-color:#f2e2b9}
+#page-staff #staffTable .item-head .tag.red{border-color:#f2cfd2}
+#page-staff #staffTable .item-meta{gap:7px}
+#page-staff #staffTable .item-meta span{background:#f1f6fa;border:1px solid #e3ebf2;border-radius:8px;padding:5px 9px;font-size:10.5px;color:#4d647a;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+#page-staff #staffTable .actions{padding-top:2px;gap:7px}
+#page-staff #staffTable .item .btn{border-radius:9px;padding:7px 11px;box-shadow:0 3px 7px rgba(32,62,94,.10);transition:transform .15s,box-shadow .15s}
+#page-staff #staffTable .item .btn:hover{transform:translateY(-1px);box-shadow:0 5px 11px rgba(32,62,94,.15)}
+#page-staff #staffTable .item .btn.teal{box-shadow:0 3px 8px rgba(21,155,138,.2)}
+#page-staff #staffTable .item .btn.red{background:#fff1f1;border:1px solid #f5dada}
+#page-staff #staffTable .item .btn.gold{background:#fff8e8;border:1px solid #f2e5c6}
+@media(max-width:480px){#page-staff #staffTable .item{padding:11px 10px}#page-staff #staffTable .item-head{align-items:flex-start}#page-staff #staffTable .item-head b{font-size:13px}#page-staff #staffTable .item-meta span{font-size:10px}}
 </style>
 </head>
 <body>
@@ -89,13 +116,7 @@ main{max-width:640px;margin:10px auto;padding:0 10px}
 <div id="appView" class="hidden">
  <div class="topbar"><div class="topbar-info"><span class="tag blue" id="roleTag">حساب</span> <b id="whoLabel"></b><div class="muted" id="branchLabel"></div></div><div class="actions"><button class="btn hidden" id="homeBtn">⌂ الرئيسية</button><button class="btn red" id="logoutBtn">خروج</button></div></div>
  <section id="homePage"><div class="tiles" id="homeTiles"></div><div class="statsrow" id="statsGrid"></div><div class="panel"><h2>إجازات الأسبوع (الأحد – الخميس)</h2><div class="weeknav"><button class="btn" id="weekPrev">‹ السابق</button><b id="weekTitle"></b><button class="btn" id="weekNext">التالي ›</button></div><div class="weeklist" id="weekSummary"></div></div><div id="homeAdminInfo" class="home-admin-info"></div></section>
- <section id="page-staff" class="hidden"><div class="panel"><h2>إضافة / تعديل موظف</h2><form id="staffForm"><input type="hidden" id="staffId"><div class="grid"><div class="field"><label>اسم الموظف</label><input id="staffName" required></div><div class="field"><label>الرقم الوظيفي</label><input id="staffNo" required></div><div class="field"><label>الدرجة الوظيفية</label><input id="staffJob"></div><div class="field"><label>الفرع</label><select id="staffBranch" required></select></div></div><div class="actions"><button class="btn teal">حفظ بيانات الموظف</button><button class="btn" type="button" id="staffCancel">إلغاء</button></div></form><div class="hint">بعد الحفظ اضغط «كود تفعيل» من قائمة الموظفين وأرسله للموظف. الكود من مدير النظام فقط ويُستخدم مرة واحدة.</div></div>
-<div class="panel"><h2>استيراد الموظفين دفعة واحدة من Excel</h2>
-<p class="muted">ارفع ملف Excel الذي يحتوي على الأعمدة: الرقم الوظيفي، اسم الموظف، الفرع، الدرجة الوظيفية. سيتم إنشاء بيانات الموظفين والفروع غير الموجودة، وإصدار كود تفعيل مستقل لكل موظف جديد.</p>
-<div class="actions"><input id="staffExcelFile" type="file" accept=".xlsx,.xls,.csv"><button class="btn teal" type="button" id="importStaffBtn">استيراد الموظفين وإصدار الأكواد</button></div>
-<div class="statusline" id="importStaffStatus"></div>
-</div>
-<div class="panel"><h2>قائمة الموظفين</h2><div class="tablewrap" id="staffTable"></div></div></section>
+ <section id="page-staff" class="hidden"><div class="panel"><h2>إضافة / تعديل موظف</h2><form id="staffForm"><input type="hidden" id="staffId"><div class="grid"><div class="field"><label>اسم الموظف</label><input id="staffName" required></div><div class="field"><label>الرقم الوظيفي</label><input id="staffNo" required></div><div class="field"><label>الدرجة الوظيفية</label><input id="staffJob"></div><div class="field"><label>الفرع</label><select id="staffBranch" required></select></div></div><div class="actions"><button class="btn teal">حفظ بيانات الموظف</button><button class="btn" type="button" id="staffCancel">إلغاء</button></div></form><div class="hint">بعد الحفظ اضغط «كود تفعيل» من قائمة الموظفين وأرسله للموظف. الكود من مدير النظام فقط ويُستخدم مرة واحدة.</div></div><div class="panel"><h2>قائمة الموظفين</h2><div class="tablewrap" id="staffTable"></div></div></section>
  <section id="page-branches" class="hidden"><div class="panel"><h2>إضافة / تعديل فرع</h2><form id="branchForm"><input type="hidden" id="branchId"><div class="grid"><div class="field"><label>اسم الفرع</label><input id="branchName" required></div><div class="field"><label>الحد الأسبوعي للفرع</label><input id="branchLimit" type="number" min="0" value="2"></div></div><div class="actions"><button class="btn teal">حفظ الفرع</button><button class="btn" type="button" id="branchCancel">إلغاء</button></div></form></div><div class="panel"><h2>الفروع المسجلة</h2><div class="tablewrap" id="branchTable"></div></div></section>
  <section id="page-requests" class="hidden"><div class="panel"><h2>تسجيل إجازة لموظف بواسطة المدير</h2><form id="adminLeaveForm"><div class="grid"><div class="field"><label>الموظف</label><select id="adminLeaveEmployee" required></select></div><div class="field"><label>نوع الإجازة</label><select id="adminLeaveType" required></select></div><div class="field"><label>من تاريخ</label><input id="adminLeaveFrom" type="date" required></div><div class="field"><label>إلى تاريخ</label><input id="adminLeaveTo" type="date" required></div></div><div class="field"><label>ملاحظات المدير</label><textarea id="adminLeaveNote"></textarea></div><button class="btn teal" type="submit">تسجيل الإجازة واعتمادها</button><div id="adminLeaveMessage" class="statusline"></div></form></div><div class="panel"><h2>طلبات الإجازات</h2><div class="tablewrap" id="requestsTable"></div></div></section>
  <section id="page-policies" class="hidden"><div class="panel"><h2>الحدود الأسبوعية وأنواع الإجازات</h2><div class="hint">أسبوع العمل ثابت من الأحد إلى الخميس، والجمعة والسبت لا تُحسب.</div><div class="grid"><div class="field"><label>الحد الأسبوعي العام</label><input id="globalLimit" type="number" min="0"></div><div class="field"><label>بداية التحذير الأصفر (% من الحد)</label><input id="yellowPercent" type="number" min="1" max="100"></div></div><div class="field"><label>أنواع الإجازات، افصل بينها بفاصلة</label><input id="typesInput"></div><button class="btn teal" id="savePolicy">حفظ الإعدادات</button></div></section>
@@ -112,7 +133,6 @@ main{max-width:640px;margin:10px auto;padding:0 10px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -173,45 +193,6 @@ let registering=false;
 $('registerBtn').onclick=async()=>{let code=$('inviteCode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),employeeNo=normNo($('regEmployeeNo').value),pass=$('regPassword').value;if(!code||!employeeNo||pass.length<8){msg('أدخل الرقم الوظيفي وكود التفعيل وكلمة مرور لا تقل عن 8 أحرف.');return}let email;try{email=employeeLoginEmail(employeeNo)}catch(e){msg(e.message);return}let cred;registering=true;try{msg('جارٍ إنشاء الحساب والتحقق من كود التفعيل...');cred=await auth.createUserWithEmailAndPassword(email,pass);let inv=await db.collection('invites').doc(code).get();if(!inv.exists||inv.data().used)throw new Error('كود التفعيل غير صحيح أو تم استخدامه.');if(String(inv.data().employeeNo||'').trim()!==employeeNo)throw new Error('الرقم الوظيفي لا يطابق كود التفعيل. اطلب كودًا جديدًا من المسؤول إذا كان الكود قديمًا.');await db.runTransaction(async tx=>{let ref=db.collection('invites').doc(code),fresh=await tx.get(ref);if(!fresh.exists||fresh.data().used)throw new Error('تم استخدام الكود بالفعل.');if(String(fresh.data().employeeNo||'').trim()!==employeeNo)throw new Error('الرقم الوظيفي لا يطابق كود التفعيل.');tx.update(ref,{used:true,claimedBy:cred.user.uid,claimedAt:firebase.firestore.FieldValue.serverTimestamp()});tx.set(db.collection('users').doc(cred.user.uid),{employeeId:fresh.data().employeeId,employeeNo,role:'employee',email,inviteCode:code,active:true})});await startSession(cred.user);registering=false}catch(e){console.error('register',e);registering=false;if(cred){try{await cred.user.delete()}catch{}try{await auth.signOut()}catch{}}msg(firebaseError(e))}};
 function firebaseError(e){let c=e?.code||'',m=e?.message||'حدث خطأ غير متوقع';if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')return'الرقم الوظيفي أو كلمة المرور غير صحيحة.';if(c==='auth/email-already-in-use')return'هذا الرقم الوظيفي له حساب مفعل بالفعل. ارجع لصفحة الدخول وسجّل دخولك.';if(c==='auth/weak-password')return'كلمة المرور ضعيفة (8 أحرف على الأقل).';if(c==='auth/operation-not-allowed')return'الدخول بالبريد وكلمة المرور غير مفعل في Firebase Authentication.';if(c==='auth/network-request-failed')return'تعذر الاتصال بالإنترنت.';if(c==='auth/too-many-requests')return'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.';if(c==='permission-denied'||/insufficient permissions/i.test(m))return'رفض Firestore الصلاحية. تأكد من نشر ملف firestore.rules الجديد في Firebase.';return m+(c?` (${c})`:'')}
 $('showRegister').onclick=()=>{$('loginPane').classList.add('hidden');$('registerPane').classList.remove('hidden');msg('')};$('showLogin').onclick=()=>{$('registerPane').classList.add('hidden');$('loginPane').classList.remove('hidden');msg('')};$('logoutBtn').onclick=()=>auth.signOut();$('homeBtn').onclick=()=>go('home');$('weekPrev').onclick=()=>{state.week=plusDays(state.week,-7);renderWeekSummary()};$('weekNext').onclick=()=>{state.week=plusDays(state.week,7);renderWeekSummary()};$('calPrev').onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()-calSpan,1,12);renderCalendar()};$('calNext').onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()+calSpan,1,12);renderCalendar()};document.querySelectorAll('#rangeBar [data-span]').forEach(b=>b.onclick=()=>{calSpan=Number(b.dataset.span);renderCalendar()});$('modalClose').onclick=()=>$('dayModal').classList.add('hidden');$('dayModal').onclick=e=>{if(e.target===$('dayModal'))$('dayModal').classList.add('hidden')};
-
-function makeInviteCode(){return Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}
-function downloadInviteCsv(rows){let csv='\uFEFF'+[['اسم الموظف','الرقم الوظيفي','الفرع','الدرجة الوظيفية','كود التفعيل'] ,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='اكواد_تفعيل_الموظفين.csv';a.click();URL.revokeObjectURL(a.href)}
-$('importStaffBtn').onclick=async()=>{
- const file=$('staffExcelFile').files[0],status=$('importStaffStatus');
- if(!file){status.textContent='اختر ملف Excel أولًا.';return}
- if(!isAdmin()){status.textContent='هذه العملية متاحة لمدير النظام فقط.';return}
- if(!window.XLSX){status.textContent='تعذر تحميل قارئ Excel. تحقق من اتصال الإنترنت ثم أعد المحاولة.';return}
- const btn=$('importStaffBtn');btn.disabled=true;status.textContent='جارٍ قراءة الملف والتحقق من البيانات...';
- try{
-  const data=await file.arrayBuffer(),book=XLSX.read(data,{type:'array'}),sheet=book.Sheets[book.SheetNames[0]],raw=XLSX.utils.sheet_to_json(sheet,{defval:'',raw:false});
-  if(!raw.length)throw new Error('الملف لا يحتوي على بيانات.');
-  const keyMap={no:['الرقم الوظيفي','رقم الموظف','employee no','employee number'],name:['اسم الموظف','الاسم','employee name','name'],branch:['الفرع','اسم الفرع','branch'],job:['الدرجة الوظيفية','الدرجة','المسمى الوظيفي','job title','grade']};
-  const normKey=x=>String(x??'').trim().toLowerCase().replace(/\s+/g,' ');
-  const columns={};for(const k of Object.keys(keyMap)){columns[k]=Object.keys(raw[0]).find(h=>keyMap[k].some(a=>normKey(h)===normKey(a)))}
-  if(!columns.no||!columns.name||!columns.branch)throw new Error('تأكد من وجود أعمدة الرقم الوظيفي واسم الموظف والفرع بالعناوين المذكورة.');
-  const clean=raw.map(r=>({no:normNo(r[columns.no]),name:String(r[columns.name]??'').trim(),branch:String(r[columns.branch]??'').trim(),job:columns.job?String(r[columns.job]??'').trim():''})).filter(x=>x.no||x.name||x.branch);
-  const invalid=clean.filter(x=>!x.no||!x.name||!x.branch);
-  if(invalid.length)throw new Error(`يوجد ${invalid.length} صف به رقم وظيفي أو اسم أو فرع ناقص.`);
-  const seen=new Set();for(const x of clean){if(seen.has(x.no))throw new Error(`الرقم الوظيفي ${x.no} مكرر داخل الملف.`);seen.add(x.no);if(!/^[A-Za-z0-9_-]{1,30}$/.test(x.no))throw new Error(`الرقم الوظيفي ${x.no} لا يصلح لتسجيل الدخول؛ استخدم أرقامًا أو حروفًا إنجليزية.`)}
-  const existing=new Set(state.staff.map(x=>normNo(x.no))),newRows=clean.filter(x=>!existing.has(x.no));
-  if(!newRows.length){status.textContent='كل الموظفين موجودون بالفعل. لم يتم إجراء أي تغيير.';return}
-  const branchByName=new Map(state.branches.map(b=>[String(b.name).trim(),b.id]));
-  const batch=db.batch(),inviteRows=[];
-  for(const x of newRows){
-   let branchId=branchByName.get(x.branch);
-   if(!branchId){let ref=db.collection('branches').doc();branchId=ref.id;batch.set(ref,{name:x.branch,limit:2,createdAt:firebase.firestore.FieldValue.serverTimestamp()});branchByName.set(x.branch,branchId)}
-   const staffRef=db.collection('staff').doc(),code=makeInviteCode();
-   batch.set(staffRef,{name:x.name,no:x.no,job:x.job,branchId,status:'نشط',uid:null});
-   batch.set(db.collection('invites').doc(code),{employeeId:staffRef.id,employeeNo:x.no,email:'',used:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-   inviteRows.push([x.name,x.no,x.branch,x.job,code]);
-  }
-  await batch.commit();downloadInviteCsv(inviteRows);
-  status.textContent=`تم استيراد ${newRows.length} موظفًا وإصدار ${inviteRows.length} كود تفعيل. تم تنزيل ملف الأكواد. الموظفون الموجودون مسبقًا تم تجاوزهم دون تكرار.`;
-  $('staffExcelFile').value='';
- }catch(err){console.error('bulk staff import',err);status.textContent='تعذر الاستيراد: '+(err.message||err)}
- finally{btn.disabled=false}
-};
-
 $('staffForm').onsubmit=async e=>{e.preventDefault();let id=$('staffId').value||db.collection('staff').doc().id,old=state.staff.find(s=>s.id===id);let data={name:$('staffName').value.trim(),no:normNo($('staffNo').value),job:$('staffJob').value.trim(),branchId:$('staffBranch').value};if(!old){data.status='نشط';data.uid=null}await db.collection('staff').doc(id).set(data,{merge:true});e.target.reset();$('staffId').value=''};$('staffCancel').onclick=()=>$('staffForm').reset();
 $('branchForm').onsubmit=async e=>{e.preventDefault();let id=$('branchId').value||db.collection('branches').doc().id;await db.collection('branches').doc(id).set({name:$('branchName').value.trim(),limit:+$('branchLimit').value});e.target.reset();$('branchId').value=''};$('branchCancel').onclick=()=>$('branchForm').reset();
 $('savePolicy').onclick=async()=>{let settings={global:+$('globalLimit').value,yellow:+$('yellowPercent').value,types:$('typesInput').value.split(',').map(x=>x.trim()).filter(Boolean)};await db.collection('settings').doc('main').set(settings);alert('تم حفظ الإعدادات.')};
