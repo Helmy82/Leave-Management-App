@@ -418,3 +418,120 @@ button:focus-visible {
   #auditList .audit > b { font-size: 13px; }
   #auditList .audit .muted { font-size: 11px; }
 }
+
+
+/* صفحة تقديم طلب الإجازة: حقول رأسية وبطاقات مريحة بصرياً */
+#page-newrequest > .panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e2eaf2;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 7px 20px rgba(23, 50, 79, .10), 0 2px 5px rgba(23, 50, 79, .05);
+}
+#page-newrequest > .panel > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -1px -1px 20px;
+  padding: 15px 18px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(110deg, #087f86 0%, #159e9a 52%, #3cabb2 100%);
+  box-shadow: 0 5px 13px rgba(8, 127, 134, .22);
+}
+#page-newrequest > .panel > h2::before {
+  content: "✦";
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: #087f86;
+  background: rgba(255,255,255,.94);
+  font-size: 17px;
+}
+#page-newrequest #requestForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+#page-newrequest #requestForm > .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+#page-newrequest #requestForm .field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 7px;
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid #e3ebf2;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #ffffff 0%, #f7fafc 100%);
+  box-shadow: 0 4px 11px rgba(23, 50, 79, .075), 0 1px 3px rgba(23, 50, 79, .04);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+#page-newrequest #requestForm .field:focus-within {
+  border-color: #83c9c7;
+  box-shadow: 0 6px 15px rgba(8, 127, 134, .13), 0 0 0 3px rgba(21, 158, 154, .08);
+}
+#page-newrequest #requestForm label {
+  margin: 0;
+  color: #29465f;
+  font-size: 13px;
+  font-weight: 700;
+}
+#page-newrequest #requestForm input,
+#page-newrequest #requestForm select,
+#page-newrequest #requestForm textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 43px;
+  border: 1px solid #dce6ee;
+  border-radius: 9px;
+  background: #fff;
+  color: #20384f;
+  box-shadow: inset 0 1px 2px rgba(23, 50, 79, .035);
+}
+#page-newrequest #requestForm textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+#page-newrequest #requestForm input:focus,
+#page-newrequest #requestForm select:focus,
+#page-newrequest #requestForm textarea:focus {
+  outline: none;
+  border-color: #159e9a;
+  box-shadow: 0 0 0 3px rgba(21, 158, 154, .12);
+}
+#page-newrequest #requestForm > button {
+  align-self: stretch;
+  min-height: 47px;
+  margin-top: 2px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 13px rgba(8, 127, 134, .22), 0 2px 4px rgba(23, 50, 79, .08);
+}
+#page-newrequest #requestMessage {
+  max-width: 760px;
+  margin: 12px auto 0;
+  padding: 0 3px;
+}
+@media (max-width: 520px) {
+  #page-newrequest > .panel { padding: 12px; border-radius: 14px; }
+  #page-newrequest > .panel > h2 { margin-bottom: 15px; padding: 12px 13px; font-size: 16px; }
+  #page-newrequest #requestForm { gap: 11px; }
+  #page-newrequest #requestForm > .grid { gap: 10px; }
+  #page-newrequest #requestForm .field { padding: 11px 12px; }
+  #page-newrequest #requestForm label { font-size: 12px; }
+  #page-newrequest #requestForm input,
+  #page-newrequest #requestForm select,
+  #page-newrequest #requestForm textarea { min-height: 41px; font-size: 13px; }
+}
