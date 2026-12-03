@@ -264,7 +264,50 @@ $('staffForm').onsubmit=async e=>{e.preventDefault();let id=$('staffId').value||
 $('branchForm').onsubmit=async e=>{e.preventDefault();let id=$('branchId').value||db.collection('branches').doc().id;await db.collection('branches').doc(id).set({name:$('branchName').value.trim(),limit:+$('branchLimit').value});e.target.reset();$('branchId').value=''};$('branchCancel').onclick=()=>$('branchForm').reset();
 $('savePolicy').onclick=async()=>{let settings={global:+$('globalLimit').value,yellow:+$('yellowPercent').value,types:$('typesInput').value.split(',').map(x=>x.trim()).filter(Boolean)};await db.collection('settings').doc('main').set(settings);alert('تم حفظ الإعدادات.')};
 $('adminLeaveForm').onsubmit=async e=>{e.preventDefault();let staffId=$('adminLeaveEmployee').value,emp=state.staff.find(x=>x.id===staffId),from=$('adminLeaveFrom').value,to=$('adminLeaveTo').value,type=$('adminLeaveType').value,note=$('adminLeaveNote').value.trim();if(!emp||!from||!to||to<from){$('adminLeaveMessage').textContent='راجع الموظف وتواريخ الإجازة.';return}let days=workDays(from,to),available=Number(emp.balances?.[type]??0);if(days<1){$('adminLeaveMessage').textContent=NO_WORKDAYS;return}if(emp.balances?.[type]!==undefined&&available<days&&!confirm(`الرصيد المتاح ${available} يوم، والإجازة ${days} يوم. هل تريد الاستمرار؟`))return;let reqRef=db.collection('requests').doc(),staffRef=db.collection('staff').doc(staffId);try{await db.runTransaction(async tx=>{let ss=await tx.get(staffRef),calSnap=await tx.get(db.collection('calendar'));if(!ss.exists)throw new Error('ملف الموظف غير موجود.');let calendar=calSnap.docs.map(d=>({id:d.id,...d.data()})),full=dailyCapacityIssues(from,to,calendar);if(full.length)throw new Error('لا يمكن تسجيل الإجازة؛ الحد اليومي مكتمل في: '+full.join('، '));let fresh=ss.data(),balances={...(fresh.balances||{})};if(balances[type]!==undefined)balances[type]=Math.max(0,Number(balances[type])-days);tx.set(reqRef,{staffId,employeeName:fresh.name,branchId:fresh.branchId||'',branchName:branchName(fresh.branchId),type,from,to,days,note,status:'معتمد',adminCreated:true,createdBy:state.user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),decidedAt:firebase.firestore.FieldValue.serverTimestamp(),decidedBy:state.user.uid});tx.update(staffRef,{balances});tx.set(db.collection('calendar').doc(reqRef.id),{requestId:reqRef.id,staffId,employeeName:fresh.name,branchName:branchName(fresh.branchId),type,from,to});tx.set(db.collection('audit').doc(),{action:'تسجيل إجازة مباشرة بواسطة المدير',employeeName:fresh.name,details:`${type} من ${from} إلى ${to} (${days} يوم)${note?' · '+note:''}`,adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()})});e.target.reset();$('adminLeaveMessage').textContent='تم تسجيل الإجازة واعتمادها وتحديث الرصيد والتقويم.'}catch(err){console.error(err);$('adminLeaveMessage').textContent='تعذر تسجيل الإجازة: '+(err.message||firebaseError(err))}};
-$('requestForm').onsubmit=async e=>{e.preventDefault();let from=$('requestFrom').value,to=$('requestTo').value;if(!from||!to||to<from){alert('راجع تاريخ البداية والنهاية.');return}let days=workDays(from,to);if(days<1){alert(NO_WORKDAYS);return}let reqRef=db.collection('requests').doc();try{await db.runTransaction(async tx=>{let calSnap=await tx.get(db.collection('calendar')),calendar=calSnap.docs.map(d=>({id:d.id,...d.data()})),full=dailyCapacityIssues(from,to,calendar);if(full.length)throw new Error('عذرًا، الحد اليومي مكتمل في: '+full.join('، ')+'. اختر يومًا آخر أو عدّل فترة الإجازة.');tx.set(reqRef,{staffId:state.profile.id,employeeName:state.profile.name,branchId:state.profile.branchId,branchName:branchName(state.profile.branchId),type:$('requestType').value,from,to,days,note:$('requestNote').value.trim(),status:'معلق',createdAt:firebase.firestore.FieldValue.serverTimestamp()})});$('requestForm').reset();$('requestMessage').textContent='تم إرسال طلبك بنجاح وهو في انتظار مراجعة المسؤول.'}catch(err){alert(err.message||'تعذر إرسال الطلب.')}};
+$('requestForm').onsubmit=async e=>{
+ e.preventDefault();
+ const message=$('requestMessage');
+ message.style.color='#b32632';
+ message.style.fontWeight='bold';
+ let from=$('requestFrom').value,to=$('requestTo').value;
+ if(!from||!to||to<from){message.textContent='راجع تاريخ البداية والنهاية.';return}
+ let days=workDays(from,to);
+ if(days<1){message.textContent=NO_WORKDAYS;return}
+ // فحص فوري قبل الإرسال: إذا اكتمل الحد اليومي في أي يوم من الفترة، يُرفض الطلب.
+ let immediateFull=dailyCapacityIssues(from,to,state.calendar);
+ if(immediateFull.length){
+   message.textContent='تجاوز الحد الأقصى لليوم: '+immediateFull.join('، ')+'. اختر يومًا آخر أو عدّل فترة الإجازة.';
+   return;
+ }
+ let reqRef=db.collection('requests').doc();
+ try{
+   await db.runTransaction(async tx=>{
+     let calSnap=await tx.get(db.collection('calendar'));
+     let calendar=calSnap.docs.map(d=>({id:d.id,...d.data()}));
+     let full=dailyCapacityIssues(from,to,calendar);
+     if(full.length)throw new Error('تجاوز الحد الأقصى لليوم: '+full.join('، ')+'. اختر يومًا آخر أو عدّل فترة الإجازة.');
+     tx.set(reqRef,{
+       staffId:state.profile.id,
+       employeeName:state.profile.name,
+       branchId:state.profile.branchId,
+       branchName:branchName(state.profile.branchId),
+       type:$('requestType').value,
+       from,to,days,
+       note:$('requestNote').value.trim(),
+       status:'معلق',
+       createdAt:firebase.firestore.FieldValue.serverTimestamp()
+     });
+   });
+   $('requestForm').reset();
+   message.style.color='#187348';
+   message.style.fontWeight='bold';
+   message.textContent='تم إرسال طلبك بنجاح وهو في انتظار مراجعة المسؤول.';
+ }catch(err){
+   message.style.color='#b32632';
+   message.style.fontWeight='bold';
+   message.textContent=err.message||'تعذر إرسال الطلب.';
+ }
+};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 auth.onAuthStateChanged(async user=>{if(user&&registering)return;if(!user){state.user=null;state.role=null;state.profile=null;showAuth();return}try{await startSession(user)}catch(e){console.error(e);await auth.signOut();showAuth();msg('تعذر تحميل بيانات الحساب: '+firebaseError(e))}});
 })();
