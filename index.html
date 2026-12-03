@@ -315,6 +315,63 @@ body.printing-roster #rosterPrint{display:block;direction:rtl;font-family:Tahoma
 #homeTiles .nav-strip-btn:focus-visible{outline:2px solid #70a9c8;outline-offset:1px}
 #homeTiles.tiles::-webkit-scrollbar{height:4px}#homeTiles.tiles::-webkit-scrollbar-thumb{background:#cbd7e1;border-radius:5px}
 
+
+/* Restore original icon-tile navigation, in a smaller compact size */
+#homeTiles.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-wrap:initial;align-items:stretch;gap:5px;margin:0 0 8px;padding:0;overflow:visible;scrollbar-width:auto}
+#homeTiles .home-icon-tile{appearance:none;min-width:0;max-width:none;min-height:57px;aspect-ratio:auto;padding:5px 3px;gap:4px;border:1px solid #e3ecf5;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(23,50,79,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal}
+#homeTiles .home-icon-tile .ico{width:27px;height:27px;border-radius:8px;font-size:17px}
+#homeTiles .home-icon-tile .ico svg{width:16px;height:16px}
+#homeTiles .home-icon-tile b{font-size:9px;font-weight:500;line-height:1.2;color:#344d63;text-align:center}
+#homeTiles .home-icon-tile:hover{transform:translateY(-1px)}
+@media(max-width:380px){#homeTiles.tiles{gap:4px}#homeTiles .home-icon-tile{min-height:53px;padding:4px 2px}#homeTiles .home-icon-tile .ico{width:25px;height:25px}#homeTiles .home-icon-tile b{font-size:8.5px}}
+
+
+/* App-wide visual comfort pass */
+:root{--navy:#24435f;--blue:#397ba4;--teal:#218f83;--bg:#f4f7fa;--ink:#2d3d4d;--muted:#778696;--line:#e3eaf0;--shadow:0 3px 12px rgba(32,62,94,.055)}
+body{font-size:12px;line-height:1.5;background:#f4f7fa;color:#304253}
+header{padding:9px 14px;background:linear-gradient(115deg,#234561,#397ba4);box-shadow:0 2px 8px rgba(25,50,75,.12)}
+header h1{font-size:15px;letter-spacing:.1px;margin:0;font-weight:700}
+main{max-width:720px;margin:12px auto;padding:0 10px}
+.panel,.tile,.stat{border-color:#e4ebf1;box-shadow:0 3px 12px rgba(32,62,94,.055)}
+.panel{padding:12px;margin-bottom:10px;border-radius:13px}
+.panel h2{font-size:13px;line-height:1.4;margin:0 0 9px;color:#294c68}
+.panel h3{font-size:11.5px;margin:0 0 7px}
+.muted{font-size:10px;line-height:1.65;color:#788797}
+.hint{padding:8px 10px;border-radius:9px;font-size:10px;line-height:1.65;margin:7px 0}
+.btn{font-size:10px;padding:7px 10px;border-radius:8px;box-shadow:0 1px 4px rgba(32,62,94,.08);font-weight:600;transition:background .15s ease,box-shadow .15s ease}
+.btn:hover{transform:none;box-shadow:0 2px 6px rgba(32,62,94,.12)}
+.btn:active{transform:scale(.985)}
+.actions{gap:6px}
+.topbar{min-height:36px;margin-bottom:7px}
+.topbar .btn{font-size:9.5px;padding:6px 9px}
+.tile{border-radius:10px}
+.statsrow{gap:6px;margin-bottom:8px}
+.statsrow .stat{padding:7px 4px;border-radius:10px}
+.statsrow .stat span{font-size:9px}
+.statsrow .stat strong{font-size:18px;margin-top:2px}
+.item{padding:9px 10px;border-radius:10px;gap:6px}
+.item-head b{font-size:11.5px}
+.item-meta{gap:4px}.item-meta span{font-size:9px;padding:3px 7px}
+.tag{font-size:9px;padding:3px 7px}
+.field label{font-size:10px;margin-bottom:4px}
+.field input,.field select,.field textarea,input,select,textarea{font-size:11px;padding:8px 9px;border-radius:8px;margin-bottom:7px}
+.field textarea{min-height:58px}
+th,td{padding:7px 6px;font-size:10px}
+.empty{padding:18px;font-size:10px}
+.modalbox{padding:14px;border-radius:13px}
+.modalbox h2{font-size:13px}
+.footer{font-size:9px;padding:9px}
+#homeTiles .home-icon-tile .ico{width:25px;height:25px;border-radius:7px}
+#homeTiles .home-icon-tile .ico svg{width:15px;height:15px}
+@media(max-width:520px){
+ main{margin:9px auto;padding:0 8px}
+ .panel{padding:10px;margin-bottom:8px}
+ .panel h2{font-size:12.5px}
+ .btn{padding:6px 8px;font-size:9.5px}
+ .field input,.field select,.field textarea,input,select,textarea{padding:8px;font-size:11px}
+ .tag{font-size:8.5px}
+}
+
 </style>
 </head>
 <body>
@@ -373,7 +430,7 @@ function canSeePage(p){if(state.forcePasswordChange&&p!=='profile')return false;
 function go(p,back=false){if(!canSeePage(p))return;if(back&&state.history.length)p=state.history.pop();else if(state.page!==p)state.history.push(state.page);state.page=p;['home','staff','branches','requests','policies','audit','calendar','roster','profile','newrequest'].forEach(k=>{let el=k==='home'?'homePage':`page-${k}`;$(el).classList.toggle('hidden',k!==p)});$('homeBtn').classList.toggle('hidden',p==='home');$('appView').classList.toggle('is-home',p==='home'); if(p==='home')renderHome();if(p==='staff')renderStaff();if(p==='branches')renderBranches();if(p==='requests'){renderRequests();renderAdminLeaveForm();}if(p==='policies')renderPolicies();if(p==='audit')renderAudit();if(p==='calendar')renderCalendar();if(p==='roster')renderRoster();if(p==='profile')renderProfile();if(p==='newrequest')renderRequestForm()}
 const TILE_ICONS={staff:['#3b8df0','#1b5fc9','<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>'],branches:['#22b8a8','#0e8277','<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>'],requests:['#ff9f43','#e0731a','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'],policies:['#9b6bf2','#6a3fc7','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'],audit:['#64748b','#3a4659','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>'],calendar:['#4cc16b','#2b8f47','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/>'],roster:['#36a7a0','#197b78','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M14 4v16M3 14h18"/>'],newrequest:['#f4617f','#c93358','<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 12v6M9 15h6"/>'],profile:['#38bdf8','#1789c7','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>']};
 function tileIcon(k){let t=TILE_ICONS[k];return `<span class="ico" style="background:linear-gradient(145deg,${t[0]},${t[1]})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[2]}</svg></span>`}
-function navTiles(){let arr=isAdmin()?[['staff','الموظفون','staff'],['branches','الفروع','branches'],['requests','طلبات الإجازة','requests'],['policies','الحدود والأنواع','policies'],['audit','سجل القرارات','audit'],['calendar','جدول الإجازات','calendar'],['roster','التشكيل','roster']]:[['newrequest','طلب إجازة جديد','newrequest'],['profile','بياناتي','profile'],['calendar','جدول الإجازات','calendar'],['roster','التشكيل','roster']];$('homeTiles').innerHTML=arr.map(a=>`<button type="button" class="tile nav-strip-btn" data-page="${a[2]}">${a[1]}</button>`).join('');$('homeTiles').querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>go(x.dataset.page))}
+function navTiles(){let arr=isAdmin()?[['staff','الموظفون','staff'],['branches','الفروع','branches'],['requests','طلبات الإجازة','requests'],['policies','الحدود والأنواع','policies'],['audit','سجل القرارات','audit'],['calendar','جدول الإجازات','calendar'],['roster','التشكيل','roster']]:[['newrequest','طلب إجازة جديد','newrequest'],['profile','بياناتي','profile'],['calendar','جدول الإجازات','calendar'],['roster','التشكيل','roster']];$('homeTiles').innerHTML=arr.map(a=>`<div class="tile home-icon-tile" data-page="${a[2]}">${tileIcon(a[0])}<b>${a[1]}</b></div>`).join('');$('homeTiles').querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>go(x.dataset.page))}
 function renderHome(){navTiles();let active=state.staff.filter(s=>s.status!=='غير نشط').length,pending=state.requests.filter(r=>r.status==='معلق').length,approved=state.requests.filter(r=>['معتمد','معدلة'].includes(r.status)).length;let stats=isAdmin()?[['موظفون نشطون',active],['الفروع',state.branches.length],['طلبات معلقة',pending],['إجازات معتمدة',approved]]:[['طلبات معلقة',pending],['إجازات معتمدة',approved],['كل طلباتي',state.requests.length]];$('statsGrid').innerHTML=stats.map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');renderWeekSummary()}
 function weekRows(el){let w=startWeek(state.week),today=ds(new Date());el.innerHTML=Array.from({length:5},(_,i)=>plusDays(w,i)).map(d=>{let key=ds(d),people=state.calendar.filter(x=>x.from<=key&&x.to>=key);let names=people.map(x=>x.employeeName).filter(Boolean);return `<div class="dayrow week-names-row${key===today?' today':''}" data-day="${key}"><div class="week-day-info"><b>${d.toLocaleDateString('ar-EG',{weekday:'long'})}</b><small>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</small></div><div class="week-name-list">${names.length?[...new Set(names)].map(name=>`<span class="week-name-chip">${esc(name)}</span>`).join(''):'<span class="week-no-leave">لا توجد إجازات</span>'}</div></div>`}).join('');el.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>openDay(x.dataset.day))}
 function weekTitleText(){let w=startWeek(state.week);return `${ds(w)} إلى ${ds(plusDays(w,4))}`}
