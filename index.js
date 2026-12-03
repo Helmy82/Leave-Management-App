@@ -69,7 +69,8 @@ exports.adminDeleteEmployeeAndLeaves = functions.runWith({ timeoutSeconds: 120, 
     }
     const refs = [
       ...requests.docs.map(d => d.ref), ...calendar.docs.map(d => d.ref),
-      ...invites.docs.map(d => d.ref), ...users.docs.map(d => d.ref), staffRef
+      ...invites.docs.map(d => d.ref), ...users.docs.map(d => d.ref),
+      db.collection('rosterPublic').doc(employeeId), staffRef
     ];
     stage = 'delete-firestore-records';
     for (let i = 0; i < refs.length; i += 400) {
