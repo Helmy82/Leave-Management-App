@@ -41,6 +41,11 @@ service cloud.firestore {
       allow create, update, delete: if admin();
     }
 
+    match /rosterPublic/{id} {
+      allow read: if admin() || employee();
+      allow write: if admin();
+    }
+
     match /branches/{id} {
       allow read: if admin() || employee();
       allow write: if admin();
