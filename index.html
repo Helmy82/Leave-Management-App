@@ -401,6 +401,25 @@ th,td{padding:7px 6px;font-size:10px}
 #page-staff .staff-branch-employees .item{border-radius:9px;padding:8px 9px}
 
 .day-cap-summary{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef5fb;color:#294c68;font-weight:700;text-align:center}.day-leave-person{display:grid;grid-template-columns:1fr auto;gap:5px 9px;align-items:center}.day-leave-person>span{grid-column:1/-1}.day-replacement{font-size:12px;padding:4px 8px;border-radius:8px}.day-replacement.assigned{background:#e8f6ef;color:#187348}.day-replacement.unassigned{background:#fff4df;color:#875900}.day-assign-replacement{grid-column:1/-1;justify-self:start;font-size:11px;padding:5px 9px}
+
+/* Refined authentication screen and app mark */
+body.auth-mode{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#e6f2fa 0%,#f5f8fb 55%,#eef4f7 100%)}
+body.auth-mode>header{display:none}
+body.auth-mode>main{width:100%;max-width:none;min-height:100vh;margin:0;padding:24px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#authView{width:min(100%,420px);margin:auto;padding:28px 30px 24px;border:1px solid #e0eaf1;border-radius:23px;background:rgba(255,255,255,.97);box-shadow:0 20px 60px rgba(33,69,96,.14);position:relative;overflow:hidden}
+#authView:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#26a99a,#397ba4,#284a68)}
+.auth-brand{text-align:center;margin:0 0 23px}
+.auth-brand img{display:block;width:88px;height:88px;object-fit:cover;border-radius:22px;margin:0 auto 12px;box-shadow:0 8px 22px rgba(35,90,132,.2)}
+.auth-brand h1{margin:0;color:#24435f;font-size:19px;line-height:1.4}
+.auth-brand p,.auth-subtitle{margin:5px 0 0;color:#7b8a99;font-size:11px;line-height:1.7;text-align:center}
+#loginPane h2,#registerPane h2{font-size:15px;text-align:center;color:#2c4e69;margin:0 0 5px}
+#loginPane .field,#registerPane .field{margin-top:13px}
+#loginPane .field input,#registerPane .field input{height:42px;padding:10px 12px;background:#fbfdfe;border-color:#d8e3ec}
+#loginBtn,#registerBtn{width:100%;min-height:42px;margin-top:5px;background:linear-gradient(110deg,#244b6a,#397ba4);box-shadow:0 6px 15px rgba(41,91,128,.2);font-size:12px}
+#showRegister,#showLogin{width:100%;min-height:38px;margin-top:9px;background:#f0f5f8;color:#34556f;border:1px solid #e0eaf0}
+#authMsg{min-height:17px;text-align:center;font-size:11px;margin-top:10px}
+.page-title:before{content:"";display:inline-block;width:22px;height:22px;vertical-align:middle;margin-inline-end:6px;border-radius:7px;background:url("icon-192.png") center/cover no-repeat;box-shadow:0 1px 4px rgba(32,62,94,.18)}
+@media(max-width:420px){#authView{padding:25px 20px 21px;border-radius:20px}.auth-brand img{width:78px;height:78px;border-radius:20px}.auth-brand h1{font-size:17px}.page-title:before{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -408,7 +427,8 @@ th,td{padding:7px 6px;font-size:10px}
 <main>
 <div id="configWarning" class="panel login-card hidden"><h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p></div>
 <div id="authView" class="panel login-card hidden">
- <div id="loginPane"><h2>تسجيل الدخول</h2><div class="field"><label>الرقم الوظيفي أو البريد الإلكتروني للحسابات القديمة</label><input id="loginEmail" type="text" autocomplete="username" placeholder="أدخل الرقم الوظيفي"></div><div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password"></div><button class="btn primary" id="loginBtn">دخول</button><button class="btn" id="showRegister">تفعيل حساب موظف جديد</button></div>
+ <div class="auth-brand"><img src="icon-192.png" alt="أيقونة منظومة إدارة الإجازات"><h1>منظومة إدارة الإجازات</h1><p>إدارة الإجازات والموظفين بسهولة</p></div>
+ <div id="loginPane"><h2>مرحبًا بعودتك</h2><p class="auth-subtitle">سجّل الدخول لمتابعة طلباتك وبياناتك.</p><div class="field"><label>الرقم الوظيفي أو البريد الإلكتروني للحسابات القديمة</label><input id="loginEmail" type="text" autocomplete="username" placeholder="أدخل الرقم الوظيفي"></div><div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password"></div><button class="btn primary" id="loginBtn">دخول</button><button class="btn" id="showRegister">تفعيل حساب موظف جديد</button></div>
  <div id="registerPane" class="hidden"><h2>تفعيل حساب موظف</h2><p class="muted">أدخل رقمك الوظيفي وكود التفعيل الذي استلمته من مسؤول النظام، ثم اختر كلمة مرور خاصة بك.</p><div class="field"><label>الرقم الوظيفي</label><input id="regEmployeeNo" type="text" autocomplete="username" maxlength="30"></div><div class="field"><label>كود التفعيل</label><input id="inviteCode" autocomplete="one-time-code"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="regPassword" type="password" autocomplete="new-password"></div><button class="btn teal" id="registerBtn">إنشاء الحساب وتفعيله</button><button class="btn" id="showLogin">رجوع للدخول</button></div>
  <div id="authMsg" class="statusline"></div>
 </div>
@@ -438,7 +458,7 @@ th,td{padding:7px 6px;font-size:10px}
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state={user:null,role:null,profile:null,staff:[],branches:[],requests:[],calendar:[],logs:[],users:[],settings:{global:4,weekStart:0,yellow:75,types:['اعتيادية','عارضة','مرضية','أعياد','مواسم','أخرى']},unsubs:[],page:'home',history:[],week:(()=>{let d=new Date();if(d.getDay()===5)d.setDate(d.getDate()+2);if(d.getDay()===6)d.setDate(d.getDate()+1);return d})()};
 const configured=window.LEAVE_FIREBASE_CONFIG&&window.LEAVE_FIREBASE_CONFIG.apiKey&&window.LEAVE_FIREBASE_CONFIG.projectId;
-if(!configured){$('configWarning').classList.remove('hidden');$('authView').classList.remove('hidden');$('authMsg').textContent='إعداد Firebase غير مكتمل. أكمل ملف firebase-config.js أولًا.';$('loginPane').classList.add('hidden');$('registerPane').classList.add('hidden');return}
+if(!configured){document.body.classList.add('auth-mode');$('configWarning').classList.remove('hidden');$('authView').classList.remove('hidden');$('authMsg').textContent='إعداد Firebase غير مكتمل. أكمل ملف firebase-config.js أولًا.';$('loginPane').classList.add('hidden');$('registerPane').classList.add('hidden');return}
 const app=firebase.initializeApp(window.LEAVE_FIREBASE_CONFIG),auth=firebase.auth(),db=firebase.firestore(),functions=firebase.app().functions();
 const secondaryApp=firebase.initializeApp(window.LEAVE_FIREBASE_CONFIG,'EmployeeAccountCreator'),secondaryAuth=secondaryApp.auth();
 const ADMIN_UID=window.LEAVE_ADMIN_UID||'PUT_ADMIN_UID_HERE';
@@ -450,8 +470,8 @@ function workDays(from,to){let n=0;for(let d=dateObj(from),i=0;ds(d)<=to&&i<800;
 let calStart=(()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),1,12)})(),calSpan=1;
 const NO_WORKDAYS='الفترة المختارة لا تتضمن أيام عمل (الأحد إلى الخميس).';
 function clearSubs(){state.unsubs.forEach(f=>f());state.unsubs=[]}
-function showAuth(){clearSubs();$('adminFooterInfo').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('configWarning').classList.add('hidden')}
-function showApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden'); }
+function showAuth(){clearSubs();document.body.classList.add('auth-mode');$('adminFooterInfo').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('configWarning').classList.add('hidden')}
+function showApp(){ document.body.classList.remove('auth-mode');$('authView').classList.add('hidden');$('appView').classList.remove('hidden'); }
 function isAdmin(){return state.role==='admin'}
 function canSeePage(p){if(state.forcePasswordChange&&p!=='profile')return false;return isAdmin()?['home','staff','settings','requests','calendar'].includes(p):['home','calendar','profile','newrequest'].includes(p)}
 function go(p,back=false){if(!canSeePage(p))return;if(back&&state.history.length)p=state.history.pop();else if(state.page!==p)state.history.push(state.page);state.page=p;let pageNames={home:'الرئيسية',staff:'الموظفين',settings:'الإعدادات',requests:'طلبات الإجازة',policies:'الحدود والأنواع',calendar:'جدول الإجازات والتشكيل',profile:'بياناتي',newrequest:'تقديم طلب إجازة'};$('pageTitle').textContent=pageNames[p]||'الرئيسية';['home','staff','settings','requests','calendar','profile','newrequest'].forEach(k=>{let el=k==='home'?'homePage':`page-${k}`;$(el).classList.toggle('hidden',k!==p)});$('homeBtn').classList.toggle('hidden',p==='home');$('appView').classList.toggle('is-home',p==='home'); if(p==='home')renderHome();if(p==='staff')renderStaff();if(p==='settings'){renderBranches();renderPolicies();}if(p==='requests'){renderRequests();renderAdminLeaveForm();}if(p==='calendar'){renderCalendar();renderRoster();}if(p==='profile')renderProfile();if(p==='newrequest')renderRequestForm()}
