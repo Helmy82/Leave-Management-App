@@ -37,7 +37,7 @@ service cloud.firestore {
 
     match /staff/{id} {
       allow get: if admin() || (employee() && id == myEmployeeId());
-      allow list: if admin();
+      allow list: if admin() || (employee() && resource.data.branchId == get(/databases/$(database)/documents/staff/$(myEmployeeId())).data.branchId);
       allow create, update, delete: if admin();
     }
 
