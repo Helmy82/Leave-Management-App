@@ -1,12 +1,12 @@
 {
-  "name": "منظومة إدارة الإجازات",
-  "short_name": "إدارة الإجازات",
+  "name": "نظام الإجازات",
+  "short_name": "نظام الإجازات",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b4fc4",
-  "theme_color": "#0b4fc4",
+  "background_color": "#edf5ff",
+  "theme_color": "#0754a5",
   "icons": [
     {
       "src": "./icon-192.png",
