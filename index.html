@@ -593,6 +593,46 @@ main{margin:4px auto 0!important;padding:0 6px!important}
 .rs-matrix-day.selected{background:linear-gradient(160deg,#3478a8,#203e5e)!important;color:#fff!important;border-radius:8px}
 .rs-matrix-day.selected small,.rs-matrix-day.selected span{color:#fff!important}
 </style>
+<style>
+
+/* V23: الرئيسية أكثر هدوءًا واختصارًا */
+#homePage .tiles{gap:6px;margin-bottom:7px}
+#homePage .tile{padding:8px 7px;border-radius:10px;min-height:0}
+#homePage .tile .ico{font-size:19px;margin-bottom:3px}
+#homePage .tile b{font-size:10.5px;line-height:1.35}
+#homePage .statsrow{gap:5px;margin-bottom:7px}
+#homePage .statsrow .stat{padding:6px 3px;border-radius:9px;box-shadow:0 1px 4px rgba(23,50,79,.06)}
+#homePage .statsrow .stat span{font-size:9px}
+#homePage .statsrow .stat strong{font-size:16px;margin-top:2px}
+#homePage>.panel:has(#weekSummary){padding:6px 8px;margin-bottom:6px;border-radius:11px}
+#homePage>.panel:has(#weekSummary) h2{font-size:11px;margin-bottom:4px}
+#homePage .weeknav{margin-bottom:4px}
+#homePage .weeknav .btn{padding:4px 7px;font-size:9px}
+#homePage .weeknav b{font-size:9px}
+#homePage .weeklist{gap:3px}
+#homePage .dayrow.week-names-row{gap:0;border-radius:8px;box-shadow:0 1px 3px rgba(23,50,79,.06);border-width:1px}
+#homePage .week-day-info{width:48px;min-width:48px;padding:4px 2px;background:#e8edf3;box-shadow:inset -1px 0 0 rgba(80,100,120,.08)}
+#homePage .week-day-info b{font-size:10px;color:#536477;text-shadow:none}
+#homePage .week-day-info small{font-size:8px;color:#718096}
+#homePage .week-name-list{padding:3px 5px;gap:2px}
+#homePage .week-leave-line{padding:2px 5px;min-height:18px;gap:1px 5px;border-radius:6px;background:rgba(255,255,255,.82);border-color:rgba(100,116,139,.16)}
+#homePage .wl-emp{font-size:9.5px;color:#43566b}
+#homePage .wl-rep{font-size:8.5px;padding:1px 5px;border-radius:5px}
+#homePage .week-no-leave{font-size:9px;color:#8994a3}
+#homePage .dayrow.week-names-row.today{outline:1px solid #91a5bb;outline-offset:0;background:#f1f5f9}
+@media(max-width:520px){
+ #homePage .tiles{gap:5px}
+ #homePage .tile{padding:7px 5px}
+ #homePage .tile .ico{font-size:17px}
+ #homePage .tile b{font-size:9.5px}
+ #homePage .statsrow .stat{padding:5px 2px}
+ #homePage .statsrow .stat span{font-size:8.5px}
+ #homePage .statsrow .stat strong{font-size:15px}
+ #homePage>.panel:has(#weekSummary){padding:5px 6px}
+ #homePage .week-day-info{width:44px;min-width:44px}
+}
+
+</style>
 </head>
 <body>
 <header><h1>نظام الإجازات</h1></header>
