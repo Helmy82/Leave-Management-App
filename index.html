@@ -632,6 +632,29 @@ main{margin:4px auto 0!important;padding:0 6px!important}
  #homePage .week-day-info{width:44px;min-width:44px}
 }
 
+/* V24: وضوح معتدل لألوان أيام الرئيسية وتصغير تشكيل صفحة بياناتي فقط */
+#homePage .week-day-info{background:linear-gradient(145deg,var(--dc),var(--dc2))!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.25)}
+#homePage .week-day-info b{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.18)!important}
+#homePage .week-day-info small{color:rgba(255,255,255,.94)!important}
+#homePage .dayrow.week-names-row.today{outline:2px solid var(--dc)!important;outline-offset:0;box-shadow:0 0 0 2px rgba(255,255,255,.8),0 2px 5px rgba(23,50,79,.1)!important}
+#profileRoster .profile-roster-branch{margin:0 0 5px;border-radius:8px;box-shadow:0 2px 5px rgba(23,50,79,.08)}
+#profileRoster .profile-roster-branch .rs-bhead{gap:5px;padding:4px 6px;min-height:0}
+#profileRoster .profile-roster-branch .rs-bname{font-size:10.5px;line-height:1.3}
+#profileRoster .profile-roster-branch .rs-bmeta .tag{font-size:8px;padding:2px 5px}
+#profileRoster .profile-roster-branch .rs-bbody{padding:3px}
+#profileRoster .profile-roster-branch .rs-matrix-hint{display:none!important}
+#profileRoster .profile-roster-branch .rs-matrix{font-size:8px!important}
+#profileRoster .profile-roster-branch .rs-matrix .rs-matrix-name{width:22%!important;min-width:58px!important;padding:2px 3px!important}
+#profileRoster .profile-roster-branch .rs-matrix th,#profileRoster .profile-roster-branch .rs-matrix td{padding:2px 1px!important;line-height:1.2}
+#profileRoster .profile-roster-branch .rs-matrix thead th{height:23px!important}
+#profileRoster .profile-roster-branch .rs-matrix-person th{height:22px!important}
+#profileRoster .profile-roster-branch .rs-matrix-person .rs-matrix-name b{font-size:8px!important}
+#profileRoster .profile-roster-branch .rs-matrix-person .rs-matrix-name small{font-size:6.5px!important;margin-top:0}
+#profileRoster .profile-roster-branch .rs-matrix-present span{font-size:7px!important;padding:1px 2px!important}
+#profileRoster .profile-roster-branch .rs-matrix-leave b{font-size:7px!important}
+#profileRoster .profile-roster-branch .rs-matrix-leave small{font-size:6px!important;line-height:1.1}
+@media(max-width:480px){#profileRoster .profile-roster-branch .rs-matrix{min-width:0!important}#profileRoster .profile-roster-branch .rs-matrix .rs-matrix-name{width:22%!important;min-width:52px!important}}
+
 </style>
 </head>
 <body>
@@ -709,7 +732,7 @@ function tileIcon(k){let t=TILE_ICONS[k];return `<span class="ico" style="backgr
 function navTiles(){let arr=isAdmin()?[['staff','الموظفين','staff'],['settings','الإعدادات','settings'],['requests','طلبات الإجازة','requests'],['calendar','جدول الإجازات والتشكيل','calendar']]:[['newrequest','طلب إجازة جديد','newrequest'],['profile','بياناتي','profile'],['calendar','جدول الإجازات والتشكيل','calendar']];$('homeTiles').innerHTML=arr.map(a=>`<div class="tile home-icon-tile" data-page="${a[2]}">${tileIcon(a[0])}<b>${a[1]}</b></div>`).join('');$('homeTiles').querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>go(x.dataset.page))}
 function renderHome(){navTiles();let active=state.staff.filter(s=>s.status!=='غير نشط').length,pending=state.requests.filter(r=>r.status==='معلق').length,approved=state.requests.filter(r=>['معتمد','معدلة'].includes(r.status)).length;let stats=isAdmin()?[['موظفون نشطون',active],['الفروع',state.branches.length],['طلبات معلقة',pending],['إجازات معتمدة',approved]]:[['طلبات معلقة',pending],['إجازات معتمدة',approved],['كل طلباتي',state.requests.length]];$('statsGrid').innerHTML=stats.map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');renderWeekSummary()}
 const DAY_COLORS=[['#3b8df0','#1b5fc9'],['#22b8a8','#0e8277'],['#ff9f43','#e0731a'],['#9b6bf2','#6a3fc7'],['#f4617f','#c93358']];
-function dayStyle(d){let c=DAY_COLORS[d.getDay()]||DAY_COLORS[0];return `--dc:${c[0]};--dc2:${c[1]};--dt:${c[0]}14;--db:${c[0]}55;--ds:${c[1]}66`}
+function dayStyle(d){let c=DAY_COLORS[d.getDay()]||DAY_COLORS[0];return `--dc:${c[0]};--dc2:${c[1]};--dt:${c[0]}24;--db:${c[0]}77;--ds:${c[1]}66`}
 function weekRows(el){let w=startWeek(state.week),today=ds(new Date());el.innerHTML=Array.from({length:5},(_,i)=>plusDays(w,i)).map(d=>{let key=ds(d),people=calendarPeopleForDay(key);return `<div class="dayrow week-names-row${key===today?' today':''}" data-day="${key}" style="${dayStyle(d)}"><div class="week-day-info"><b>${d.toLocaleDateString('ar-EG',{weekday:'long'})}</b><small>${d.getDate()}/${d.getMonth()+1}</small></div><div class="week-name-list">${people.length?people.map(x=>{let r=getRep(x,key);return `<div class="week-leave-line"><b class="wl-emp">${esc(x.employeeName||'موظف')}</b><span class="wl-rep ${r?'ok':'no'}">${r?'البديل: '+esc(r.name||''):'بدون بديل'}</span></div>`}).join(''):'<span class="week-no-leave">لا توجد إجازات</span>'}</div></div>`}).join('');el.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>openDay(x.dataset.day))}
 function weekTitleText(){let w=startWeek(state.week);return `${ds(w)} إلى ${ds(plusDays(w,4))}`}
 function renderWeekSummary(){$('weekTitle').textContent=weekTitleText();weekRows($('weekSummary'))}
