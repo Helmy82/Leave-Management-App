@@ -654,6 +654,35 @@ main{margin:4px auto 0!important;padding:0 6px!important}
 #profileRoster .profile-roster-branch .rs-matrix-leave b{font-size:7px!important}
 #profileRoster .profile-roster-branch .rs-matrix-leave small{font-size:6px!important;line-height:1.1}
 @media(max-width:480px){#profileRoster .profile-roster-branch .rs-matrix{min-width:0!important}#profileRoster .profile-roster-branch .rs-matrix .rs-matrix-name{width:22%!important;min-width:52px!important}}
+/* بطاقة بياناتي للموظف: تقليص واضح لمربعات الرقم والدرجة والفرع */
+#page-profile #myProfile .profile-card{padding:7px;border-radius:10px;box-shadow:0 2px 6px rgba(32,62,94,.08)}
+#page-profile #myProfile .profile-card:before{width:3px}
+#page-profile #myProfile .profile-name{gap:6px;padding:0 3px 5px}
+#page-profile #myProfile .profile-name b{font-size:11.5px;line-height:1.35}
+#page-profile #myProfile .profile-avatar{width:27px;height:27px;flex:0 0 27px;border-radius:8px;font-size:12px;box-shadow:none}
+#page-profile #myProfile .profile-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px 2px 0}
+#page-profile #myProfile .profile-detail{min-width:0;min-height:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:3px 5px;border-radius:6px;box-shadow:none}
+#page-profile #myProfile .profile-detail span{font-size:8px;line-height:1.2;white-space:normal}
+#page-profile #myProfile .profile-detail b{font-size:8.5px;line-height:1.25;text-align:right}
+/* V26: تصغير جميع أقسام صفحة بياناتي للموظف */
+#page-profile>.panel{padding:7px;margin-bottom:6px;border-radius:9px;box-shadow:0 2px 7px rgba(32,62,94,.06)}
+#page-profile>.panel>h2{font-size:11px;margin:0 0 5px;line-height:1.35}
+#page-profile>.panel:nth-child(2)>h2{gap:5px;padding:4px 6px;margin:0 0 6px;border-radius:7px;box-shadow:none}
+#page-profile>.panel:nth-child(2)>h2:before{width:18px;height:18px;border-radius:5px;font-size:10px;box-shadow:none}
+#page-profile #passwordChangeForm .grid{gap:4px 7px}
+#page-profile #passwordChangeForm .field label{font-size:9px;margin:0 0 3px}
+#page-profile #passwordChangeForm .field input{padding:5px 7px;margin-bottom:3px;border-radius:6px;font-size:10px}
+#page-profile #passwordChangeForm>.btn{padding:5px 9px;border-radius:6px;font-size:9px;box-shadow:none}
+#page-profile #passwordChangeMessage{font-size:9px;margin:3px 0 0}
+#page-profile .my-request-list{gap:4px}
+#page-profile .my-request-item{padding:5px 7px;border-radius:8px;box-shadow:0 1px 3px rgba(32,62,94,.05)}
+#page-profile .my-request-item:before{top:5px;bottom:5px;width:2px}
+#page-profile .my-request-item .item-head{gap:4px;padding-right:3px}
+#page-profile .my-request-item .item-head b{font-size:10px}
+#page-profile .my-request-item .item-head .tag{font-size:8px;padding:2px 5px}
+#page-profile .my-request-item .item-meta{gap:3px;padding-right:3px}
+#page-profile .my-request-item .item-meta span{font-size:8px;padding:2px 5px;border-radius:5px}
+#page-profile .my-request-empty{padding:9px 7px;border-radius:8px;font-size:9px}
 
 </style>
 </head>
