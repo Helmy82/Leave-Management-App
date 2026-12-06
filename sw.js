@@ -1,4 +1,4 @@
-const CACHE_NAME = 'leave-v28-staff-strip';
+const CACHE_NAME = 'leave-v29-v28-excel-import';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).catch(() => {}));
