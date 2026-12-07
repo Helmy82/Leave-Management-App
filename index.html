@@ -804,11 +804,33 @@ body.auth-mode>main{padding:18px 12px!important}
 @media(max-width:680px){body.auth-mode>main{padding:12px 10px!important}#authView{width:min(100%,390px)!important;border-radius:17px!important}.auth-compact .auth-form-side{padding:20px 19px 16px!important}.auth-compact .auth-form-heading{margin-bottom:13px!important}.auth-compact .auth-login-logo{width:43px;height:43px}}
 @media(max-height:620px){body.auth-mode>main{padding-top:8px!important;padding-bottom:8px!important}.auth-compact .auth-form-side{padding-top:14px!important;padding-bottom:12px!important}.auth-compact .auth-form-heading{margin-bottom:9px!important}.auth-compact #loginPane .field,.auth-compact #registerPane .field{margin-top:8px!important}}
 </style>
+<style>
+/* Developer credit: shared across login and all employee-app pages */
+.developer-credit {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px 10px;
+  text-align: center;
+  color: #8492a6;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .25px;
+  direction: ltr;
+  pointer-events: none;
+}
+#loginPage .developer-credit,
+#login-page .developer-credit {
+  margin-top: 8px;
+}
+.app-developer-credit {
+  margin-top: 8px;
+}
+</style>
 </head>
 <body>
 <header><h1>نظام الإجازات</h1></header>
 <main>
-<div id="configWarning" class="panel login-card hidden"><h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p></div>
+<div id="configWarning" class="panel login-card hidden"><h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p><div class="developer-credit">Developed by Mohamed Helmy</div></div>
 <div id="authView" class="login-card hidden">
  <div class="auth-shell auth-compact">
   <section class="auth-form-side">
@@ -1020,4 +1042,4 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 auth.onAuthStateChanged(async user=>{if(user&&registering)return;if(!user){state.user=null;state.role=null;state.profile=null;showAuth();return}try{await startSession(user)}catch(e){console.error(e);await auth.signOut();showAuth();msg('تعذر تحميل بيانات الحساب: '+firebaseError(e))}});
 })();
 </script>
-</body></html>
+<div class="developer-credit app-developer-credit">Developed by Mohamed Helmy</div></body></html>
