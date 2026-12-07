@@ -134,7 +134,7 @@ main{max-width:640px;margin:10px auto;padding:0 10px}
 
 }
 
-/* ===== V8: top identity bar only on home ===== */
+/* ===== : top identity bar only on home ===== */
 .home-admin-info{display:none!important}
 #appView:not(.is-home) .topbar-info{display:none}
 #appView.admin-mode .topbar-info{display:none!important}
@@ -142,7 +142,7 @@ main{max-width:640px;margin:10px auto;padding:0 10px}
 #page-calendar.employee-readonly [data-abs]{pointer-events:none;cursor:default}
 .topbar .actions{margin-inline-start:auto}
 .topbar-info{min-width:0}.topbar-info #whoLabel{font-size:12px;overflow-wrap:anywhere}
-/* ===== V8: roster ===== */
+/* ===== : roster ===== */
 #page-calendar .panel{margin-bottom:10px}
 .rs-top select{width:100%;padding:11px 12px;font-size:14px;font-weight:800;border-radius:11px;border:1px solid #cfdceb;background:#fff;color:var(--navy)}
 .rs-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
@@ -189,7 +189,7 @@ main{max-width:640px;margin:10px auto;padding:0 10px}
 .rs-pick{display:flex;align-items:center;gap:9px;width:100%;padding:11px;margin-bottom:6px;border:1px solid #e1eaf2;border-inline-start:6px solid var(--jc);border-radius:10px;background:#fff;font:inherit;cursor:pointer;text-align:right}
 .rs-pick b{font-size:14px;color:#102f4c;flex:1}.rs-pick small{font-size:10.5px;color:var(--muted)}.rs-pick.on{background:#eef6ff;border-color:#8db6e8}
 .rs-sep{font-size:11px;color:var(--muted);margin:12px 0 6px}
-/* ===== V8: print ===== */
+/* ===== : print ===== */
 #rosterPrint{display:none}
 @page{size:A4 landscape;margin:8mm}
 @media print{
@@ -402,7 +402,7 @@ th,td{padding:7px 6px;font-size:10px}
 
 .day-cap-summary{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef5fb;color:#294c68;font-weight:700;text-align:center}.day-leave-person{display:grid;grid-template-columns:1fr auto;gap:5px 9px;align-items:center}.day-leave-person>span{grid-column:1/-1}.day-replacement{font-size:12px;padding:4px 8px;border-radius:8px}.day-replacement.assigned{background:#e8f6ef;color:#187348}.day-replacement.unassigned{background:#fff4df;color:#875900}.day-assign-replacement{grid-column:1/-1;justify-self:start;font-size:11px;padding:5px 9px}
 
-/* V8 refresh: modern, responsive authentication experience */
+/*  refresh: modern, responsive authentication experience */
 body.auth-mode{min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(44,193,177,.22),transparent 32%),radial-gradient(ellipse at 88% 88%,rgba(70,145,230,.18),transparent 34%),linear-gradient(135deg,#edf5fb 0%,#e8f2f8 48%,#f5f8fc 100%)}
 body.auth-mode>header{display:none}
 body.auth-mode>main{width:100%;max-width:none;min-height:100vh;margin:0;padding:28px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -805,32 +805,45 @@ body.auth-mode>main{padding:18px 12px!important}
 @media(max-height:620px){body.auth-mode>main{padding-top:8px!important;padding-bottom:8px!important}.auth-compact .auth-form-side{padding-top:14px!important;padding-bottom:12px!important}.auth-compact .auth-form-heading{margin-bottom:9px!important}.auth-compact #loginPane .field,.auth-compact #registerPane .field{margin-top:8px!important}}
 </style>
 <style>
-/* Developer credit: shared across login and all employee-app pages */
+
+</style>
+<style>
+/* Compact developer credit at the top of every app view and login */
 .developer-credit {
-  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  padding: 8px 12px 10px;
-  text-align: center;
-  color: #8492a6;
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: .25px;
+  margin: 5px auto 9px;
+  padding: 4px 12px;
+  border: 1px solid rgba(110, 130, 155, .30);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(235,241,248,.92));
+  box-shadow: 0 2px 6px rgba(30, 55, 85, .13), inset 0 1px 0 rgba(255,255,255,.9);
+  color: #718096;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: .2px;
   direction: ltr;
-  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
 }
-#loginPage .developer-credit,
-#login-page .developer-credit {
-  margin-top: 8px;
-}
-.app-developer-credit {
-  margin-top: 8px;
+.developer-credit-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 8px;
 }
 </style>
 </head>
 <body>
 <header><h1>نظام الإجازات</h1></header>
 <main>
-<div id="configWarning" class="panel login-card hidden"><h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p><div class="developer-credit">Developed by Mohamed Helmy</div></div>
+<div id="configWarning" class="panel login-card hidden">
+<div class="developer-credit-wrap"><div class="developer-credit">Developed by Mohamed Helmy</div></div>
+<h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p></div>
 <div id="authView" class="login-card hidden">
  <div class="auth-shell auth-compact">
   <section class="auth-form-side">
@@ -855,7 +868,7 @@ body.auth-mode>main{padding:18px 12px!important}
  <nav id="bottomNav" class="bottom-nav" aria-label="التنقل بين صفحات النظام"></nav>
 </div>
 <div id="dayModal" class="modal hidden"><div class="modalbox"><div class="row"><h2 id="modalTitle">تفاصيل اليوم</h2><button class="btn" id="modalClose">إغلاق</button></div><div id="modalPeople"></div></div></div>
-<div class="footer">V8<div id="adminFooterInfo" class="hidden" dir="rtl"></div></div>
+</div>
 </div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1042,4 +1055,4 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 auth.onAuthStateChanged(async user=>{if(user&&registering)return;if(!user){state.user=null;state.role=null;state.profile=null;showAuth();return}try{await startSession(user)}catch(e){console.error(e);await auth.signOut();showAuth();msg('تعذر تحميل بيانات الحساب: '+firebaseError(e))}});
 })();
 </script>
-<div class="developer-credit app-developer-credit">Developed by Mohamed Helmy</div></body></html>
+</body></html>
