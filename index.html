@@ -784,6 +784,25 @@ main{margin:4px auto 0!important;padding:0 6px!important}
 /* V32: تواريخ موحدة يوم/شهر/سنة */
 #homePage .week-day-info{min-width:58px!important;width:58px!important}
 #homePage .week-day-info small{font-size:8px!important;white-space:nowrap;letter-spacing:-.1px}
+
+/* V34: compact single-panel login */
+body.auth-mode>main{padding:18px 12px!important}
+#authView{width:min(100%,410px)!important;max-width:410px!important;border-radius:20px!important}
+.auth-shell.auth-compact{display:block!important;min-height:0!important;direction:rtl}
+.auth-compact .auth-form-side{display:block;padding:25px 28px 22px!important;background:#fff}
+.auth-compact .auth-form-heading{justify-content:center;margin:0 0 18px!important;gap:11px}
+.auth-compact .auth-login-logo{width:48px;height:48px;object-fit:cover;border-radius:13px;box-shadow:0 4px 12px rgba(25,90,120,.13)}
+.auth-compact .auth-form-heading h2{font-size:19px!important;margin:0 0 2px!important}
+.auth-compact .auth-form-heading small{font-size:10px;color:#8494a3}
+.auth-compact #loginPane .field,.auth-compact #registerPane .field{margin-top:11px!important}
+.auth-compact #loginPane .field label,.auth-compact #registerPane .field label{font-size:10px!important;margin-bottom:5px!important}
+.auth-compact #loginPane .field input,.auth-compact #registerPane .field input{height:40px!important;padding:8px 11px!important;border-radius:9px!important;font-size:12px!important}
+.auth-compact #loginBtn,.auth-compact #registerBtn{min-height:42px!important;margin-top:13px!important;padding:0 14px!important;border-radius:9px!important;font-size:12px!important}
+.auth-compact #showRegister,.auth-compact #showLogin{min-height:36px!important;margin-top:8px!important;font-size:10px!important;border-radius:9px!important}
+.auth-compact #authMsg{min-height:14px;margin-top:8px!important;font-size:10px!important}
+.auth-compact #registerPane h2{font-size:15px!important;margin-bottom:10px!important}
+@media(max-width:680px){body.auth-mode>main{padding:12px 10px!important}#authView{width:min(100%,390px)!important;border-radius:17px!important}.auth-compact .auth-form-side{padding:20px 19px 16px!important}.auth-compact .auth-form-heading{margin-bottom:13px!important}.auth-compact .auth-login-logo{width:43px;height:43px}}
+@media(max-height:620px){body.auth-mode>main{padding-top:8px!important;padding-bottom:8px!important}.auth-compact .auth-form-side{padding-top:14px!important;padding-bottom:12px!important}.auth-compact .auth-form-heading{margin-bottom:9px!important}.auth-compact #loginPane .field,.auth-compact #registerPane .field{margin-top:8px!important}}
 </style>
 </head>
 <body>
@@ -791,20 +810,12 @@ main{margin:4px auto 0!important;padding:0 6px!important}
 <main>
 <div id="configWarning" class="panel login-card hidden"><h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p></div>
 <div id="authView" class="login-card hidden">
- <div class="auth-shell">
-  <aside class="auth-visual">
-   <div class="auth-orbit auth-orbit-one"></div><div class="auth-orbit auth-orbit-two"></div>
-   <div class="auth-visual-top"><span class="auth-live-dot"></span><span>بوابة الموظفين</span></div>
-   <div class="auth-brand"><img src="icon-192.png" alt="أيقونة نظام الإجازات"><h1>نظام الإجازات</h1><p>كل ما يخص إجازاتك في مكان واحد</p></div>
-   <div class="auth-visual-copy"><span class="auth-kicker">WORK SMARTER</span><h2>إدارة أسهل.<br>متابعة أوضح.</h2><p>تابع طلبات الإجازات، واعرف جدولك، واطّلع على التشكيل الأسبوعي من تجربة واحدة بسيطة.</p></div>
-   <div class="auth-visual-foot"><span>إدارة منظمة</span><i></i><span>وصول آمن</span><i></i><span>متابعة مستمرة</span></div>
-  </aside>
+ <div class="auth-shell auth-compact">
   <section class="auth-form-side">
-   <div class="auth-form-heading"><span class="auth-form-icon">✦</span><div><small>مرحبًا بك من جديد</small><h2>تسجيل الدخول</h2></div></div>
-   <div id="loginPane"><p class="auth-subtitle">أدخل بيانات حسابك للمتابعة إلى مساحة العمل.</p><div class="field"><label>الرقم الوظيفي أو البريد الإلكتروني للحسابات القديمة</label><input id="loginEmail" type="text" autocomplete="username" placeholder="مثال: 12345"></div><div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></div><button class="btn primary" id="loginBtn"><span>دخول إلى النظام</span><b>←</b></button><button class="btn" id="showRegister">تفعيل حساب موظف جديد</button></div>
-   <div id="registerPane" class="hidden"><h2>تفعيل حساب موظف</h2><p class="muted">أدخل رقمك الوظيفي وكود التفعيل الذي استلمته من مسؤول النظام، ثم اختر كلمة مرور خاصة بك.</p><div class="field"><label>الرقم الوظيفي</label><input id="regEmployeeNo" type="text" autocomplete="username" maxlength="30"></div><div class="field"><label>كود التفعيل</label><input id="inviteCode" autocomplete="one-time-code"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="regPassword" type="password" autocomplete="new-password"></div><button class="btn teal" id="registerBtn">إنشاء الحساب وتفعيله</button><button class="btn" id="showLogin">رجوع للدخول</button></div>
+   <div class="auth-form-heading"><img class="auth-login-logo" src="icon-192.png" alt="نظام الإجازات"><div><h2>نظام الإجازات</h2><small>تسجيل الدخول</small></div></div>
+   <div id="loginPane"><div class="field"><label>الرقم الوظيفي أو البريد الإلكتروني</label><input id="loginEmail" type="text" autocomplete="username" placeholder="الرقم الوظيفي أو البريد الإلكتروني"></div><div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div><button class="btn primary" id="loginBtn"><span>دخول</span><b>←</b></button><button class="btn" id="showRegister">تفعيل حساب موظف جديد</button></div>
+   <div id="registerPane" class="hidden"><h2>تفعيل حساب موظف</h2><div class="field"><label>الرقم الوظيفي</label><input id="regEmployeeNo" type="text" autocomplete="username" maxlength="30"></div><div class="field"><label>كود التفعيل</label><input id="inviteCode" autocomplete="one-time-code"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="regPassword" type="password" autocomplete="new-password"></div><button class="btn teal" id="registerBtn">تفعيل الحساب</button><button class="btn" id="showLogin">رجوع للدخول</button></div>
    <div id="authMsg" class="statusline"></div>
-   <div class="auth-security-note"><span>♢</span> بيانات الدخول مخصصة لصاحب الحساب فقط</div>
   </section>
  </div>
 </div>
