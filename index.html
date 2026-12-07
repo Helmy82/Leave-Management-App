@@ -844,11 +844,11 @@ function msg(s,ok=false){$('authMsg').textContent=s;$('authMsg').style.color=ok?
 function dateObj(s){return new Date(s+'T12:00:00')}function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function startWeek(d){let x=new Date(d),n=0;x.setDate(x.getDate()-(x.getDay()-n+7)%7);x.setHours(12,0,0,0);return x}
 function plusDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
-function fmtDate(v){let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));return m?`${m[3]}/${m[2]}/${m[1]}`:String(v||'')}
-function shortDate(d){return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`}
+function fmtDate(v){let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));return m?`${m[3]}\u200F/\u200F${m[2]}\u200F/\u200F${m[1]}`:String(v||'')}
+function shortDate(d){return `${String(d.getDate()).padStart(2,'0')}\u200F/\u200F${String(d.getMonth()+1).padStart(2,'0')}`}
 function fmtDayLong(v){return `${dateObj(v).toLocaleDateString('ar-EG',{weekday:'long'})} ${fmtDate(v)}`}
-function fmtDT(d){let p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
-function parseDateInput(t){t=String(t||'').trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);let m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(t),y,mo,d;if(m){d=+m[1];mo=+m[2];y=+m[3]}else if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)){y=+m[1];mo=+m[2];d=+m[3]}else return null;let dt=new Date(y,mo-1,d,12);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function fmtDT(d){let p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}\u200F/\u200F${p(d.getMonth()+1)}\u200F/\u200F${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function parseDateInput(t){t=String(t||'').replace(/[\u200E\u200F]/g,'').trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);let m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(t),y,mo,d;if(m){d=+m[1];mo=+m[2];y=+m[3]}else if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)){y=+m[1];mo=+m[2];d=+m[3]}else return null;let dt=new Date(y,mo-1,d,12);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
 function workDays(from,to){let n=0;for(let d=dateObj(from),i=0;ds(d)<=to&&i<800;d=plusDays(d,1),i++){let g=d.getDay();if(g!==5&&g!==6)n++}return n}
 let calStart=(()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),1,12)})(),calSpan=1;
 const NO_WORKDAYS='الفترة المختارة لا تتضمن أيام عمل (الأحد إلى الخميس).';
