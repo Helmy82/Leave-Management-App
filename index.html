@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#126d80"><meta name="description" content="نظام الإجازات لإدارة الموظفين والفروع">
+<title>نظام الإجازات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--navy:#203e5e;--blue:#3478a8;--teal:#159b8a;--bg:#f3f7fb;--ink:#203044;--muted:#708196;--line:#e2eaf1;--white:#fff;--red:#c94d58;--gold:#d49b31;--shadow:0 8px 24px #203e5e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:13px}header{background:linear-gradient(120deg,#203e5e,#3478a8);color:#fff;padding:17px max(16px,calc((100% - 1160px)/2));box-shadow:0 4px 16px #17365320}.brand{font-size:10px;letter-spacing:1px;color:#c8deef}header h1{font-size:21px;margin:7px 0 4px}header p{font-size:11px;color:#dceaf4;margin:0}main{max-width:1160px;margin:18px auto;padding:0 14px}.hidden{display:none!important}.panel,.tile,.stat{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.panel{padding:15px;margin-bottom:13px}.panel h2{font-size:15px;color:var(--navy);margin:0 0 12px}.panel h3{font-size:13px;color:var(--navy);margin:0 0 8px}.muted{font-size:11px;color:var(--muted);line-height:1.8}.hint{padding:10px 12px;border-radius:10px;background:#eef8f7;border:1px solid #cfece7;color:#326a63;font-size:11px;line-height:1.8;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:11px;color:#607286;margin:0 0 5px}.field input,.field select,.field textarea,input,select,textarea{width:100%;min-width:0;border:1px solid #cfdae5;border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit;font-size:12px;margin-bottom:8px}.field textarea{min-height:65px}.btn{border:0;border-radius:9px;padding:9px 13px;background:#eaf0f6;color:var(--navy);font:inherit;font-weight:bold;font-size:11px;cursor:pointer}.btn.primary{background:var(--navy);color:#fff}.btn.teal{background:var(--teal);color:#fff}.btn.red{background:#fff0f0;color:#a52c38}.btn.gold{background:#fff6df;color:#8a5b00}.btn:disabled{opacity:.45;cursor:not-allowed}.actions,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{padding:15px 12px;text-align:center;cursor:pointer;transition:.15s}.tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px #203e5e18}.tile .ico{font-size:24px;display:block;margin-bottom:7px}.tile b{font-size:12px;color:var(--navy)}.stat{padding:13px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:7px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:bold;background:#eaf1f8;color:#315b7b}.tag.green{background:#e5f7ee;color:#187348}.tag.yellow{background:#fff4d9;color:#946400}.tag.red{background:#ffebed;color:#a83240}.tag.blue{background:#e8f2fb;color:#2a6391}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:620px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:#718197;font-weight:normal;white-space:nowrap;background:#f8fafc}td .btn{padding:6px 8px;font-size:10px}.empty{text-align:center;color:var(--muted);padding:22px}.calendar-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{background:#f8fbfe;border:1px solid var(--line);border-radius:11px;padding:10px 5px;text-align:center;cursor:pointer}.day strong{display:block;color:var(--navy);font-size:20px;margin:7px 0}.day small{font-size:10px;color:var(--muted)}.day:hover{border-color:var(--blue)}.modal{position:fixed;inset:0;background:#14283b88;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.modalbox{background:#fff;border-radius:16px;padding:17px;width:min(520px,100%);max-height:80vh;overflow:auto;box-shadow:0 15px 50px #0003}.person{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.audit{padding:10px 12px;border:1px solid var(--line);border-right:4px solid var(--teal);border-radius:10px;margin:8px 0;background:#fbfdff}.audit small{display:block;color:var(--muted);margin-top:5px}.login-card{max-width:500px;margin:30px auto}.topbar #backBtn{display:none}.employee-welcome{background:linear-gradient(120deg,#eaf5ff,#f0fbf8);border:1px solid #d8e9f4;border-radius:16px;padding:16px;margin-bottom:12px}.employee-welcome h2{margin:0 0 6px;color:var(--navy);font-size:17px}.employee-welcome p{margin:0;color:#607286;font-size:11px;line-height:1.8}.employee-home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.employee-mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px}.employee-mini b{display:block;color:var(--navy);margin-bottom:5px}.employee-mini small{color:var(--muted);line-height:1.7}.footer{text-align:center;color:var(--muted);font-size:10px;padding:15px}.statusline{font-size:11px;margin:8px 0}.weeknav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}@media(max-width:650px){header h1{font-size:18px}.panel{padding:12px}.calendar-week{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}table{min-width:680px}}
+
+/* V7: compact mobile-first layout */
+header{padding:10px 14px;box-shadow:0 2px 10px #17365320}header h1{font-size:15px;margin:0;text-align:center}
+main{max-width:640px;margin:10px auto;padding:0 10px}
+.panel{padding:11px;margin-bottom:10px;border-radius:13px}.panel h2{font-size:14px;margin:0 0 9px}
+.topbar{margin-bottom:9px;flex-wrap:nowrap}.topbar .actions{flex-wrap:nowrap;flex-shrink:0}.topbar .btn{padding:7px 10px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tile{padding:10px 4px;border-radius:12px;aspect-ratio:1/.9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tile:hover{transform:none}.tile .ico{font-size:22px;margin:0}.tile b{font-size:11px;line-height:1.4}
+.statsrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin-bottom:10px}
+.statsrow .stat{padding:8px 4px;text-align:center;border-radius:12px}.statsrow .stat span{display:block;font-size:10px;line-height:1.4}.statsrow .stat strong{font-size:20px;margin-top:3px}
+.list,.weeklist{display:flex;flex-direction:column;gap:7px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:7px}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.item-head b{font-size:13px;color:var(--navy);overflow-wrap:anywhere}
+.item-meta{display:flex;flex-wrap:wrap;gap:5px}.item-meta span{background:#f1f6fa;color:#566a7f;border-radius:6px;padding:3px 8px;font-size:10.5px}
+.item .actions{gap:6px}.item .btn{padding:6px 9px;font-size:10px}
+.dayrow{display:flex;align-items:center;justify-content:space-between;background:#f8fbfe;border:1px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer}
+.dayrow.today{border-color:var(--teal);background:#f0faf8}.dayrow b{display:block;color:var(--navy);font-size:13px}.dayrow small{font-size:10px;color:var(--muted)}
+.dayrow .count{min-width:34px;height:34px;border-radius:9px;background:#e1f4f1;color:#087f7a;display:grid;place-items:center;font-weight:bold;font-size:15px}.dayrow .count.zero{background:#eef2f6;color:#8a99ab}
+.weeknav{margin-bottom:8px}.weeknav b{font-size:11px;text-align:center}.weeknav .btn{padding:7px 9px}
+.hint{font-size:10.5px;padding:8px 10px}.footer{padding:8px;font-size:9px}
+.hidden{display:none!important}
+
+/* V7: monthly calendar */
+.rangebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:9px}.rangebar .btn{padding:8px 4px;font-size:11px}.rangebar .btn.active{background:var(--navy);color:#fff}
+.monthblock{margin-bottom:14px}.monthhead{display:flex;justify-content:space-between;align-items:center;margin:2px 0 7px}.monthhead b{color:var(--navy);font-size:13px}
+.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.mdow{text-align:center;font-size:10px;color:var(--muted);padding-bottom:2px}
+.mcell{aspect-ratio:1/.85;border:1px solid var(--line);background:#f8fbfe;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--navy);cursor:pointer}
+.mcell.has{font-weight:bold}.mcell.capacity-green{background:#e8f7ee;border-color:#a8dfbb;color:#176b3a}.mcell.capacity-yellow{background:#fff5d9;border-color:#f0d27c;color:#91620b}.mcell.capacity-red{background:#fde9e8;border-color:#efaaa7;color:#a52d2a}.mcell.today{outline:2px solid var(--teal);outline-offset:-1px}
+.mcell em{font-style:normal;font-size:10px;border-radius:8px;padding:0 6px;min-width:24px;text-align:center;background:#27834d;color:#fff}.mcell.capacity-yellow em{background:#bd8612}.mcell.capacity-red em{background:#c33d37}.mcell.mpad{visibility:hidden;cursor:default}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 12px;font-size:11px;color:var(--muted)}.calendar-legend span{display:flex;align-items:center;gap:5px}.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.legend-dot.green{background:#27834d}.legend-dot.yellow{background:#d5a126}.legend-dot.red{background:#c33d37}
+.codebox{direction:ltr;text-align:center;font:bold 19px/1.6 monospace;letter-spacing:1.5px;background:#f1f6fa;border:1px dashed #9fb6c9;border-radius:10px;padding:12px;margin:10px 0;user-select:all;word-break:break-all}
+/* V7: smaller tiles, distinct icons, deeper shadow */
+.tiles{gap:7px}
+.tile{aspect-ratio:auto;min-height:72px;padding:8px 3px 7px;gap:5px;border-radius:13px;border:1px solid #e3ecf5;box-shadow:0 7px 14px -4px rgba(23,50,79,.28),0 2px 4px rgba(23,50,79,.14)}
+.tile:active{transform:translateY(1px);box-shadow:0 3px 7px -2px rgba(23,50,79,.28)}
+.tile .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin:0;box-shadow:0 4px 8px rgba(23,50,79,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.tile .ico svg{width:19px;height:19px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tile b{font-size:10.5px;line-height:1.3}
+
+/* تعديلات الواجهة المطلوبة: بانر أسبوعي أصغر، أزرار أوضح، وتوزيع الرئيسية والخروج */
+.btn{box-shadow:0 3px 9px rgba(32,62,94,.18),0 1px 2px rgba(32,62,94,.10);transition:box-shadow .18s ease,transform .18s ease}
+.btn:hover{box-shadow:0 5px 13px rgba(32,62,94,.25),0 2px 4px rgba(32,62,94,.12);transform:translateY(-1px)}
+.btn:active{transform:translateY(0);box-shadow:0 1px 3px rgba(32,62,94,.18)}
+.topbar{position:relative;justify-content:center;padding-inline:92px;min-height:42px}
+.topbar>div:first-child{text-align:center;min-width:0}
+.topbar .actions{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;pointer-events:none}
+.topbar .actions .btn{pointer-events:auto;position:relative;z-index:1}
+#homePage>.panel:has(#weekSummary){padding:8px 10px;margin-bottom:7px}
+#homePage>.panel:has(#weekSummary) h2{font-size:12px;margin-bottom:5px}
+#homePage .weeknav{margin-bottom:5px}
+#homePage .weeknav .btn{padding:5px 8px;font-size:10px}
+#homePage .weeknav b{font-size:10px}
+#homePage .weeklist{gap:4px}
+#homePage .dayrow{padding:5px 9px;border-radius:8px;min-height:35px}
+#homePage .dayrow b{font-size:11px}
+#homePage .dayrow small{font-size:9px}
+#homePage .dayrow .count{min-width:27px;height:27px;border-radius:7px;font-size:12px}
+@media(max-width:520px){.topbar{padding-inline:76px}.topbar .btn{padding:6px 8px;font-size:10px}#homePage>.panel:has(#weekSummary){padding:7px 8px}}
+
+
+
+
+/* تحسين بصري خاص بصفحة الموظفين فقط */
+.staff-branch-group{margin:0 0 14px}.staff-branch-heading{display:flex;justify-content:space-between;align-items:center;margin:8px 2px;padding:8px 10px;border-radius:9px;background:#eaf3f8;color:#203e5e;font-size:13px}.staff-branch-heading span{font-size:10px;color:#708196;font-weight:normal}#page-staff .panel{box-shadow:0 7px 22px rgba(32,62,94,.09),0 2px 5px rgba(32,62,94,.04);border-color:#dce6ef}
+#page-staff .panel h2{display:flex;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid #edf1f5}
+#page-staff .panel h2:before{content:"";width:5px;height:19px;border-radius:8px;background:linear-gradient(180deg,#159b8a,#3478a8);display:inline-block}
+#page-staff #staffForm{background:linear-gradient(135deg,#fbfdff,#f5f9fc);border:1px solid #e5edf4;border-radius:13px;padding:12px;box-shadow:inset 0 1px 0 #fff}
+#page-staff .field input,#page-staff .field select{border:1px solid #d5e0ea;border-radius:11px;background:#fff;box-shadow:0 2px 5px rgba(32,62,94,.045);transition:border-color .18s,box-shadow .18s,transform .18s}
+#page-staff .field input:focus,#page-staff .field select:focus{border-color:#159b8a;box-shadow:0 0 0 3px rgba(21,155,138,.12),0 4px 10px rgba(32,62,94,.08);outline:none}
+#page-staff #staffTable .list{gap:10px}
+#page-staff #staffTable .item{position:relative;overflow:hidden;background:linear-gradient(115deg,#fff 0%,#fbfdff 100%);border:1px solid #dfe8f0;border-radius:15px;padding:12px 13px;gap:9px;box-shadow:0 4px 12px rgba(32,62,94,.065),0 1px 3px rgba(32,62,94,.04);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#page-staff #staffTable .item:before{content:"";position:absolute;right:0;top:10px;bottom:10px;width:4px;border-radius:5px 0 0 5px;background:linear-gradient(180deg,#159b8a,#65b6d1)}
+#page-staff #staffTable .item:hover{transform:translateY(-2px);border-color:#c6d8e7;box-shadow:0 9px 20px rgba(32,62,94,.11)}
+#page-staff #staffTable .item-head{padding-right:5px}
+#page-staff #staffTable .item-head b{font-size:14px;font-weight:800;color:#173b5c;line-height:1.6}
+#page-staff #staffTable .item-head .tag{padding:5px 10px;border:1px solid transparent;box-shadow:0 2px 5px rgba(32,62,94,.06)}
+#page-staff #staffTable .item-head .tag.green{border-color:#ccebdc}
+#page-staff #staffTable .item-head .tag.yellow{border-color:#f2e2b9}
+#page-staff #staffTable .item-head .tag.red{border-color:#f2cfd2}
+#page-staff #staffTable .item-meta{gap:7px}
+#page-staff #staffTable .item-meta span{background:#f1f6fa;border:1px solid #e3ebf2;border-radius:8px;padding:5px 9px;font-size:10.5px;color:#4d647a;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+#page-staff #staffTable .actions{padding-top:2px;gap:7px}
+#page-staff #staffTable .item .btn{border-radius:9px;padding:7px 11px;box-shadow:0 3px 7px rgba(32,62,94,.10);transition:transform .15s,box-shadow .15s}
+#page-staff #staffTable .item .btn:hover{transform:translateY(-1px);box-shadow:0 5px 11px rgba(32,62,94,.15)}
+#page-staff #staffTable .item .btn.teal{box-shadow:0 3px 8px rgba(21,155,138,.2)}
+#page-staff #staffTable .item .btn.red{background:#fff1f1;border:1px solid #f5dada}
+#page-staff #staffTable .item .btn.gold{background:#fff8e8;border:1px solid #f2e5c6}
+@media(max-width:480px){#page-staff #staffTable .item{padding:11px 10px}#page-staff #staffTable .item-head{align-items:flex-start}#page-staff #staffTable .item-head b{font-size:13px}#page-staff #staffTable .item-meta span{font-size:10px}}
+
+.profile-roster-head,.profile-roster-person{display:grid;grid-template-columns:minmax(95px,1.1fr) 3fr;gap:5px;align-items:stretch;margin-bottom:6px}.profile-roster-head{font-size:10px;color:#708196}.profile-roster-dayhead{text-align:center;font-weight:bold;background:#f1f6fa;border-radius:7px;padding:5px 1px}.profile-roster-dayhead small{display:block;font-weight:normal}.profile-roster-week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.profile-roster-name{display:flex;flex-direction:column;justify-content:center;padding:5px 7px;background:#f8fafc;border-radius:8px;overflow-wrap:anywhere}.profile-roster-name b{font-size:10px;color:#203e5e}.profile-roster-name small{font-size:9px;color:#708196}.profile-roster-cell{text-align:center;border-radius:7px;padding:6px 1px;font-size:9px;line-height:1.3;background:#eefaf1;color:#187348}.profile-roster-cell small{display:block;font-size:8px}.profile-roster-cell.leave{background:#fff0ef;color:#b4382f}.profile-roster-cell.off{background:#f0f2f5;color:#7a8896}@media(max-width:450px){.profile-roster-head,.profile-roster-person{grid-template-columns:minmax(76px,1fr) 3.3fr;gap:3px}.profile-roster-cell{font-size:8px}.profile-roster-name b{font-size:9px}}
+/* تحسين صفحة الموظف: بطاقة بيانات رأسية وبانر ملون للطلبات السابقة */
+#page-profile .profile-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffffff 0%,#f3f9ff 58%,#effaf7 100%);border:1px solid #d9e7f1;border-radius:16px;padding:13px;box-shadow:0 8px 20px rgba(32,62,94,.12),0 2px 5px rgba(32,62,94,.06)}
+#page-profile .profile-card:before{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#3478a8,#159b8a)}
+#page-profile .profile-name{display:flex;align-items:center;gap:10px;padding:2px 5px 12px;border-bottom:1px solid #e2ebf2;color:#173b5c}
+#page-profile .profile-name b{font-size:15px;font-weight:800;line-height:1.6}
+#page-profile .profile-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#3478a8,#159b8a);color:#fff;font-size:17px;font-weight:bold;box-shadow:0 4px 10px rgba(32,94,125,.22)}
+#page-profile .profile-details{display:flex;flex-direction:column;gap:7px;padding:11px 4px 1px}
+#page-profile .profile-detail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;background:rgba(255,255,255,.82);border:1px solid #e2ebf2;border-radius:9px;box-shadow:0 2px 6px rgba(32,62,94,.055)}
+#page-profile .profile-detail span{font-size:10.5px;color:#718197;white-space:nowrap}
+#page-profile .profile-detail b{font-size:11px;color:#294b68;text-align:left;overflow-wrap:anywhere}
+#page-profile>.panel:nth-child(2)>h2{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px;margin:-1px -1px 12px;border-radius:11px;background:linear-gradient(105deg,#e8f3ff 0%,#eaf8f5 52%,#fff5e8 100%);border:1px solid #dceaf2;color:#214f70;box-shadow:0 4px 10px rgba(32,62,94,.08)}
+#page-profile>.panel:nth-child(2)>h2:before{content:"▤";display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#3478a8,#159b8a);color:#fff;font-size:14px;box-shadow:0 3px 7px rgba(32,94,125,.18)}
+#page-profile .my-request-list{gap:9px}
+#page-profile .my-request-item{position:relative;overflow:hidden;padding:11px 12px;background:linear-gradient(115deg,#fff 0%,#fbfdff 100%);border:1px solid #dfe9f1;border-radius:13px;box-shadow:0 5px 13px rgba(32,62,94,.085),0 1px 3px rgba(32,62,94,.04);transition:transform .16s ease,box-shadow .16s ease}
+#page-profile .my-request-item:before{content:"";position:absolute;right:0;top:8px;bottom:8px;width:4px;border-radius:5px;background:linear-gradient(180deg,#3478a8,#159b8a)}
+#page-profile .my-request-item .item-head{padding-right:5px}
+#page-profile .my-request-item .item-head b{font-size:12px;color:#214b6b}
+#page-profile .my-request-item .item-meta{padding-right:5px;gap:6px}
+#page-profile .my-request-item .item-meta span{background:#f0f6fb;border:1px solid #e0eaf2;border-radius:7px;padding:4px 8px;color:#506b82}
+#page-profile .my-request-empty{padding:20px 12px;background:linear-gradient(120deg,#f2f8ff,#f0faf7);border:1px dashed #cbdde9;border-radius:12px}
+@media(max-width:420px){#page-profile .profile-detail{padding:7px 8px}#page-profile .profile-name b{font-size:13px}}
+
+
+/* Weekly leave banner: show employee names instead of numeric totals */
+.week-names-row{align-items:flex-start;gap:12px;padding:10px 12px}
+.week-day-info{min-width:105px;display:flex;flex-direction:column;gap:3px}
+.week-day-info small{font-size:10px;color:var(--muted,#64748b)}
+.week-name-list{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center}
+.week-name-chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:10px;background:linear-gradient(135deg,#e8f3ff,#dcecff);color:#205a9a;border:1px solid #c7def8;box-shadow:0 2px 6px rgba(36,91,150,.13);font-size:12px;font-weight:700}
+.week-no-leave{font-size:11px;color:#8a94a3}
+@media(max-width:520px){.week-names-row{gap:8px;padding:9px}.week-day-info{min-width:82px}.week-name-chip{font-size:11px;padding:4px 8px}}
+
+}
+
+/* ===== : top identity bar only on home ===== */
+.home-admin-info{display:none!important}
+#appView:not(.is-home) .topbar-info{display:none}
+#appView.admin-mode .topbar-info{display:none!important}
+#adminFooterInfo{margin-top:4px;font-size:9px;line-height:1.5;color:#8492a2}
+#page-calendar.employee-readonly [data-abs]{pointer-events:none;cursor:default}
+.topbar .actions{margin-inline-start:auto}
+.topbar-info{min-width:0}.topbar-info #whoLabel{font-size:12px;overflow-wrap:anywhere}
+/* ===== : roster ===== */
+#page-calendar .panel{margin-bottom:10px}
+.rs-top select{width:100%;padding:11px 12px;font-size:14px;font-weight:800;border-radius:11px;border:1px solid #cfdceb;background:#fff;color:var(--navy)}
+.rs-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.rs-dbtn{border:1px solid var(--line);background:#f8fbfe;border-radius:10px;padding:6px 0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--navy)}
+.rs-dbtn small{font-size:10px;color:var(--muted)}.rs-dbtn b{font-size:14px}
+.rs-dbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}.rs-dbtn.on small{color:#cfe0ef}
+.rs-dbtn:disabled{opacity:.4;cursor:default}
+.rs-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.rs-stat{border-radius:11px;padding:7px 2px;text-align:center;background:#f4f8fc;border:1px solid var(--line)}
+.rs-stat span{display:block;font-size:10px;color:var(--muted);line-height:1.4}.rs-stat strong{display:block;font-size:20px;color:var(--navy)}
+.rs-stat.ok{background:#eefaf1;border-color:#cbe9d3}.rs-stat.ok strong{color:#1f7a45}
+.rs-stat.lv{background:#fff1f0;border-color:#f1cfcb}.rs-stat.lv strong{color:#b4382f}
+.rs-stat.cv{background:#eef6ff;border-color:#c8dcf5}.rs-stat.cv strong{color:#1f5fae}
+.rs-stat.no{background:#fff8e8;border-color:#f3dba8}.rs-stat.no strong{color:#b36b00}
+.rs-stat.no.alert{background:#fde8e6;border-color:#f0b6b0}.rs-stat.no.alert strong{color:#c0392b}
+.rs-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);margin-bottom:8px}
+.rs-tools{display:flex;gap:6px}.rs-tools .btn{flex:1;font-size:11.5px;padding:10px 6px}.rs-tools .btn:disabled{opacity:.45}
+.rs-branch{background:#fff;border:1px solid #dbe6f0;border-radius:14px;margin-bottom:10px;box-shadow:0 6px 14px -5px rgba(23,50,79,.25);overflow:hidden}
+.rs-bhead{width:100%;display:flex;align-items:center;gap:8px;padding:13px 12px;border:0;background:linear-gradient(105deg,#eaf3ff,#eaf8f5);font:inherit;cursor:pointer;text-align:right}
+.rs-bname{font-size:15px;font-weight:800;color:#173b5c;flex:1}
+.rs-bmeta{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.rs-chev{transition:.2s;color:#4d6a85;font-size:13px}.rs-branch.open .rs-chev{transform:rotate(180deg)}
+.rs-bbody{padding:10px}.rs-bbody.hidden{display:none}
+.rs-group{margin-bottom:12px}
+.rs-ghead{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--jc);margin:0 0 7px;padding:6px 9px;border-radius:9px;background:var(--jt)}
+.rs-ghead em{font-style:normal;margin-inline-start:auto;font-size:11px;background:var(--jc);color:#fff;border-radius:10px;padding:1px 9px}
+.rs-dot{width:11px;height:11px;border-radius:50%;background:var(--jc);flex:0 0 auto}
+.rs-person{border:1px solid #e1eaf2;border-inline-start:6px solid var(--jc);border-radius:12px;padding:10px;margin-bottom:9px;background:#fff;box-shadow:0 3px 8px -2px rgba(23,50,79,.12)}
+.rs-ptop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.rs-name{font-size:14.5px;color:#102f4c;font-weight:800;line-height:1.5}
+.rs-job{font-size:10.5px;font-weight:800;color:var(--jc);background:var(--jt);border-radius:10px;padding:3px 10px}
+.rs-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.rs-chip{border:1px solid #e0e9f1;border-radius:9px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#f6f8fa;font:inherit;min-width:0;min-height:54px}
+.rs-chip i{font-style:normal;font-size:9px;color:#6b7f93}.rs-chip b{font-size:13px;color:#1b3b57}
+.rs-chip .st{font-size:9.5px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.rs-chip.present{background:#eefaf1;border-color:#cbe9d3}.rs-chip.present .st{color:#1f8a4c;font-size:12px}
+.rs-chip.off{background:#f1f3f6;opacity:.7}.rs-chip.off .st{color:#8a98a8}
+.rs-chip.leave{cursor:pointer}.rs-chip.leave.open{background:#fff1f0;border-color:#efb9b3}.rs-chip.leave.open .st{color:#c0392b;font-size:14px}
+.rs-chip.leave.covered{background:#eef6ff;border-color:#b9d3f3}.rs-chip.leave.covered .st{color:#1f5fae}
+.rs-chip.sel{outline:2px solid var(--navy);outline-offset:1px}
+.rs-cover{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.rs-cv{border:1px solid;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;background:#fff}
+.rs-cv.ok{color:#1f5fae;border-color:#b9d3f3;background:#eef6ff}.rs-cv.no{color:#c0392b;border-color:#efb9b3;background:#fff1f0}
+.rs-pick{display:flex;align-items:center;gap:9px;width:100%;padding:11px;margin-bottom:6px;border:1px solid #e1eaf2;border-inline-start:6px solid var(--jc);border-radius:10px;background:#fff;font:inherit;cursor:pointer;text-align:right}
+.rs-pick b{font-size:14px;color:#102f4c;flex:1}.rs-pick small{font-size:10.5px;color:var(--muted)}.rs-pick.on{background:#eef6ff;border-color:#8db6e8}
+.rs-sep{font-size:11px;color:var(--muted);margin:12px 0 6px}
+/* ===== : print ===== */
+#rosterPrint{display:none}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+body.printing-roster>*:not(#rosterPrint){display:none!important}
+body.printing-roster #rosterPrint{display:block;direction:rtl;font-family:Tahoma,Arial,sans-serif;color:#102f4c;background:#fff}
+#rosterPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-branch{page-break-after:always;break-after:page}.rp-branch:last-child{page-break-after:auto;break-after:auto}
+.rp-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #17324f;padding-bottom:6px;margin-bottom:8px}
+.rp-head h1{margin:0;font-size:20px}.rp-head span{font-size:11px;color:#566a7f}
+.rp-sum{font-size:11px;margin:0 0 8px;color:#33485c}.rp-sum b{margin-inline-end:14px}
+.rp-table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}.rp-table th:first-child{width:18%}
+.rp-table th{background:#17324f;color:#fff;padding:5px;border:1px solid #17324f}
+.rp-table td{border:1px solid #9aa9b8;padding:4px 5px;text-align:center;vertical-align:middle}
+.rp-table td.nm{text-align:right;font-weight:800;font-size:12px}
+.rp-table tr.jh td{font-weight:800;text-align:right;font-size:11.5px;padding:5px 8px}
+.rp-table td.pr{background:#eefaf1;color:#1f7a45;font-weight:700}
+.rp-table td.lv{background:#fff1f0}.rp-table td.lv b{color:#b4382f}.rp-table td.lv .cv{display:block;color:#1f5fae;font-weight:700;margin-top:2px}
+.rp-table td.lv .nb{display:block;color:#c0392b;font-weight:800;margin-top:2px}
+.rp-table td.off{background:#eceff3;color:#7a8896}
+.rp-table tr{page-break-inside:avoid;break-inside:avoid}
+}
+
+
+/* Roster clarity refresh */
+#page-calendar>.panel{background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);border:1px solid #dce7f0;box-shadow:0 8px 22px rgba(32,62,94,.08);padding:14px}
+#page-calendar .rs-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:8px}
+#page-calendar .rs-top select{border-color:#cfdeea;box-shadow:0 2px 8px rgba(32,62,94,.05)}
+#page-calendar .weeknav{padding:3px 0 8px;border-bottom:1px solid #eaf0f5}
+#page-calendar .weeknav b{color:#214b6b;font-size:12px}
+#page-calendar .rs-days{gap:5px;margin:10px 0}
+#page-calendar .rs-dbtn{min-height:45px;padding:5px 2px;border-radius:11px;background:#fff;box-shadow:0 2px 5px rgba(32,62,94,.04)}
+#page-calendar .rs-dbtn.on{background:linear-gradient(145deg,#244a6d,#3478a8);box-shadow:0 4px 9px rgba(32,62,94,.18)}
+#page-calendar .rs-stats{gap:5px;margin:10px 0;padding:8px;border-radius:13px;background:#f5f8fb;border:1px solid #e6edf3}
+#page-calendar .rs-stat{border-radius:10px;background:#fff}
+#page-calendar .rs-legend{padding:7px 9px;margin:6px 0;border-radius:10px;background:#f7f9fb;line-height:1.5}
+#rosterContent{display:flex;flex-direction:column;gap:10px}
+#page-calendar .rs-branch{margin:0;border:1px solid #d7e3ed;border-radius:15px;box-shadow:0 5px 14px rgba(32,62,94,.07)}
+#page-calendar .rs-bhead{min-height:52px;padding:11px 13px;background:linear-gradient(110deg,#eef5fb,#f1faf8);transition:background .2s}
+#page-calendar .rs-branch.open .rs-bhead{background:linear-gradient(110deg,#e6f1fb,#e8f7f3);border-bottom:1px solid #dce8ef}
+#page-calendar .rs-bname{font-size:14px}
+#page-calendar .rs-bmeta .tag{font-size:9px;padding:4px 7px}
+#page-calendar .rs-bbody{padding:10px;background:#fbfdff}
+#page-calendar .rs-group{margin:0 0 11px;padding:0 0 2px}
+#page-calendar .rs-ghead{margin-bottom:7px;padding:7px 10px;border-radius:9px;font-size:12px}
+#page-calendar .rs-person{padding:9px;margin-bottom:7px;border:1px solid #e0e8ef;border-inline-start:4px solid var(--jc);border-radius:11px;background:#fff;box-shadow:0 2px 7px rgba(32,62,94,.045)}
+#page-calendar .rs-ptop{margin-bottom:7px}
+#page-calendar .rs-name{font-size:12px}
+#page-calendar .rs-job{font-size:9px;padding:3px 8px}
+#page-calendar .rs-week{gap:3px}
+#page-calendar .rs-chip{min-height:48px;border-radius:8px;padding:4px 1px;background:#f7f9fb}
+#page-calendar .rs-chip i{font-size:8px;color:#76869a}
+#page-calendar .rs-chip b{font-size:12px}
+#page-calendar .rs-chip .st{font-size:9px}
+#page-calendar .rs-chip.present{background:#eef8f1;border-color:#d4ebdc}
+#page-calendar .rs-chip.leave.open{background:#fff3f1;border-color:#f1d0ca}
+#page-calendar .rs-chip.leave.covered{background:#eff6fd;border-color:#d2e2f3}
+#page-calendar .rs-chip.off{background:#f2f4f6}
+#page-calendar .rs-cover{display:none}
+#page-calendar .employee-readonly [data-abs]{pointer-events:none}
+@media(max-width:420px){
+ #page-calendar>.panel{padding:10px}
+ #page-calendar .rs-stats{padding:5px;gap:3px}
+ #page-calendar .rs-stat span{font-size:8px}
+ #page-calendar .rs-stat strong{font-size:17px}
+ #page-calendar .rs-person{padding:7px 5px}
+ #page-calendar .rs-week{gap:2px}
+ #page-calendar .rs-chip{min-height:43px}
+ #page-calendar .rs-chip .st{font-size:8px}
+}
+
+
+/* Slightly smaller roster controls */
+#page-calendar .weeknav .btn{padding:6px 8px;font-size:10px;min-height:32px}
+#page-calendar .rs-dbtn{min-height:40px;padding:4px 1px;border-radius:9px}
+#page-calendar .rs-dbtn small{font-size:9px}
+#page-calendar .rs-dbtn b{font-size:12px}
+#page-calendar .rs-tools .btn{padding:8px 6px;font-size:10px}
+#page-calendar .rs-chip{min-height:43px}
+#page-calendar .rs-cv{padding:5px 8px;font-size:10px}
+@media(max-width:520px){#page-calendar .weeknav .btn{padding:5px 7px;min-height:30px}#page-calendar .rs-dbtn{min-height:38px}}
+
+
+/* Ordered roster matrix: one employee per row, one weekday per column */
+#page-calendar .rs-branch{overflow:hidden}
+#page-calendar .rs-bhead{display:flex;min-height:48px;padding:9px 11px}
+#page-calendar .rs-bmeta{gap:4px}
+#page-calendar .rs-bbody{padding:8px;background:#fff}
+.rs-matrix-hint{font-size:9px;color:#7b8a99;text-align:left;margin:0 3px 5px}
+.rs-matrix-scroll{overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid #e2e9ef;border-radius:10px;background:#fff}
+.rs-matrix{border-collapse:separate;border-spacing:0;width:100%;min-width:710px;table-layout:fixed;font-size:10px}
+.rs-matrix th,.rs-matrix td{padding:5px 4px;text-align:center;vertical-align:middle;border-bottom:1px solid #edf1f4;border-inline-end:1px solid #edf1f4}
+.rs-matrix thead th{position:sticky;top:0;z-index:2;background:#f1f6fa;color:#425c72;font-size:9px;font-weight:800;height:38px}
+.rs-matrix .rs-matrix-name{position:sticky;right:0;z-index:3;width:145px;min-width:145px;text-align:right;background:#f8fafc;box-shadow:-2px 0 4px #1f3a550d}
+.rs-matrix thead .rs-matrix-name{z-index:4;background:#edf3f7}
+.rs-matrix-day{width:78px}
+.rs-matrix-day span,.rs-matrix-day small{display:block}.rs-matrix-day small{font-weight:normal;color:#708196;font-size:8px;margin-top:2px}
+.rs-matrix-day.selected{background:#e2edf7;color:#1e4c70}
+.rs-matrix-person th{height:43px;font-weight:normal}
+.rs-matrix-person .rs-matrix-name b{display:block;font-size:10px;color:#203e5e;line-height:1.35}
+.rs-matrix-person .rs-matrix-name small{display:block;font-size:8px;color:#75869a;margin-top:2px}
+.rs-matrix-present span{display:inline-block;border-radius:6px;padding:4px 5px;background:#edf7ef;color:#257447;font-weight:700;font-size:9px;white-space:nowrap}
+.rs-matrix-leavebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:30px;padding:3px 2px;border:1px solid #f0d1cc;border-radius:7px;background:#fff3f1;color:#b13b32;font:inherit;cursor:pointer}
+.rs-matrix-leavebtn b{font-size:9px}.rs-matrix-leavebtn small{font-size:7px;line-height:1.2;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rs-matrix-leavebtn.covered{background:#eff6fd;color:#245d92;border-color:#d1e2f2}
+.rs-matrix-off{background:#f4f5f7;color:#9aa5b1;font-size:12px}
+.rs-matrix-group th{position:static;text-align:right!important;padding:5px 9px;background:var(--jt);color:var(--jc);font-size:9px;font-weight:800}
+.rs-matrix-group .rs-dot{display:inline-block;width:7px;height:7px;margin-inline-end:6px;vertical-align:middle}
+.rs-matrix-group em{float:left;font-style:normal;color:#fff;background:var(--jc);border-radius:10px;padding:1px 7px;font-size:8px}
+#page-calendar.employee-readonly .rs-matrix-leavebtn{pointer-events:none;cursor:default}
+@media(max-width:480px){
+ .rs-matrix{min-width:670px}
+ .rs-matrix .rs-matrix-name{width:118px;min-width:118px}
+ .rs-matrix-day{width:69px}
+ .rs-matrix th,.rs-matrix td{padding:4px 3px}
+ .rs-matrix-hint{text-align:right}
+}
+
+
+/* Compact, text-only home navigation strip */
+#homeTiles.tiles{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;margin:0 0 10px;padding:2px 1px 7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#cbd7e1 transparent}
+#homeTiles .nav-strip-btn{appearance:none;-webkit-appearance:none;flex:0 0 auto;min-width:74px;max-width:112px;min-height:34px;aspect-ratio:auto;padding:6px 9px;border:1px solid #e0e8ef;border-radius:9px;background:#fff;box-shadow:0 2px 5px rgba(32,62,94,.06);color:#53697d;font:400 10px/1.35 Tahoma,Arial,sans-serif;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center}
+#homeTiles .nav-strip-btn:active{background:#edf5fa;border-color:#c9dbe8;transform:none;box-shadow:0 1px 3px rgba(32,62,94,.08)}
+#homeTiles .nav-strip-btn:focus-visible{outline:2px solid #70a9c8;outline-offset:1px}
+#homeTiles.tiles::-webkit-scrollbar{height:4px}#homeTiles.tiles::-webkit-scrollbar-thumb{background:#cbd7e1;border-radius:5px}
+
+
+/* Restore original icon-tile navigation, in a smaller compact size */
+#homeTiles.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-wrap:initial;align-items:stretch;gap:5px;margin:0 0 8px;padding:0;overflow:visible;scrollbar-width:auto}
+#homeTiles .home-icon-tile{appearance:none;min-width:0;max-width:none;min-height:57px;aspect-ratio:auto;padding:5px 3px;gap:4px;border:1px solid #e3ecf5;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(23,50,79,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal}
+#homeTiles .home-icon-tile .ico{width:27px;height:27px;border-radius:8px;font-size:17px}
+#homeTiles .home-icon-tile .ico svg{width:16px;height:16px}
+#homeTiles .home-icon-tile b{font-size:9px;font-weight:500;line-height:1.2;color:#344d63;text-align:center}
+#homeTiles .home-icon-tile:hover{transform:translateY(-1px)}
+@media(max-width:380px){#homeTiles.tiles{gap:4px}#homeTiles .home-icon-tile{min-height:53px;padding:4px 2px}#homeTiles .home-icon-tile .ico{width:25px;height:25px}#homeTiles .home-icon-tile b{font-size:8.5px}}
+
+
+/* App-wide visual comfort pass */
+:root{--navy:#24435f;--blue:#397ba4;--teal:#218f83;--bg:#f4f7fa;--ink:#2d3d4d;--muted:#778696;--line:#e3eaf0;--shadow:0 3px 12px rgba(32,62,94,.055)}
+body{font-size:12px;line-height:1.5;background:#f4f7fa;color:#304253}
+header{padding:9px 14px;background:linear-gradient(115deg,#234561,#397ba4);box-shadow:0 2px 8px rgba(25,50,75,.12)}
+header h1{font-size:15px;letter-spacing:.1px;margin:0;font-weight:700}
+main{max-width:720px;margin:12px auto;padding:0 10px}
+.panel,.tile,.stat{border-color:#e4ebf1;box-shadow:0 3px 12px rgba(32,62,94,.055)}
+.panel{padding:12px;margin-bottom:10px;border-radius:13px}
+.panel h2{font-size:13px;line-height:1.4;margin:0 0 9px;color:#294c68}
+.panel h3{font-size:11.5px;margin:0 0 7px}
+.muted{font-size:10px;line-height:1.65;color:#788797}
+.hint{padding:8px 10px;border-radius:9px;font-size:10px;line-height:1.65;margin:7px 0}
+.btn{font-size:10px;padding:7px 10px;border-radius:8px;box-shadow:0 1px 4px rgba(32,62,94,.08);font-weight:600;transition:background .15s ease,box-shadow .15s ease}
+.btn:hover{transform:none;box-shadow:0 2px 6px rgba(32,62,94,.12)}
+.btn:active{transform:scale(.985)}
+.actions{gap:6px}
+.topbar{min-height:36px;margin-bottom:7px}
+.topbar .btn{font-size:9.5px;padding:6px 9px}
+.tile{border-radius:10px}
+.statsrow{gap:6px;margin-bottom:8px}
+.statsrow .stat{padding:7px 4px;border-radius:10px}
+.statsrow .stat span{font-size:9px}
+.statsrow .stat strong{font-size:18px;margin-top:2px}
+.item{padding:9px 10px;border-radius:10px;gap:6px}
+.item-head b{font-size:11.5px}
+.item-meta{gap:4px}.item-meta span{font-size:9px;padding:3px 7px}
+.tag{font-size:9px;padding:3px 7px}
+.field label{font-size:10px;margin-bottom:4px}
+.field input,.field select,.field textarea,input,select,textarea{font-size:11px;padding:8px 9px;border-radius:8px;margin-bottom:7px}
+.field textarea{min-height:58px}
+th,td{padding:7px 6px;font-size:10px}
+.empty{padding:18px;font-size:10px}
+.modalbox{padding:14px;border-radius:13px}
+.modalbox h2{font-size:13px}
+.footer{font-size:9px;padding:9px}
+#homeTiles .home-icon-tile .ico{width:25px;height:25px;border-radius:7px}
+#homeTiles .home-icon-tile .ico svg{width:15px;height:15px}
+@media(max-width:520px){
+ main{margin:9px auto;padding:0 8px}
+ .panel{padding:10px;margin-bottom:8px}
+ .panel h2{font-size:12.5px}
+ .btn{padding:6px 8px;font-size:9.5px}
+ .field input,.field select,.field textarea,input,select,textarea{padding:8px;font-size:11px}
+ .tag{font-size:8.5px}
+}
+
+
+#page-branches .branch-summary-card{padding:10px 12px;gap:7px}
+#page-branches .branch-summary-card .item-meta span{background:#f2f7fa;color:#4e6477;border:1px solid #e5edf2;border-radius:7px;padding:5px 8px;font-size:9.5px}
+
+
+#page-branches .branch-summary-card{padding:7px 9px;gap:5px;border-radius:9px;box-shadow:0 2px 7px rgba(32,62,94,.045)}
+#page-branches .branch-summary-card .item-head b{font-size:10.5px;line-height:1.3}
+#page-branches .branch-summary-card .item-meta{gap:4px}
+#page-branches .branch-summary-card .item-meta span{padding:3px 6px;font-size:8.5px;border-radius:6px}
+#page-branches .branch-summary-card .actions{gap:4px}
+#page-branches .branch-summary-card .btn{padding:4px 7px;font-size:8.5px;min-height:26px}
+
+
+.page-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 170px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:12px;font-weight:700;color:#294c68;pointer-events:none}
+#appView .topbar-info{display:none!important}
+@media(max-width:420px){.page-title{font-size:11px;max-width:calc(100% - 145px)}}
+
+
+#page-staff .staff-branch-group{margin:0 0 9px;border:1px solid #dfe8ef;border-radius:11px;overflow:hidden;background:#fff;box-shadow:0 2px 7px rgba(32,62,94,.045)}
+#page-staff .staff-branch-heading{appearance:none;width:100%;display:flex;align-items:center;gap:7px;margin:0;padding:8px 10px;border:0;border-radius:0;background:linear-gradient(100deg,#f0f6fa,#f1f9f7);color:#284c67;font:600 11px/1.4 Tahoma,Arial,sans-serif;text-align:right;cursor:pointer}
+#page-staff .staff-branch-heading>span:first-child{flex:1}
+#page-staff .staff-branch-count{font-size:9px;color:#718394;font-weight:400}
+#page-staff .staff-branch-arrow{font-size:13px;color:#6b7f90;transition:transform .15s}
+#page-staff .staff-branch-group.collapsed .staff-branch-arrow{transform:rotate(90deg)}
+#page-staff .staff-branch-employees{padding:7px 8px 2px}
+#page-staff .staff-branch-employees .list{gap:6px}
+#page-staff .staff-branch-employees .item{border-radius:9px;padding:8px 9px}
+
+.day-cap-summary{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef5fb;color:#294c68;font-weight:700;text-align:center}.day-leave-person{display:grid;grid-template-columns:1fr auto;gap:5px 9px;align-items:center}.day-leave-person>span{grid-column:1/-1}.day-replacement{font-size:12px;padding:4px 8px;border-radius:8px}.day-replacement.assigned{background:#e8f6ef;color:#187348}.day-replacement.unassigned{background:#fff4df;color:#875900}.day-assign-replacement{grid-column:1/-1;justify-self:start;font-size:11px;padding:5px 9px}
+
+/*  refresh: modern, responsive authentication experience */
+body.auth-mode{min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(44,193,177,.22),transparent 32%),radial-gradient(ellipse at 88% 88%,rgba(70,145,230,.18),transparent 34%),linear-gradient(135deg,#edf5fb 0%,#e8f2f8 48%,#f5f8fc 100%)}
+body.auth-mode>header{display:none}
+body.auth-mode>main{width:100%;max-width:none;min-height:100vh;margin:0;padding:28px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#authView{width:min(100%,900px);max-width:900px;margin:auto;padding:0;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:#fff;box-shadow:0 28px 85px rgba(28,72,112,.18);position:relative;overflow:hidden}
+.auth-shell{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:560px;direction:rtl}
+.auth-visual{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:32px 34px;color:#fff;background:linear-gradient(145deg,#123b60 0%,#126d80 55%,#159b91 100%)}
+.auth-visual:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;border:1px solid rgba(255,255,255,.13);border-radius:50%;top:16%;right:-145px;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.auth-visual:after{content:"";position:absolute;z-index:-1;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 68%);bottom:-110px;left:-70px}
+.auth-orbit{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}.auth-orbit-one{width:160px;height:160px;left:-55px;top:90px}.auth-orbit-two{width:85px;height:85px;left:-18px;top:128px}
+.auth-visual-top{display:flex;align-items:center;gap:9px;color:#d9f4f1;font-size:11px;font-weight:700;letter-spacing:.2px}
+.auth-live-dot{width:8px;height:8px;border-radius:50%;background:#9ff0d5;box-shadow:0 0 0 5px rgba(159,240,213,.14)}
+.auth-brand{text-align:right;margin:30px 0 10px;position:relative}
+.auth-brand img{display:block;width:76px;height:76px;object-fit:cover;border-radius:22px;margin:0 0 14px;box-shadow:0 12px 28px rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.72)}
+.auth-brand h1{margin:0;color:#fff;font-size:21px;line-height:1.5;font-weight:800}.auth-brand p{margin:3px 0 0;color:#d2e9ed;font-size:11px;line-height:1.7}
+.auth-visual-copy{position:relative;margin-top:auto;padding:25px 0 34px;max-width:370px}
+.auth-kicker{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.22);border-radius:20px;color:#c9f4e8;font-size:9px;font-weight:800;letter-spacing:1.7px}
+.auth-visual-copy h2{margin:14px 0 9px;color:#fff;font-size:31px;line-height:1.55;font-weight:800;letter-spacing:-.5px}
+.auth-visual-copy p{max-width:340px;margin:0;color:#d9edf0;font-size:12px;line-height:2}
+.auth-visual-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#d6eeeb;font-size:9px}.auth-visual-foot i{width:3px;height:3px;border-radius:50%;background:#9be5d5}
+.auth-form-side{display:flex;flex-direction:column;justify-content:center;padding:48px 48px 34px;background:linear-gradient(160deg,#fff 0%,#fbfdff 100%)}
+.auth-form-heading{display:flex;align-items:center;gap:12px;margin-bottom:17px}.auth-form-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e3f7f3,#e9f2ff);color:#168d88;font-size:22px;box-shadow:inset 0 0 0 1px #d8eee9}.auth-form-heading small{display:block;color:#8293a4;font-size:10px;margin-bottom:3px}.auth-form-heading h2{margin:0;color:#183f60;font-size:22px;font-weight:800}
+#loginPane h2,#registerPane h2{font-size:17px;text-align:right;color:#254c68;margin:0 0 6px}
+#loginPane .field,#registerPane .field{margin-top:17px}
+#loginPane .field label,#registerPane .field label{font-size:11px;font-weight:700;color:#526c80;margin-bottom:7px}
+#loginPane .field input,#registerPane .field input{height:48px;padding:12px 14px;background:#f7fafc;border:1px solid #dce7ef;border-radius:12px;font-size:13px;transition:border-color .18s,box-shadow .18s,background .18s}
+#loginPane .field input:focus,#registerPane .field input:focus{outline:0;background:#fff;border-color:#3b9bba;box-shadow:0 0 0 4px rgba(39,151,174,.12)}
+#loginBtn,#registerBtn{width:100%;min-height:49px;margin-top:13px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-radius:12px;background:linear-gradient(105deg,#145b88,#168e9a 72%,#19a58e);color:#fff;box-shadow:0 10px 22px rgba(19,115,139,.23);font-size:13px;font-weight:800;transition:transform .18s,box-shadow .18s}
+#loginBtn:hover,#registerBtn:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(19,115,139,.3)}#loginBtn b{font-size:19px;font-weight:400}
+#showRegister,#showLogin{width:100%;min-height:43px;margin-top:11px;background:#f5f9fc;color:#315b76;border:1px solid #e0eaf1;border-radius:11px;font-size:11px}
+#authMsg{min-height:18px;text-align:center;font-size:11px;margin-top:13px;line-height:1.7}
+.auth-subtitle{margin:0 0 7px;color:#8494a3;font-size:11px;line-height:1.8;text-align:right}
+.auth-security-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;padding-top:14px;border-top:1px solid #edf2f6;color:#91a0ad;font-size:9px}.auth-security-note span{font-size:15px;color:#269b8f}
+@media(max-width:680px){body.auth-mode>main{padding:14px 10px}#authView{max-width:440px;border-radius:22px}.auth-shell{grid-template-columns:1fr;min-height:0}.auth-visual{padding:18px 22px 20px;min-height:225px}.auth-visual-top{font-size:10px}.auth-brand{display:flex;align-items:center;gap:12px;margin:18px 0 5px}.auth-brand img{width:54px;height:54px;border-radius:15px;margin:0}.auth-brand h1{font-size:16px}.auth-brand p{font-size:9px}.auth-visual-copy{padding:9px 0 5px;margin-top:0}.auth-kicker{font-size:8px;padding:4px 8px}.auth-visual-copy h2{font-size:20px;line-height:1.35;margin:7px 0 3px}.auth-visual-copy p{font-size:10px;line-height:1.6}.auth-visual-foot{display:none}.auth-form-side{padding:25px 22px 21px}.auth-form-heading{margin-bottom:11px}.auth-form-heading h2{font-size:19px}.auth-form-icon{width:38px;height:38px;border-radius:12px}}
+@media(max-width:360px){.auth-visual{padding:16px 17px;min-height:210px}.auth-form-side{padding:22px 17px 18px}.auth-brand img{width:48px;height:48px}.auth-visual-copy h2{font-size:18px}}
+
+/* Keep complete page titles visible next to their page-specific icons */
+#appView .topbar{display:flex;align-items:center;gap:8px}
+#appView .page-title{position:static;inset:auto;left:auto;top:auto;transform:none;flex:1 1 auto;min-width:0;max-width:none;overflow:visible;white-space:normal;text-align:right;justify-content:flex-start;line-height:1.3}
+#appView .page-title-label{flex:0 1 auto;max-width:none;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.3}
+#appView .topbar .actions{flex:0 0 auto}
+@media(max-width:420px){#appView .page-title{font-size:10.5px;gap:5px}#appView .page-title .ico{width:19px;height:19px;flex:none}#appView .page-title .ico svg{width:12px;height:12px}}
+
+/* App palette: soft turquoise exterior and sky-blue workspace */
+body:not(.auth-mode){background:#d9f1ed}
+body:not(.auth-mode)>header{background:linear-gradient(115deg,#168b83,#39b8ae);box-shadow:0 2px 10px rgba(17,106,101,.16)}
+#appView{background:#e8f6ff;border:1px solid #cfe8f6;border-radius:17px;padding:8px;box-shadow:0 8px 24px rgba(36,106,137,.08)}
+#appView .panel{background:linear-gradient(145deg,#fbfdff,#f2f9ff);border-color:#d4e9f5;box-shadow:0 3px 12px rgba(39,111,145,.07)}
+#appView .tile,#appView .stat,#appView .item{background:#f9fcff;border-color:#d8eaf5}
+#appView th{background:#eaf5fc}
+#appView input,#appView select,#appView textarea{background-color:#fff}
+@media(max-width:520px){#appView{padding:6px;border-radius:14px}}
+
+.coverage-reminder{margin:0 0 9px;padding:10px 11px;border:1px solid #9fd6d1;border-radius:12px;background:linear-gradient(115deg,#e8faf6,#eaf6ff);box-shadow:0 3px 10px rgba(24,127,119,.08);color:#28536b}
+.coverage-reminder-head{display:flex;align-items:center;gap:8px}
+.coverage-reminder-icon{width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:50%;background:#198f86;color:#fff;font-weight:bold}
+.coverage-reminder-head>div{flex:1;min-width:0}.coverage-reminder-head b{display:block;font-size:11px;color:#176f6a}.coverage-reminder-head small,.coverage-reminder-item small{display:block;color:#738597;font-size:9px;margin-top:2px}
+.coverage-reminder-link{background:#168d83;color:#fff;font-size:9px;padding:6px 8px;flex:none}
+.coverage-reminder-list{display:grid;gap:4px;margin:7px 0 0 33px}.coverage-reminder-item{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.78);font-size:10px;color:#36576d}
+
+/* V11: شريط تنقل أفقي ثابت أسفل جميع صفحات التطبيق */
+#appView{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+#appView .topbar{justify-content:flex-end;padding:0 2px;min-height:38px;margin-bottom:8px}
+#appView .topbar .actions{position:static;width:auto;pointer-events:auto}
+#appView .topbar .actions .btn{position:static}
+#appView .page-title{display:none!important}
+#homeTiles{display:none!important}
+.bottom-nav{position:fixed;z-index:40;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);display:flex;align-items:stretch;justify-content:space-around;gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border:1px solid #e2eaf1;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -5px 22px rgba(32,62,94,.12);backdrop-filter:blur(12px);direction:rtl}
+.bottom-nav-item{appearance:none;-webkit-appearance:none;flex:1 1 0;min-width:0;min-height:55px;border:1px solid transparent;border-radius:11px;background:transparent;color:#718196;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;font:600 10px/1.25 Tahoma,Arial,sans-serif;cursor:pointer;transition:background .16s,color .16s,box-shadow .16s,transform .16s}
+.bottom-nav-item .ico{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;margin:0;opacity:.72;filter:grayscale(.55);box-shadow:none!important;background:#edf2f6!important}
+.bottom-nav-item .ico svg{width:16px;height:16px;stroke:#6b7f91}
+.bottom-nav-item.active{background:linear-gradient(145deg,#eaf5fb,#eaf8f5);border-color:#cfe2ee;color:#174c70;box-shadow:0 3px 9px rgba(32,62,94,.12),inset 0 1px 0 #fff;transform:translateY(-2px)}
+.bottom-nav-item.active .ico{opacity:1;filter:none;background:linear-gradient(145deg,#3478a8,#203e5e)!important;box-shadow:0 3px 7px rgba(32,62,94,.22)!important}
+.bottom-nav-item.active .ico svg{stroke:#fff}
+.bottom-nav-item:focus-visible{outline:2px solid #3478a8;outline-offset:2px}.bottom-nav-logout{color:#a83240}.bottom-nav-logout .ico{opacity:1;filter:none;background:linear-gradient(145deg,#fde8e9,#f8d7da)!important}.bottom-nav-logout .ico svg{stroke:#b83243}.bottom-nav-logout:active{background:#fff0f0}
+@media(min-width:700px){.bottom-nav{bottom:12px;border:1px solid #e2eaf1;border-radius:16px;padding:8px;box-shadow:0 5px 24px rgba(32,62,94,.14)}#appView{padding-bottom:100px}}
+@media(max-width:390px){.bottom-nav{gap:2px;padding-inline:5px}.bottom-nav-item{font-size:9px;min-height:52px}.bottom-nav-item .ico{width:24px;height:24px}}
+
+
+/* V15: إزالة المساحة الفاضية أعلى الصفحات */
+header{padding:calc(4px + env(safe-area-inset-top,0px)) 10px 4px!important}
+header h1{font-size:13px!important;line-height:1.35!important;margin:0!important}
+main{margin:4px auto 0!important;padding:0 6px!important}
+#appView .topbar{display:none!important}
+#appView{padding:4px 4px calc(92px + env(safe-area-inset-bottom,0px))!important}
+#appView>section>:first-child{margin-top:0!important}
+#appView .coverage-reminder{margin:0 0 6px}
+
+/* V16: الرئيسية — الموظف في الإجازة وبديله لكل يوم */
+.week-name-list{flex-direction:column;align-items:stretch;gap:5px;min-width:0}
+.week-leave-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#fff;border:1px solid #d6e6f6;border-radius:9px;padding:5px 8px}
+.wl-emp{font-size:12px;font-weight:800;color:#205a9a;overflow-wrap:anywhere}
+.wl-rep{font-size:10.5px;font-weight:700;border-radius:8px;padding:2px 8px;margin-inline-start:auto}
+.wl-rep.ok{background:#e4f6ef;color:#157a54;border:1px solid #bfe6d6}
+.wl-rep.no{background:#fff1f0;color:#c0392b;border:1px solid #f1cfcb}
+
+
+/* V18: طلب الإجازة — جدول الشهر */
+.rq-form .field{margin-bottom:10px}
+.rq-cal{border:1px solid #d9e5ef;border-radius:14px;padding:9px;background:#fff;box-shadow:0 3px 10px -4px rgba(23,50,79,.18)}
+.rq-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rq-head b{font-size:14px;color:var(--navy)}
+.rq-nav{width:34px;height:34px;border-radius:50%;border:1px solid #d9e5ef;background:#f3f7fb;color:var(--navy);font:700 18px/1 inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.rq-nav:active{background:#e3edf6}
+.rq-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rq-dow{text-align:center;font-size:10px;color:var(--muted);padding-bottom:2px}
+.rq-day{aspect-ratio:1/.9;border:1px solid #e1eaf2;border-radius:11px;background:#f8fbfe;font:inherit;font-size:15px;font-weight:800;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;position:relative;transition:background .15s,transform .1s}
+.rq-day:active{transform:scale(.94)}
+.rq-day.pad{visibility:hidden;border:0;background:none;cursor:default}
+.rq-day.past{opacity:.5}
+.rq-day.today{box-shadow:inset 0 0 0 2px #3478a8}
+.rq-day.inrange{background:#dcecf9;border-color:#b5d4ee}
+.rq-day.edge{background:linear-gradient(145deg,#3478a8,#203e5e);border-color:transparent;color:#fff;opacity:1;box-shadow:0 5px 10px -3px rgba(32,62,94,.45)}
+.rq-day.full{background:#fdeceb;border-color:#f0c4c0;color:#b4382f;cursor:not-allowed;opacity:1}
+.rq-day.full small{font-size:8px;font-weight:700}
+.rq-sum{margin-top:9px;padding:10px 12px;border-radius:12px;background:#f1f6fa;color:#44586b;font-size:12px;line-height:1.7;text-align:center}
+.rq-sum.ok{background:#eaf7f0;color:#187348;font-weight:700}
+.rq-sum.warn{background:#fdeceb;color:#b32632;font-weight:700}
+.rq-clear{border:0;background:#fff;color:#b32632;border-radius:8px;padding:2px 10px;font:inherit;font-size:11px;font-weight:700;margin-inline-start:6px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rq-send{width:100%;padding:12px;font-size:14px;border-radius:12px}
+/* V18: الشريط السفلي — الزر النشط دائري بارز */
+.bottom-nav{overflow:visible!important;align-items:flex-end!important;gap:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 28px rgba(23,50,79,.18),0 2px 6px rgba(23,50,79,.08)!important}
+.bottom-nav .bottom-nav-item{position:relative;flex:1 1 0;min-height:46px!important;padding:3px 0 2px!important;gap:2px!important;justify-content:flex-end;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;color:#6b7c8e;font-size:9px!important;font-weight:700;transition:color .2s}
+.bottom-nav .bottom-nav-item .ico{width:28px!important;height:28px!important;border-radius:50%!important;opacity:1!important;filter:none!important;background:#f1f5f9!important;background:color-mix(in srgb,var(--c1) 14%,#fff)!important;box-shadow:none!important;transition:all .28s cubic-bezier(.3,.9,.3,1.1)}
+.bottom-nav .bottom-nav-item .ico svg{width:16px!important;height:16px!important;stroke:var(--c2)!important;stroke-width:2.1;filter:none!important}
+.bottom-nav .bottom-nav-item.active{color:var(--c2);font-weight:800}
+.bottom-nav .bottom-nav-item.active .ico{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:52px!important;height:52px!important;background:linear-gradient(145deg,var(--c1),var(--c2))!important;border:4px solid #fff;box-shadow:0 10px 18px -4px var(--cs),0 2px 6px rgba(23,50,79,.18)!important}
+.bottom-nav .bottom-nav-item.active .ico svg{width:23px!important;height:23px!important;stroke:#fff!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))!important}
+.bottom-nav .bottom-nav-item.active::after{display:none!important}
+.bottom-nav .bottom-nav-logout{color:#b83243}
+@keyframes navPop{0%{opacity:0;transform:translateX(-50%) translateY(14px) scale(.55)}60%{opacity:1;transform:translateX(-50%) translateY(-3px) scale(1.06)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.bottom-nav .bottom-nav-item.active.pop .ico{animation:navPop .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#appView>section:not(.hidden){animation:pageFade .3s ease both}
+@media (prefers-reduced-motion:reduce){#appView>section:not(.hidden),.bottom-nav .bottom-nav-item.active.pop .ico{animation:none!important}}
+
+/* V19: تشكيل مضغوط (الأحد–الخميس) + مربعات أصغر لجدول الإجازات */
+.rs-days{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px;margin:6px 0}
+.rs-dbtn{padding:4px 0}.rs-dbtn b{font-size:13px}.rs-dbtn small{font-size:9.5px}
+.rs-stats{gap:4px}.rs-stat{padding:5px 1px;border-radius:9px}.rs-stat strong{font-size:16px}.rs-stat span{font-size:9px}
+.rs-branch{margin-bottom:8px;border-radius:12px}.rs-bhead{padding:9px 10px}.rs-bname{font-size:13.5px}.rs-bbody{padding:7px}
+.rs-group{margin-bottom:8px}.rs-ghead{font-size:11.5px;padding:4px 8px;margin-bottom:5px}
+.rs-person{padding:7px 8px;margin-bottom:6px;border-radius:10px;border-inline-start-width:5px}
+.rs-ptop{margin-bottom:6px}.rs-name{font-size:13px}.rs-job{font-size:9.5px;padding:2px 8px}
+.rs-week{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px}
+.rs-chip{min-height:40px;padding:3px 1px;border-radius:8px}.rs-chip i{font-size:8.5px}.rs-chip b{font-size:12px}
+.rs-chip .st{font-size:9px}.rs-chip.present .st{font-size:11px}.rs-chip.leave.open .st{font-size:12px}
+.rs-cover{margin-top:6px;gap:4px}.rs-cv{padding:4px 8px;font-size:10.5px}
+.mgrid{gap:4px}
+.mcell{aspect-ratio:1/.58!important;gap:0;border-radius:7px;font-size:10.5px;line-height:1.15}
+.mcell em{font-size:8.5px;padding:0 5px;min-width:16px;border-radius:7px;line-height:1.35}
+.mdow{font-size:9px}.monthblock{margin-bottom:10px}
+
+/* V19: مصفوفة التشكيل — الأحد إلى الخميس بدون سحب أفقي */
+.rs-matrix{min-width:0!important;width:100%!important;font-size:9.5px}
+.rs-matrix .rs-matrix-name{width:27%!important;min-width:80px!important;position:static!important;box-shadow:none!important;padding-inline:5px}
+.rs-matrix-day{width:auto!important}
+.rs-matrix th,.rs-matrix td{padding:3px 2px!important}
+.rs-matrix thead th{height:30px!important;position:static!important}
+.rs-matrix-person th{height:34px!important}
+.rs-matrix-person .rs-matrix-name b{font-size:10px}
+.rs-matrix-person .rs-matrix-name small{font-size:7.5px}
+.rs-matrix-present span{padding:3px 4px!important;font-size:8.5px!important}
+.rs-matrix-leavebtn{min-height:26px!important;padding:2px 1px!important}
+.rs-matrix-leavebtn b{font-size:8.5px!important}.rs-matrix-leavebtn small{font-size:7px!important}
+.rs-matrix-hint{display:none!important}
+.rs-matrix-scroll{overflow-x:hidden}
+
+/* V20: بانرات إجازات الأسبوع بلون لكل يوم + تصغير الخلايا */
+#homePage .weeklist{gap:6px}
+#homePage .dayrow.week-names-row{align-items:stretch;padding:0;min-height:0;overflow:hidden;background:var(--dt);border:1px solid var(--db);border-radius:12px;box-shadow:0 7px 12px -6px var(--ds),0 1px 3px rgba(23,50,79,.1)}
+#homePage .week-day-info{min-width:58px;width:58px;padding:6px 3px;background:linear-gradient(160deg,var(--dc),var(--dc2));align-items:center;justify-content:center;gap:1px;text-align:center;box-shadow:inset -1px 0 0 rgba(255,255,255,.25)}
+#homePage .week-day-info b{color:#fff;font-size:11.5px;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+#homePage .week-day-info small{color:rgba(255,255,255,.92);font-size:9.5px}
+#homePage .week-name-list{padding:5px 7px;gap:3px;justify-content:center}
+#homePage .week-leave-line{padding:2px 6px;border-radius:7px;gap:1px 6px;border-color:var(--db);min-height:22px}
+#homePage .wl-emp{font-size:10.5px;color:var(--dc2)}
+#homePage .wl-rep{font-size:9px;padding:1px 6px}
+#homePage .week-no-leave{font-size:10px;color:#8a94a3}
+#homePage .dayrow.week-names-row.today{outline:2px solid var(--dc);outline-offset:1px;background:var(--dt)}
+/* V20: التشكيل بدون الوظيفة تحت الاسم */
+.rs-matrix-person th{height:28px!important}
+.rs-matrix .rs-matrix-name{width:25%!important}
+
+/* V21: بدون شريط الأيام — الأعداد ليوم محدد من عنوان الجدول */
+.rs-stats-cap{font-size:10.5px;color:var(--muted);text-align:center;margin:8px 0 6px;line-height:1.7}
+.rs-stats-cap b{color:var(--navy)}
+.rs-matrix-day{cursor:pointer}
+.rs-matrix-day.selected{background:linear-gradient(160deg,#3478a8,#203e5e)!important;color:#fff!important;border-radius:8px}
+.rs-matrix-day.selected small,.rs-matrix-day.selected span{color:#fff!important}
+</style>
+<style>
+
+/* V23: الرئيسية أكثر هدوءًا واختصارًا */
+#homePage .tiles{gap:6px;margin-bottom:7px}
+#homePage .tile{padding:8px 7px;border-radius:10px;min-height:0}
+#homePage .tile .ico{font-size:19px;margin-bottom:3px}
+#homePage .tile b{font-size:10.5px;line-height:1.35}
+#homePage .statsrow{gap:5px;margin-bottom:7px}
+#homePage .statsrow .stat{padding:6px 3px;border-radius:9px;box-shadow:0 1px 4px rgba(23,50,79,.06)}
+#homePage .statsrow .stat span{font-size:9px}
+#homePage .statsrow .stat strong{font-size:16px;margin-top:2px}
+#homePage>.panel:has(#weekSummary){padding:6px 8px;margin-bottom:6px;border-radius:11px}
+#homePage>.panel:has(#weekSummary) h2{font-size:11px;margin-bottom:4px}
+#homePage .weeknav{margin-bottom:4px}
+#homePage .weeknav .btn{padding:4px 7px;font-size:9px}
+#homePage .weeknav b{font-size:9px}
+#homePage .weeklist{gap:3px}
+#homePage .dayrow.week-names-row{gap:0;border-radius:8px;box-shadow:0 1px 3px rgba(23,50,79,.06);border-width:1px}
+#homePage .week-day-info{width:48px;min-width:48px;padding:4px 2px;background:#e8edf3;box-shadow:inset -1px 0 0 rgba(80,100,120,.08)}
+#homePage .week-day-info b{font-size:10px;color:#536477;text-shadow:none}
+#homePage .week-day-info small{font-size:8px;color:#718096}
+#homePage .week-name-list{padding:3px 5px;gap:2px}
+#homePage .week-leave-line{padding:2px 5px;min-height:18px;gap:1px 5px;border-radius:6px;background:rgba(255,255,255,.82);border-color:rgba(100,116,139,.16)}
+#homePage .wl-emp{font-size:9.5px;color:#43566b}
+#homePage .wl-rep{font-size:8.5px;padding:1px 5px;border-radius:5px}
+#homePage .week-no-leave{font-size:9px;color:#8994a3}
+#homePage .dayrow.week-names-row.today{outline:1px solid #91a5bb;outline-offset:0;background:#f1f5f9}
+@media(max-width:520px){
+ #homePage .tiles{gap:5px}
+ #homePage .tile{padding:7px 5px}
+ #homePage .tile .ico{font-size:17px}
+ #homePage .tile b{font-size:9.5px}
+ #homePage .statsrow .stat{padding:5px 2px}
+ #homePage .statsrow .stat span{font-size:8.5px}
+ #homePage .statsrow .stat strong{font-size:15px}
+ #homePage>.panel:has(#weekSummary){padding:5px 6px}
+ #homePage .week-day-info{width:44px;min-width:44px}
+}
+
+/* V24: وضوح معتدل لألوان أيام الرئيسية وتصغير تشكيل صفحة بياناتي فقط */
+#homePage .week-day-info{background:linear-gradient(145deg,var(--dc),var(--dc2))!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.25)}
+#homePage .week-day-info b{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.18)!important}
+#homePage .week-day-info small{color:rgba(255,255,255,.94)!important}
+#homePage .dayrow.week-names-row.today{outline:2px solid var(--dc)!important;outline-offset:0;box-shadow:0 0 0 2px rgba(255,255,255,.8),0 2px 5px rgba(23,50,79,.1)!important}
+#profileRoster .profile-roster-branch{margin:0 0 5px;border-radius:8px;box-shadow:0 2px 5px rgba(23,50,79,.08)}
+#profileRoster .profile-roster-branch .rs-bhead{gap:5px;padding:4px 6px;min-height:0}
+#profileRoster .profile-roster-branch .rs-bname{font-size:10.5px;line-height:1.3}
+#profileRoster .profile-roster-branch .rs-bmeta .tag{font-size:8px;padding:2px 5px}
+#profileRoster .profile-roster-branch .rs-bbody{padding:3px}
+#profileRoster .profile-roster-branch .rs-matrix-hint{display:none!important}
+#profileRoster .profile-roster-branch .rs-matrix{font-size:8px!important}
+#profileRoster .profile-roster-branch .rs-matrix .rs-matrix-name{width:22%!important;min-width:58px!important;padding:2px 3px!important}
+#profileRoster .profile-roster-branch .rs-matrix th,#profileRoster .profile-roster-branch .rs-matrix td{padding:2px 1px!important;line-height:1.2}
+#profileRoster .profile-roster-branch .rs-matrix thead th{height:23px!important}
+#profileRoster .profile-roster-branch .rs-matrix-person th{height:22px!important}
+#profileRoster .profile-roster-branch .rs-matrix-person .rs-matrix-name b{font-size:8px!important}
+#profileRoster .profile-roster-branch .rs-matrix-person .rs-matrix-name small{font-size:6.5px!important;margin-top:0}
+#profileRoster .profile-roster-branch .rs-matrix-present span{font-size:7px!important;padding:1px 2px!important}
+#profileRoster .profile-roster-branch .rs-matrix-leave b{font-size:7px!important}
+#profileRoster .profile-roster-branch .rs-matrix-leave small{font-size:6px!important;line-height:1.1}
+@media(max-width:480px){#profileRoster .profile-roster-branch .rs-matrix{min-width:0!important}#profileRoster .profile-roster-branch .rs-matrix .rs-matrix-name{width:22%!important;min-width:52px!important}}
+/* بطاقة بياناتي للموظف: تقليص واضح لمربعات الرقم والدرجة والفرع */
+#page-profile #myProfile .profile-card{padding:7px;border-radius:10px;box-shadow:0 2px 6px rgba(32,62,94,.08)}
+#page-profile #myProfile .profile-card:before{width:3px}
+#page-profile #myProfile .profile-name{gap:6px;padding:0 3px 5px}
+#page-profile #myProfile .profile-name b{font-size:11.5px;line-height:1.35}
+#page-profile #myProfile .profile-avatar{width:27px;height:27px;flex:0 0 27px;border-radius:8px;font-size:12px;box-shadow:none}
+#page-profile #myProfile .profile-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px 2px 0}
+#page-profile #myProfile .profile-detail{min-width:0;min-height:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:3px 5px;border-radius:6px;box-shadow:none}
+#page-profile #myProfile .profile-detail span{font-size:8px;line-height:1.2;white-space:normal}
+#page-profile #myProfile .profile-detail b{font-size:8.5px;line-height:1.25;text-align:right}
+/* V26: تصغير جميع أقسام صفحة بياناتي للموظف */
+#page-profile>.panel{padding:7px;margin-bottom:6px;border-radius:9px;box-shadow:0 2px 7px rgba(32,62,94,.06)}
+#page-profile>.panel>h2{font-size:11px;margin:0 0 5px;line-height:1.35}
+#page-profile>.panel:nth-child(2)>h2{gap:5px;padding:4px 6px;margin:0 0 6px;border-radius:7px;box-shadow:none}
+#page-profile>.panel:nth-child(2)>h2:before{width:18px;height:18px;border-radius:5px;font-size:10px;box-shadow:none}
+#page-profile #passwordChangeForm .grid{gap:4px 7px}
+#page-profile #passwordChangeForm .field label{font-size:9px;margin:0 0 3px}
+#page-profile #passwordChangeForm .field input{padding:5px 7px;margin-bottom:3px;border-radius:6px;font-size:10px}
+#page-profile #passwordChangeForm>.btn{padding:5px 9px;border-radius:6px;font-size:9px;box-shadow:none}
+#page-profile #passwordChangeMessage{font-size:9px;margin:3px 0 0}
+#page-profile .my-request-list{gap:4px}
+#page-profile .my-request-item{padding:5px 7px;border-radius:8px;box-shadow:0 1px 3px rgba(32,62,94,.05)}
+#page-profile .my-request-item:before{top:5px;bottom:5px;width:2px}
+#page-profile .my-request-item .item-head{gap:4px;padding-right:3px}
+#page-profile .my-request-item .item-head b{font-size:10px}
+#page-profile .my-request-item .item-head .tag{font-size:8px;padding:2px 5px}
+#page-profile .my-request-item .item-meta{gap:3px;padding-right:3px}
+#page-profile .my-request-item .item-meta span{font-size:8px;padding:2px 5px;border-radius:5px}
+#page-profile .my-request-empty{padding:9px 7px;border-radius:8px;font-size:9px}
+
+
+/* V27: اليوم الحالي أغمق وباقي الأيام باهتة */
+#homePage .dayrow.week-names-row:not(.today){opacity:.78}
+#homePage .dayrow.week-names-row:not(.today) .week-day-info{background:var(--dp)!important;box-shadow:none!important}
+#homePage .dayrow.week-names-row:not(.today) .week-day-info b{color:var(--dc2)!important;text-shadow:none!important;opacity:.85}
+#homePage .dayrow.week-names-row:not(.today) .week-day-info small{color:var(--dc2)!important;opacity:.7}
+#homePage .dayrow.week-names-row.today{opacity:1;background:var(--dp)!important;border-color:var(--dc)!important;outline:none!important;position:relative;z-index:1;box-shadow:0 0 0 2px var(--dc),0 10px 16px -6px var(--ds)!important}
+#homePage .dayrow.week-names-row.today .week-day-info{background:linear-gradient(145deg,var(--dc),var(--dc2))!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.3)!important}
+#homePage .dayrow.week-names-row.today .week-day-info b{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.3)!important;opacity:1}
+#homePage .dayrow.week-names-row.today .week-day-info small{color:#fff!important;opacity:.95}
+#homePage .dayrow.week-names-row.today .wl-emp{color:var(--dc2);font-weight:800}
+/* V27: صفحة الموظفين (مدير) — مربعات الأعداد وتصغير الأقسام */
+.stf-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.stf-stat{border-radius:9px;padding:5px 2px;text-align:center;background:#f4f8fc;border:1px solid #dbe6f0;box-shadow:0 1px 4px rgba(32,62,94,.06)}
+.stf-stat span{display:block;font-size:9px;color:var(--muted);line-height:1.3}
+.stf-stat strong{display:block;font-size:17px;color:var(--navy);line-height:1.2}
+.stf-stat.act{background:#eefaf1;border-color:#cbe9d3}.stf-stat.act strong{color:#1f7a45}
+.stf-stat.lv{background:#fff6ea;border-color:#f3dcb6}.stf-stat.lv strong{color:#b36b00}
+#page-staff .panel,#page-settings .panel{padding:8px 9px;border-radius:12px;margin-bottom:7px}
+#page-staff .panel h2,#page-settings .panel h2{font-size:12.5px;margin:0 0 6px;padding-bottom:5px}
+#page-staff .field,#page-settings .field{margin-bottom:5px}
+#page-staff .field label,#page-settings .field label{font-size:10px;margin-bottom:2px}
+#page-staff input,#page-staff select,#page-settings input,#page-settings select{padding:6px 8px;font-size:12px;min-height:0;height:32px;border-radius:8px}
+#page-staff .grid,#page-settings .grid{gap:5px}
+#page-staff .btn,#page-settings .btn{padding:6px 10px;font-size:10.5px;border-radius:8px}
+#page-staff .actions,#page-settings .actions{gap:5px;margin-top:3px}
+#page-staff .hint,#page-settings .hint{font-size:9.5px;padding:6px 8px;line-height:1.6;margin-top:6px}
+#page-staff .staff-branch-heading{padding:6px 9px;font-size:12px;border-radius:9px;min-height:0}
+#page-staff .staff-branch-count{font-size:9.5px;padding:1px 7px}
+#page-staff .staff-branch-group{margin-bottom:6px}
+#page-staff .list{gap:5px}
+#page-staff .item{padding:6px 8px;gap:4px;border-radius:9px}
+#page-staff .item-head b{font-size:12px}
+#page-staff .item .tag{font-size:9px;padding:1px 7px}
+#page-staff .item-meta span{font-size:9px;padding:1px 6px}
+#page-staff .item .actions .btn{padding:4px 7px;font-size:9px}
+/* V27: صفحة الإعدادات — الفروع في سطر واحد والحدود أصغر */
+.br-list{display:flex;flex-direction:column;gap:4px}
+.br-row{display:flex;align-items:center;gap:5px;background:#f9fcff;border:1px solid #d8eaf5;border-radius:9px;padding:5px 8px;flex-wrap:nowrap}
+.br-name{flex:1;min-width:0;font-size:12px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br-chip{flex:none;font-size:9.5px;font-weight:700;color:#2b6d9a;background:#e6f2fb;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.br-chip.lv{color:#b36b00;background:#fff1da}
+.br-actions{display:flex;gap:4px;flex:none}
+.br-actions .btn{padding:3px 7px!important;font-size:9px!important;border-radius:7px!important}
+#page-settings #typesInput{height:30px}
+#page-settings #savePolicy{width:100%;margin-top:4px}
+
+/* V27: ضبط خصوصية قوائم الموظفين (تغلب على تنسيقات V12–V26) */
+#page-staff #staffTable .item{padding:6px 8px!important;gap:4px!important;border-radius:9px!important;box-shadow:0 1px 4px rgba(32,62,94,.07)!important}
+#page-staff #staffTable .item:before{top:7px!important;bottom:7px!important;width:3px!important}
+#page-staff #staffTable .item-head{padding-right:4px!important;align-items:center!important}
+#page-staff #staffTable .item-head b{font-size:12px!important;line-height:1.4!important}
+#page-staff #staffTable .item-head .tag{font-size:8.5px!important;padding:1px 7px!important;box-shadow:none!important}
+#page-staff #staffTable .item-meta{gap:4px!important;padding-right:4px}
+#page-staff #staffTable .item-meta span{font-size:9px!important;padding:2px 6px!important;border-radius:6px!important}
+#page-staff #staffTable .item .actions{gap:4px!important}
+#page-staff #staffTable .item .btn{padding:4px 8px!important;font-size:9px!important;border-radius:7px!important;box-shadow:none!important}
+#page-staff .staff-branch-employees .item{padding:6px 8px!important}
+
+/* V27: تصغير إضافي لإدارة الفروع والحدود */
+#page-settings .panel .panel{margin-top:6px;padding:6px 7px}
+#page-settings #branchForm .grid{grid-template-columns:1fr}
+#page-settings #branchForm .actions{margin-top:2px}
+#page-settings .field label{font-size:9.5px}
+#page-settings input,#page-settings select{height:28px!important;padding:4px 8px!important;font-size:11.5px!important}
+#page-settings .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-settings .hint{margin:0 0 5px!important}
+#page-settings .btn{padding:5px 10px!important}
+#page-settings .br-name{font-size:11.5px}
+
+/* V29: إجازات الموظفين بالسنة */
+.ev-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;background:#eef3f8;border-radius:11px;padding:3px}
+.ev-tab{border:0;background:transparent;border-radius:9px;padding:7px 4px;font:inherit;font-size:11px;font-weight:800;color:#5d6e80;cursor:pointer}
+.ev-tab.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(23,50,79,.14)}
+#empSearch{height:32px;padding:5px 10px;font-size:12px;border-radius:9px;margin:2px 0 8px}
+.ev-branch{border:1px solid #dbe6f0;border-radius:12px;margin-bottom:7px;overflow:hidden;background:#fff;box-shadow:0 3px 8px -4px rgba(23,50,79,.2)}
+.ev-bhead{width:100%;display:flex;align-items:center;gap:6px;padding:9px 10px;border:0;background:linear-gradient(105deg,#eaf3ff,#eaf8f5);font:inherit;cursor:pointer;text-align:right}
+.ev-bname{flex:1;min-width:0;font-size:13px;font-weight:800;color:#173b5c}
+.ev-btag{flex:none;font-size:9.5px;font-weight:700;color:#2b6d9a;background:#e1eefa;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.ev-btag.lv{color:#b36b00;background:#fff1da}
+.ev-chev{flex:none;color:#4d6a85;font-size:12px;transition:.2s}.ev-branch.open .ev-chev{transform:rotate(180deg)}
+.ev-bbody{padding:7px}.ev-bbody.hidden{display:none}
+.ev-person{border:1px solid #e1eaf2;border-inline-start:5px solid var(--jc,#64748b);border-radius:10px;padding:6px 8px;margin-bottom:5px;background:#fff}
+.ev-phead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ev-name{font-size:12.5px;color:#102f4c}
+.ev-total{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--jc,#64748b);border-radius:8px;padding:1px 9px}
+.ev-total.zero{background:#c3ccd6}
+.ev-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.ev-chip{font-size:9.5px;font-weight:700;color:#3a4f63;background:#f1f5f9;border-radius:6px;padding:1px 7px}
+.ev-lines{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.ev-line{display:flex;align-items:center;gap:6px;font-size:10px;color:#44586b;background:#f8fbfe;border-radius:6px;padding:3px 7px}
+.ev-type{flex:none;font-weight:700;color:var(--jc,#2b6d9a)}
+.ev-dates{flex:1;min-width:0;color:#6b7c8e}
+.ev-line b{flex:none;color:#102f4c}
+.ev-none{font-size:9.5px;color:#9aa7b4;margin-top:3px}
+#empYearPrev:disabled{opacity:.35;cursor:default}
+
+/* V32: تواريخ موحدة يوم/شهر/سنة */
+#homePage .week-day-info{min-width:58px!important;width:58px!important}
+#homePage .week-day-info small{font-size:8px!important;white-space:nowrap;letter-spacing:-.1px}
+
+/* V34: compact single-panel login */
+body.auth-mode>main{padding:18px 12px!important}
+#authView{width:min(100%,410px)!important;max-width:410px!important;border-radius:20px!important}
+.auth-shell.auth-compact{display:block!important;min-height:0!important;direction:rtl}
+.auth-compact .auth-form-side{display:block;padding:25px 28px 22px!important;background:#fff}
+.auth-compact .auth-form-heading{justify-content:center;margin:0 0 18px!important;gap:11px}
+.auth-compact .auth-login-logo{width:48px;height:48px;object-fit:cover;border-radius:13px;box-shadow:0 4px 12px rgba(25,90,120,.13)}
+.auth-compact .auth-form-heading h2{font-size:19px!important;margin:0 0 2px!important}
+.auth-compact .auth-form-heading small{font-size:10px;color:#8494a3}
+.auth-compact #loginPane .field,.auth-compact #registerPane .field{margin-top:11px!important}
+.auth-compact #loginPane .field label,.auth-compact #registerPane .field label{font-size:10px!important;margin-bottom:5px!important}
+.auth-compact #loginPane .field input,.auth-compact #registerPane .field input{height:40px!important;padding:8px 11px!important;border-radius:9px!important;font-size:12px!important}
+.auth-compact #loginBtn,.auth-compact #registerBtn{min-height:42px!important;margin-top:13px!important;padding:0 14px!important;border-radius:9px!important;font-size:12px!important}
+.auth-compact #showRegister,.auth-compact #showLogin{min-height:36px!important;margin-top:8px!important;font-size:10px!important;border-radius:9px!important}
+.auth-compact #authMsg{min-height:14px;margin-top:8px!important;font-size:10px!important}
+.auth-compact #registerPane h2{font-size:15px!important;margin-bottom:10px!important}
+@media(max-width:680px){body.auth-mode>main{padding:12px 10px!important}#authView{width:min(100%,390px)!important;border-radius:17px!important}.auth-compact .auth-form-side{padding:20px 19px 16px!important}.auth-compact .auth-form-heading{margin-bottom:13px!important}.auth-compact .auth-login-logo{width:43px;height:43px}}
+@media(max-height:620px){body.auth-mode>main{padding-top:8px!important;padding-bottom:8px!important}.auth-compact .auth-form-side{padding-top:14px!important;padding-bottom:12px!important}.auth-compact .auth-form-heading{margin-bottom:9px!important}.auth-compact #loginPane .field,.auth-compact #registerPane .field{margin-top:8px!important}}
+</style>
+<style>
+
+</style>
+<style>
+/* Compact developer credit at the top of every app view and login */
+.developer-credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 5px auto 9px;
+  padding: 4px 12px;
+  border: 1px solid rgba(110, 130, 155, .30);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(235,241,248,.92));
+  box-shadow: 0 2px 6px rgba(30, 55, 85, .13), inset 0 1px 0 rgba(255,255,255,.9);
+  color: #718096;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: .2px;
+  direction: ltr;
+  text-align: center;
+  white-space: nowrap;
+}
+.developer-credit-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 8px;
+}
+</style>
+</head>
+<body>
+<header><h1>نظام الإجازات</h1></header>
+<main>
+<div id="configWarning" class="panel login-card hidden">
+<div class="developer-credit-wrap"><div class="developer-credit">Developed by Mohamed Helmy</div></div>
+<h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">لم يتم إدخال إعدادات Firebase بعد. افتح ملف <b>firebase-config.js</b> وأضف بيانات مشروعك من Firebase Console، ثم ارفع الملفات مرة أخرى إلى GitHub Pages.</p></div>
+<div id="authView" class="login-card hidden">
+ <div class="auth-shell auth-compact">
+  <section class="auth-form-side">
+   <div class="auth-form-heading"><img class="auth-login-logo" src="icon-192.png" alt="نظام الإجازات"><div><h2>نظام الإجازات</h2><small>تسجيل الدخول</small></div></div>
+   <div id="loginPane"><div class="field"><label>الرقم الوظيفي أو البريد الإلكتروني</label><input id="loginEmail" type="text" autocomplete="username" placeholder="الرقم الوظيفي أو البريد الإلكتروني"></div><div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div><button class="btn primary" id="loginBtn"><span>دخول</span><b>←</b></button><button class="btn" id="showRegister">تفعيل حساب موظف جديد</button></div>
+   <div id="registerPane" class="hidden"><h2>تفعيل حساب موظف</h2><div class="field"><label>الرقم الوظيفي</label><input id="regEmployeeNo" type="text" autocomplete="username" maxlength="30"></div><div class="field"><label>كود التفعيل</label><input id="inviteCode" autocomplete="one-time-code"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="regPassword" type="password" autocomplete="new-password"></div><button class="btn teal" id="registerBtn">تفعيل الحساب</button><button class="btn" id="showLogin">رجوع للدخول</button></div>
+   <div id="authMsg" class="statusline"></div>
+  </section>
+ </div>
+</div>
+<div id="appView" class="hidden">
+ <div class="topbar"><div class="topbar-info"><span class="tag blue" id="roleTag">حساب</span> <b id="whoLabel"></b><div class="muted" id="branchLabel"></div></div><div class="actions"></div></div>
+  
+ <section id="homePage"><div class="tiles" id="homeTiles"></div><div class="statsrow" id="statsGrid"></div><div class="panel"><h2>إجازات الأسبوع (الأحد – الخميس)</h2><div class="weeknav"><button class="btn" id="weekPrev">‹ السابق</button><b id="weekTitle"></b><button class="btn" id="weekNext">التالي ›</button></div><div class="weeklist" id="weekSummary"></div></div><div id="homeAdminInfo" class="home-admin-info"></div></section>
+ <section id="page-staff" class="hidden"><div class="stf-stats" id="staffStats"></div><div class="panel"><h2>إضافة / تعديل موظف</h2><form id="staffForm"><input type="hidden" id="staffId"><div class="grid"><div class="field"><label>اسم الموظف</label><input id="staffName" required></div><div class="field"><label>الرقم الوظيفي</label><input id="staffNo" required></div><div class="field"><label>الدرجة الوظيفية</label><input id="staffJob"></div><div class="field"><label>الفرع</label><select id="staffBranch" required></select></div></div><div class="actions"><button class="btn teal">حفظ بيانات الموظف</button><button class="btn" type="button" id="staffCancel">إلغاء</button></div></form><div class="hint">تستطيع إضافة الموظفين وتعديلهم وحذف السجلات غير المرتبطة بحساب أو طلبات. بعد الحفظ اضغط «كود تفعيل». وللحسابات المفعلة استخدم «إعادة تعيين كلمة المرور». الكود من مدير النظام فقط ويُستخدم مرة واحدة.</div></div><div class="panel"><h2>قائمة الموظفين</h2><div class="tablewrap" id="staffTable"></div></div></section>
+ <section id="page-settings" class="hidden"><div class="panel"><h2>إدارة الفروع</h2><form id="branchForm"><input type="hidden" id="branchId"><div class="grid"><div class="field"><label>اسم الفرع</label><input id="branchName" required></div></div><div class="actions"><button class="btn teal">حفظ الفرع</button><button class="btn" type="button" id="branchCancel">إلغاء</button></div></form><div class="panel"><h2>الفروع المسجلة</h2><div class="tablewrap" id="branchTable"></div></div></div><div class="panel"><h2>الحدود وأنواع الإجازات</h2><div class="hint">يُطبّق الحد اليومي على أيام العمل من الأحد إلى الخميس، ولا تُحسب الجمعة والسبت.</div><div class="grid"><div class="field"><label>الحد اليومي العام</label><input id="globalLimit" type="number" min="0"></div><div class="field"><label>بداية التحذير الأصفر (% من الحد)</label><input id="yellowPercent" type="number" min="1" max="100"></div></div><div class="field"><label>أنواع الإجازات، افصل بينها بفاصلة</label><input id="typesInput"></div><button class="btn teal" id="savePolicy">حفظ الحدود والأنواع</button></div></section>
+ <section id="page-requests" class="hidden"><div class="panel"><h2>تسجيل إجازة لموظف بواسطة المدير</h2><form id="adminLeaveForm"><div class="grid"><div class="field"><label>الموظف</label><select id="adminLeaveEmployee" required></select></div><div class="field"><label>نوع الإجازة</label><select id="adminLeaveType" required></select></div></div><div class="field"><label>اختر التاريخ من الجدول</label><div class="rq-cal" id="adminLeaveCal"></div><div class="rq-sum" id="adminLeaveSum"></div></div><input id="adminLeaveFrom" type="hidden"><input id="adminLeaveTo" type="hidden"><div class="field"><label>ملاحظات المدير</label><textarea id="adminLeaveNote"></textarea></div><button class="btn teal" type="submit">تسجيل الإجازة واعتمادها</button><div id="adminLeaveMessage" class="statusline"></div></form></div><div class="panel"><div class="ev-tabs" id="reqTabs"><button type="button" class="ev-tab on" data-view="list">قائمة الطلبات</button><button type="button" class="ev-tab" data-view="emp">إجازات الموظفين</button></div><div id="reqListView"><div class="tablewrap" id="requestsTable"></div></div><div id="reqEmpView" class="hidden"><div class="weeknav"><button type="button" class="btn" id="empYearPrev">‹ السابقة</button><b id="empYearTitle"></b><button type="button" class="btn" id="empYearNext">التالية ›</button></div><input id="empSearch" type="search" placeholder="ابحث باسم الموظف" autocomplete="off"><div id="empLeaves"></div></div></div></section>
+
+ <section id="page-calendar" class="hidden"><div class="panel"><h2>جدول الإجازات</h2><div class="rangebar" id="rangeBar"><button class="btn" data-span="1">شهر</button><button class="btn" data-span="3">3 شهور</button><button class="btn" data-span="6">6 شهور</button><button class="btn" data-span="12">سنة</button></div><div class="weeknav"><button class="btn" id="calPrev">‹ السابق</button><b id="calTitle"></b><button class="btn" id="calNext">التالي ›</button></div><div id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-dot green"></i> أقل من حد التحذير</span><span><i class="legend-dot yellow"></i> اقترب من الحد</span><span><i class="legend-dot red"></i> وصل للحد اليومي</span></div><p class="muted">الرقم داخل كل يوم يوضح عدد الموظفين في إجازة مقارنة بالحد اليومي. اضغط على اليوم لمعرفة الأسماء والبدلاء.</p></div><div class="panel"><h2>التشكيل الأسبوعي والبدلاء</h2><div class="rs-top"><select id="rosterBranch" aria-label="اختيار الفرع"></select></div><div class="weeknav" style="margin-top:9px"><button class="btn" id="rosterPrev">‹ السابق</button><b id="rosterWeekTitle"></b><button class="btn" id="rosterNext">التالي ›</button></div><div class="rs-tools"><button class="btn" id="rosterPrintOne">🖨 طباعة الفرع</button><button class="btn" id="rosterPrintAll">🖨 طباعة كل الفروع</button></div></div><div id="rosterContent"></div></section>
+ <section id="page-profile" class="hidden"><div class="panel"><h2>بياناتي</h2><div id="myProfile"></div></div><div class="panel"><h2>تغيير كلمة المرور</h2><form id="passwordChangeForm"><div class="grid"><div class="field"><label>كلمة المرور الحالية</label><input id="currentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div></div><button class="btn teal" type="submit">حفظ كلمة المرور الجديدة</button><div id="passwordChangeMessage" class="statusline"></div></form></div><div class="panel"><h2>طلباتي السابقة</h2><div id="myRequests"></div></div></section>
+ <section id="page-newrequest" class="hidden"><div class="panel"><h2>تقديم طلب إجازة</h2><form id="requestForm" class="rq-form"><div class="field"><label>نوع الإجازة</label><select id="requestType"></select></div><div class="field"><label>اختر التاريخ من الجدول</label><div class="rq-cal" id="requestCal"></div><div class="rq-sum" id="requestSummary"></div></div><input id="requestFrom" type="hidden"><input id="requestTo" type="hidden"><div class="field"><label>ملاحظات خاصة للمسؤول (اختياري)</label><textarea id="requestNote"></textarea></div><button class="btn teal rq-send">إرسال الطلب</button></form><div id="requestMessage" class="statusline"></div></div></section>
+ <nav id="bottomNav" class="bottom-nav" aria-label="التنقل بين صفحات النظام"></nav>
+</div>
+<div id="dayModal" class="modal hidden"><div class="modalbox"><div class="row"><h2 id="modalTitle">تفاصيل اليوم</h2><button class="btn" id="modalClose">إغلاق</button></div><div id="modalPeople"></div></div></div>
+</div>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={user:null,role:null,profile:null,staff:[],branches:[],requests:[],calendar:[],logs:[],users:[],settings:{global:4,weekStart:0,yellow:75,types:['اعتيادية','عارضة','مرضية','أعياد','مواسم','أخرى']},unsubs:[],page:'home',history:[],week:(()=>{let d=new Date();if(d.getDay()===5)d.setDate(d.getDate()+2);if(d.getDay()===6)d.setDate(d.getDate()+1);return d})()};
+const configured=window.LEAVE_FIREBASE_CONFIG&&window.LEAVE_FIREBASE_CONFIG.apiKey&&window.LEAVE_FIREBASE_CONFIG.projectId;
+if(!configured){document.body.classList.add('auth-mode');$('configWarning').classList.remove('hidden');$('authView').classList.remove('hidden');$('authMsg').textContent='إعداد Firebase غير مكتمل. أكمل ملف firebase-config.js أولًا.';$('loginPane').classList.add('hidden');$('registerPane').classList.add('hidden');return}
+const app=firebase.initializeApp(window.LEAVE_FIREBASE_CONFIG),auth=firebase.auth(),db=firebase.firestore(),functions=firebase.app().functions();
+const secondaryApp=firebase.initializeApp(window.LEAVE_FIREBASE_CONFIG,'EmployeeAccountCreator'),secondaryAuth=secondaryApp.auth();
+const ADMIN_UID=window.LEAVE_ADMIN_UID||'PUT_ADMIN_UID_HERE';
+function msg(s,ok=false){$('authMsg').textContent=s;$('authMsg').style.color=ok?'#187348':'#b33b48'}
+function dateObj(s){return new Date(s+'T12:00:00')}function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function startWeek(d){let x=new Date(d),n=0;x.setDate(x.getDate()-(x.getDay()-n+7)%7);x.setHours(12,0,0,0);return x}
+function plusDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmtDate(v){let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));return m?`${m[3]}\u200F/\u200F${m[2]}\u200F/\u200F${m[1]}`:String(v||'')}
+function shortDate(d){return `${String(d.getDate()).padStart(2,'0')}\u200F/\u200F${String(d.getMonth()+1).padStart(2,'0')}`}
+function fmtDayLong(v){return `${dateObj(v).toLocaleDateString('ar-EG',{weekday:'long'})} ${fmtDate(v)}`}
+function fmtDT(d){let p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}\u200F/\u200F${p(d.getMonth()+1)}\u200F/\u200F${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function parseDateInput(t){t=String(t||'').replace(/[\u200E\u200F]/g,'').trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);let m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(t),y,mo,d;if(m){d=+m[1];mo=+m[2];y=+m[3]}else if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)){y=+m[1];mo=+m[2];d=+m[3]}else return null;let dt=new Date(y,mo-1,d,12);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function workDays(from,to){let n=0;for(let d=dateObj(from),i=0;ds(d)<=to&&i<800;d=plusDays(d,1),i++){let g=d.getDay();if(g!==5&&g!==6)n++}return n}
+let calStart=(()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),1,12)})(),calSpan=1;
+const NO_WORKDAYS='الفترة المختارة لا تتضمن أيام عمل (الأحد إلى الخميس).';
+function clearSubs(){state.unsubs.forEach(f=>f());state.unsubs=[]}
+function showAuth(){clearSubs();document.body.classList.add('auth-mode');$('adminFooterInfo').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('configWarning').classList.add('hidden')}
+function showApp(){ document.body.classList.remove('auth-mode');$('authView').classList.add('hidden');$('appView').classList.remove('hidden'); }
+function isAdmin(){return state.role==='admin'}
+function canSeePage(p){if(state.forcePasswordChange&&p!=='profile')return false;return isAdmin()?['home','staff','settings','requests','calendar'].includes(p):['home','calendar','profile','newrequest'].includes(p)}
+function go(p,back=false){if(!canSeePage(p))return;if(back&&state.history.length)p=state.history.pop();else if(state.page!==p)state.history.push(state.page);state.page=p;['home','staff','settings','requests','calendar','profile','newrequest'].forEach(k=>{let el=k==='home'?'homePage':`page-${k}`;$(el).classList.toggle('hidden',k!==p)});$('appView').classList.toggle('is-home',p==='home');updateBottomNav();if(p==='home')renderHome();if(p==='staff')renderStaff();if(p==='settings'){renderBranches();renderPolicies();}if(p==='requests'){renderRequests();renderAdminLeaveForm();}if(p==='calendar'){renderCalendar();renderRoster();}if(p==='profile')renderProfile();if(p==='newrequest')renderRequestForm()}
+function updateBottomNav(){const navChanged=window.__lastNavPage!==state.page;window.__lastNavPage=state.page;const items=isAdmin()?[['home','الرئيسية','home'],['staff','الموظفون','staff'],['requests','الطلبات','requests'],['calendar','الإجازات','calendar'],['settings','الإعدادات','settings']]:[['home','الرئيسية','home'],['newrequest','طلب إجازة','newrequest'],['calendar','الإجازات','calendar'],['profile','بياناتي','profile']];const visible=items.filter(x=>canSeePage(x[0]));$('bottomNav').innerHTML=visible.map(([key,label,ico])=>`<button type="button" class="bottom-nav-item${state.page===key?' active'+(navChanged?' pop':''):''}" style="${navVars(ico)}" data-page="${key}" aria-label="${label}" ${state.page===key?'aria-current="page"':''}>${tileIcon(ico)}<span>${label}</span></button>`).join('')+`<button type="button" class="bottom-nav-item bottom-nav-logout" style="${navVars('logout')}" id="bottomLogoutBtn" aria-label="خروج">${tileIcon('logout')}<span>خروج</span></button>`;$('bottomNav').querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$('bottomLogoutBtn').addEventListener('click',()=>{if(confirm('هل تريد تسجيل الخروج من النظام؟'))auth.signOut()});}
+const TILE_ICONS={home:['#4d93ce','#2c659d','<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>'],settings:['#8b72df','#5942b3','<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'],staff:['#3b8df0','#1b5fc9','<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>'],branches:['#22b8a8','#0e8277','<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>'],requests:['#ff9f43','#e0731a','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'],policies:['#9b6bf2','#6a3fc7','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'],audit:['#64748b','#3a4659','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>'],calendar:['#4cc16b','#2b8f47','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/>'],roster:['#36a7a0','#197b78','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M14 4v16M3 14h18"/>'],newrequest:['#f4617f','#c93358','<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 12v6M9 15h6"/>'],profile:['#38bdf8','#1789c7','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'],logout:['#ef6b73','#c83b48','<path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>']};
+const PAGE_ICON_KEYS={home:'home',staff:'staff',settings:'settings',requests:'requests',calendar:'calendar',profile:'profile',newrequest:'newrequest'};
+function navVars(k){let t=TILE_ICONS[k]||['#4d93ce','#2c659d'];return `--c1:${t[0]};--c2:${t[1]};--cs:${t[1]}66`}
+function tileIcon(k){let t=TILE_ICONS[k];return `<span class="ico" style="background:linear-gradient(145deg,${t[0]},${t[1]})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[2]}</svg></span>`}
+function navTiles(){let arr=isAdmin()?[['staff','الموظفين','staff'],['settings','الإعدادات','settings'],['requests','طلبات الإجازة','requests'],['calendar','جدول الإجازات والتشكيل','calendar']]:[['newrequest','طلب إجازة جديد','newrequest'],['profile','بياناتي','profile'],['calendar','جدول الإجازات والتشكيل','calendar']];$('homeTiles').innerHTML=arr.map(a=>`<div class="tile home-icon-tile" data-page="${a[2]}">${tileIcon(a[0])}<b>${a[1]}</b></div>`).join('');$('homeTiles').querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>go(x.dataset.page))}
+function renderHome(){navTiles();let active=state.staff.filter(s=>s.status!=='غير نشط').length,pending=state.requests.filter(r=>r.status==='معلق').length,approved=state.requests.filter(r=>['معتمد','معدلة'].includes(r.status)).length;let stats=isAdmin()?[['موظفون نشطون',active],['الفروع',state.branches.length],['طلبات معلقة',pending],['إجازات معتمدة',approved]]:[['طلبات معلقة',pending],['إجازات معتمدة',approved],['كل طلباتي',state.requests.length]];$('statsGrid').innerHTML=stats.map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');renderWeekSummary()}
+const DAY_COLORS=[['#3b8df0','#1b5fc9'],['#22b8a8','#0e8277'],['#ff9f43','#e0731a'],['#9b6bf2','#6a3fc7'],['#f4617f','#c93358']];
+function dayStyle(d){let c=DAY_COLORS[d.getDay()]||DAY_COLORS[0];return `--dc:${c[0]};--dc2:${c[1]};--dt:${c[0]}24;--db:${c[0]}77;--ds:${c[1]}66;--dp:${c[0]}30`}
+function weekRows(el){let w=startWeek(state.week),today=ds(new Date());el.innerHTML=Array.from({length:5},(_,i)=>plusDays(w,i)).map(d=>{let key=ds(d),people=calendarPeopleForDay(key);return `<div class="dayrow week-names-row${key===today?' today':''}" data-day="${key}" style="${dayStyle(d)}"><div class="week-day-info"><b>${d.toLocaleDateString('ar-EG',{weekday:'long'})}</b><small>${fmtDate(ds(d))}</small></div><div class="week-name-list">${people.length?people.map(x=>{let r=getRep(x,key);return `<div class="week-leave-line"><b class="wl-emp">${esc(x.employeeName||'موظف')}</b><span class="wl-rep ${r?'ok':'no'}">${r?'البديل: '+esc(r.name||''):'بدون بديل'}</span></div>`}).join(''):'<span class="week-no-leave">لا توجد إجازات</span>'}</div></div>`}).join('');el.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>openDay(x.dataset.day))}
+function weekTitleText(){let w=startWeek(state.week);return `${ds(w)} إلى ${ds(plusDays(w,4))}`}
+function renderWeekSummary(){$('weekTitle').textContent=weekTitleText();weekRows($('weekSummary'))}
+function openDay(day){let rows=calendarPeopleForDay(day);let cap=dailyCapacity(day);$('modalTitle').textContent=`إجازات يوم ${fmtDayLong(day)}`;let summary=`<div class="day-cap-summary">${cap.count} موظف في إجازة${cap.limit?` من الحد اليومي ${cap.limit}`:''}</div>`;$('modalPeople').innerHTML=summary+(rows.length?rows.map(x=>{let r=getRep(x,day);return `<div class="person day-leave-person"><b>${esc(x.employeeName||'موظف')}</b><span>${esc(x.branchName||'')} · ${esc(x.type||'إجازة')}</span><span class="day-replacement ${r?'assigned':'unassigned'}">${r?`البديل: ${esc(r.name||'')}`:'لم يُحدد بديل بعد'}</span>${isAdmin()?`<button type="button" class="btn day-assign-replacement" data-abs="${esc(x.id)}">${r?'تغيير البديل':'تحديد بديل'}</button>`:''}</div>`}).join(''):'<div class="empty">لا يوجد موظفون في إجازة بهذا اليوم.</div>');$('dayModal').classList.remove('hidden');if(isAdmin())$('modalPeople').querySelectorAll('[data-abs]').forEach(b=>b.onclick=()=>openRosterPicker(b.dataset.abs,day))}
+async function syncPublicRoster(rows){try{let snap=await db.collection('rosterPublic').get(),current=new Set(rows.map(x=>x.id)),refs=db.collection('rosterPublic'),batch=db.batch();rows.forEach(x=>batch.set(refs.doc(x.id),{name:x.name||'',job:x.job||'',branchId:x.branchId||'',status:x.status==='غير نشط'?'غير نشط':'نشط'}));snap.docs.forEach(d=>{if(!current.has(d.id))batch.delete(d.ref)});if(rows.length||snap.size)await batch.commit()}catch(e){console.error('public roster sync',e)}}
+function renderStaffStats(){let el=$('staffStats');if(!el)return;let t=ds(new Date()),act=state.staff.filter(x=>x.status!=='غير نشط'),leave=act.filter(x=>state.calendar.some(c=>c.staffId===x.id&&c.from<=t&&c.to>=t)).length;el.innerHTML=[['عدد الموظفين',state.staff.length,'all'],['شغالين اليوم',act.length-leave,'act'],['في إجازة اليوم',leave,'lv']].map(x=>`<div class="stf-stat ${x[2]}"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}
+function renderStaff(){renderStaffStats();fillSelect('staffBranch',state.branches,'اختر الفرع');let groups=state.branches.slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ar')).map(br=>{let branchStaff=state.staff.filter(s=>s.branchId===br.id).sort((a,b)=>rosterJobRank(a.job)-rosterJobRank(b.job)||String(a.name||'').localeCompare(String(b.name||''),'ar'));if(!branchStaff.length)return '';return `<div class="staff-branch-group"><button type="button" class="staff-branch-heading" aria-expanded="true"><span>${esc(br.name)}</span><span class="staff-branch-count">${branchStaff.length} موظف</span><span class="staff-branch-arrow">⌄</span></button><div class="staff-branch-employees"><div class="list">${branchStaff.map(s=>{let act=state.users.some(u=>u.employeeId===s.id),off=s.status==='غير نشط';return `<div class="item"><div class="item-head"><b>${esc(s.name)}</b><span class="tag ${off?'red':act?'green':'yellow'}">${off?'موقوف':act?'حسابه مفعل':'غير مفعل'}</span></div><div class="item-meta"><span>الرقم: ${esc(s.no)}</span><span>الدرجة: ${esc(s.job||'—')}</span></div><div class="actions"><button class="btn" data-edit-staff="${s.id}">تعديل</button>${act?`<button class="btn teal" data-reset-password="${s.id}">إعادة تعيين كلمة المرور</button>`:`<button class="btn teal" data-invite="${s.id}">كود تفعيل</button>`}<button class="btn gold" data-toggle-staff="${s.id}">${off?'تنشيط':'إيقاف'}</button><button class="btn red" data-delete-staff="${s.id}">حذف</button></div></div>`}).join('')}</div></div></div>`}).join('');let byName={},byNo={};state.staff.forEach(x=>{let n=String(x.name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('ar'),no=normNo(x.no);if(n)(byName[n]||= []).push(x);if(no)(byNo[no]||= []).push(x)});let dupes=Object.values(byName).filter(a=>a.length>1),dupNos=Object.values(byNo).filter(a=>a.length>1);let duplicateNotice=dupes.length||dupNos.length?`<div class="hint" style="background:#fff5e5;border-color:#f0d39a;color:#805500"><b>تنبيه: سجلات موظفين مكررة</b>${dupes.map(a=>`<div style="margin-top:6px">اسم مكرر: ${esc(a[0].name)} — ${a.map(x=>`رقم ${esc(x.no||'—')} (سجل ${esc(x.id)})`).join(' · ')}</div>`).join('')}${dupNos.map(a=>`<div style="margin-top:6px">رقم وظيفي مكرر: ${esc(a[0].no)} — ${a.map(x=>`${esc(x.name)} (سجل ${esc(x.id)})`).join(' · ')}</div>`).join('')}<small>راجع الرقم الوظيفي والسجل قبل الحذف؛ السجلات المرتبطة بحساب أو طلبات لا تُحذف من هنا.</small></div>`:'';$('staffTable').innerHTML=duplicateNotice+(groups||'<div class="empty">لا يوجد موظفون مسجلون بعد.</div>');$('staffTable').querySelectorAll('.staff-branch-heading').forEach(b=>b.onclick=()=>{let body=b.nextElementSibling,closed=body.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!closed));b.closest('.staff-branch-group').classList.toggle('collapsed',closed)});$('staffTable').querySelectorAll('[data-edit-staff]').forEach(b=>b.onclick=()=>editStaff(b.dataset.editStaff));$('staffTable').querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>createInvite(b.dataset.invite));$('staffTable').querySelectorAll('[data-reset-password]').forEach(b=>b.onclick=()=>resetEmployeePassword(b.dataset.resetPassword));$('staffTable').querySelectorAll('[data-toggle-staff]').forEach(b=>b.onclick=()=>toggleStaff(b.dataset.toggleStaff));$('staffTable').querySelectorAll('[data-delete-staff]').forEach(b=>b.onclick=()=>deleteStaff(b.dataset.deleteStaff))}
+async function resetEmployeePassword(id){let staff=state.staff.find(x=>x.id===id);if(!staff)return;if(!confirm(`إعادة تعيين كلمة مرور الموظف ${staff.name}؟\nسيتم إنشاء كلمة مرور مؤقتة، وسيُطلب منه تغييرها بعد تسجيل الدخول.`))return;try{let call=functions.httpsCallable('adminResetEmployeePassword'),result=await call({employeeId:id}),temp=result.data&&result.data.temporaryPassword;if(!temp)throw new Error('لم يتم استلام كلمة المرور المؤقتة.');$('modalTitle').textContent='كلمة المرور المؤقتة';$('modalPeople').innerHTML=`<p class="muted">أرسل كلمة المرور التالية للموظف ${esc(staff.name)} عبر وسيلة آمنة. سيُطلب منه تغييرها بعد أول دخول.</p><div class="codebox" id="tempPasswordBox" dir="ltr" style="font-size:17px;letter-spacing:1px">${esc(temp)}</div><div class="actions"><button class="btn teal" id="copyTempPassword">نسخ كلمة المرور</button></div>`;$('copyTempPassword').onclick=async()=>{try{await navigator.clipboard.writeText(temp);$('copyTempPassword').textContent='تم النسخ ✓'}catch{$('copyTempPassword').textContent='تعذر النسخ؛ حدد النص يدويًا'}};$('dayModal').classList.remove('hidden')}catch(e){console.error('reset employee password',e);alert('تعذر إعادة تعيين كلمة المرور: '+(e.message||firebaseError(e)))}}
+async function toggleStaff(id){let s=state.staff.find(x=>x.id===id);if(!s)return;let off=s.status==='غير نشط';if(!off&&!confirm('إيقاف هذا الموظف؟ لن يستطيع الدخول حتى يتم تنشيطه.'))return;await db.collection('staff').doc(id).update({status:off?'نشط':'غير نشط'})}
+function branchName(id){return state.branches.find(b=>b.id===id)?.name||'غير محدد'}function fillSelect(id,items,placeholder){$(id).innerHTML=`<option value="">${placeholder}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
+async function editStaff(id){let s=state.staff.find(x=>x.id===id);if(!s)return;$('staffId').value=s.id;$('staffName').value=s.name;$('staffNo').value=s.no;$('staffJob').value=s.job||'';$('staffBranch').value=s.branchId;window.scrollTo({top:0,behavior:'smooth'})}
+async function deleteStaff(id){let s=state.staff.find(x=>x.id===id);if(!s)return;let reqCount=state.requests.filter(r=>r.staffId===id).length,leaveCount=state.calendar.filter(c=>c.staffId===id).length;if(!confirm(`حذف نهائي للموظف: ${s.name} · رقم ${s.no||'—'}؟\nسيتم حذف سجل الموظف وكل طلباته (${reqCount}) وإجازاته المسجلة (${leaveCount}) وكود التفعيل. لا يمكن التراجع.\nحساب Firebase Authentication لا يمكن حذفه من التطبيق المجاني؛ لكن لن يتمكن من الدخول بعد حذف ملفه.`))return;try{let [requests,calendar,invites,users]=await Promise.all([db.collection('requests').where('staffId','==',id).get(),db.collection('calendar').where('staffId','==',id).get(),db.collection('invites').where('employeeId','==',id).get(),db.collection('users').where('employeeId','==',id).get()]);let refs=[...requests.docs.map(d=>d.ref),...calendar.docs.map(d=>d.ref),...invites.docs.map(d=>d.ref),...users.docs.map(d=>d.ref),db.collection('rosterPublic').doc(id),db.collection('staff').doc(id)];for(let i=0;i<refs.length;i+=400){let batch=db.batch();refs.slice(i,i+400).forEach(ref=>batch.delete(ref));await batch.commit()}await db.collection('audit').add({action:'حذف موظف وبيانات إجازاته',employeeId:id,employeeName:s.name||'',employeeNo:s.no||'',details:`حُذفت الطلبات: ${requests.size}، سجلات التقويم: ${calendar.size}، الدعوات: ${invites.size}، ملفات الحساب: ${users.size}. حساب Firebase Authentication قد يحتاج إزالة يدوية.`,adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()});alert(`تم حذف سجل ${s.name} وكل طلباته وإجازاته من التطبيق.\nملاحظة: احذف حسابه يدويًا من Firebase Console > Authentication إذا أردت إزالة تسجيل الدخول نهائيًا.`)}catch(e){console.error(e);alert('تعذر حذف الموظف. تأكد من نشر قواعد Firestore التي تسمح للمدير بالحذف، ثم راجع صلاحيات المدير. '+(e.message||''))}}
+function showCode(s,code){let shown=code.match(/.{1,4}/g).join('-');$('modalTitle').textContent='كود تفعيل: '+s.name;$('modalPeople').innerHTML=`<p class="muted">أرسل للموظف الرقم الوظيفي <b>${esc(normNo(s.no))}</b> مع الكود التالي. الكود يُستخدم مرة واحدة.</p><div class="codebox" id="codeBox">${shown}</div><div class="actions"><button class="btn teal" id="copyCode">نسخ الكود</button></div>`;$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(shown);$('copyCode').textContent='تم النسخ ✓'}catch{let r=document.createRange();r.selectNodeContents($('codeBox'));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copyCode').textContent='حدد الكود وانسخه'}};$('dayModal').classList.remove('hidden')}
+async function createInvite(id){let s=state.staff.find(x=>x.id===id);if(!s)return;let no=normNo(s.no);if(!/^[A-Za-z0-9_-]{1,30}$/.test(no)){alert('أدخل رقمًا وظيفيًا صحيحًا للموظف قبل إصدار كود التفعيل (حروف إنجليزية أو أرقام أو - أو _، بحد أقصى 30 خانة).');return}if(state.users.some(u=>u.employeeId===id)){alert('هذا الموظف لديه حساب مفعل بالفعل.');return}try{let oldInvites=await db.collection('invites').where('employeeId','==',id).get();let batch=db.batch();oldInvites.docs.forEach(d=>{if(!d.data().used)batch.delete(d.ref)});await batch.commit();let code=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');await db.collection('invites').doc(code).set({employeeId:id,employeeNo:no,email:s.email||'',used:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});showCode(s,code)}catch(e){console.error('invite',e);alert('تعذر إنشاء الكود: '+firebaseError(e))}}
+function renderBranches(){let weekStart=ds(startWeek(new Date())),weekEnd=ds(plusDays(startWeek(new Date()),4));$('branchTable').innerHTML=state.branches.length?`<div class="br-list">${state.branches.map(b=>{let employees=state.staff.filter(s=>s.branchId===b.id&&s.status!=='غير نشط'),ids=new Set(employees.map(s=>s.id)),onLeave=new Set(state.calendar.filter(c=>ids.has(c.staffId)&&c.from<=weekEnd&&c.to>=weekStart).map(c=>c.staffId));return `<div class="br-row"><b class="br-name">${esc(b.name)}</b><span class="br-chip" title="إجمالي الموظفين">موظفون ${employees.length}</span><span class="br-chip lv" title="موظفون بإجازة هذا الأسبوع">إجازة ${onLeave.size}</span><span class="br-actions"><button class="btn" data-edit-branch="${b.id}">تعديل</button><button class="btn red" data-delete-branch="${b.id}">حذف</button></span></div>`}).join('')}</div>`:'<div class="empty">لا توجد فروع.</div>';$('branchTable').querySelectorAll('[data-edit-branch]').forEach(b=>b.onclick=()=>{let x=state.branches.find(y=>y.id===b.dataset.editBranch);$('branchId').value=x.id;$('branchName').value=x.name});$('branchTable').querySelectorAll('[data-delete-branch]').forEach(b=>b.onclick=async()=>{if(state.staff.some(s=>s.branchId===b.dataset.deleteBranch)){alert('انقل الموظفين إلى فرع آخر أولًا.');return}if(confirm('حذف الفرع؟'))await db.collection('branches').doc(b.dataset.deleteBranch).delete()})}
+function renderAdminLeaveForm(){fillSelect('adminLeaveEmployee',state.staff.filter(x=>x.status!=='غير نشط').map(x=>({id:x.id,name:`${x.name} · ${x.no||''}`})),'اختر الموظف');$('adminLeaveType').innerHTML=(state.settings.types||[]).map(x=>`<option>${esc(x)}</option>`).join('')}
+const EMP_MIN_YEAR=2027;let reqView='list',empYear=Math.max(EMP_MIN_YEAR,new Date().getFullYear()),empQuery='',empOpen=new Set(),empInit=false;
+function empYearDays(r,y){let a=`${y}-01-01`,b=`${y}-12-31`;if(r.from>=a&&r.to<=b)return Number(r.days)||workDays(r.from,r.to);let x=r.from>a?r.from:a,z=r.to<b?r.to:b;return x>z?0:workDays(x,z)}
+function empPersonHtml(p,reqs){let mine=reqs.filter(r=>r.staffId===p.id).sort((a,b)=>a.from<b.from?-1:1),total=0,byType={};mine.forEach(r=>{let d=empYearDays(r,empYear);total+=d;byType[r.type]=(byType[r.type]||0)+d});let types=Object.keys(byType).map(t=>`<span class="ev-chip">${esc(t)} ${byType[t]}</span>`).join(''),lines=mine.map(r=>`<div class="ev-line"><span class="ev-type">${esc(r.type)}</span><span class="ev-dates">${fmtDate(r.from)}${r.to!==r.from?' إلى '+fmtDate(r.to):''}</span><b>${empYearDays(r,empYear)} يوم</b></div>`).join('');return `<div class="ev-person" style="${jobStyle(p.job)}"><div class="ev-phead"><b class="ev-name">${esc(p.name)}</b><span class="ev-total${total?'':' zero'}">${total} يوم</span></div>${mine.length?`<div class="ev-chips">${types}</div><div class="ev-lines">${lines}</div>`:'<div class="ev-none">لا توجد إجازات في هذه السنة</div>'}</div>`}
+function renderEmpLeaves(){let tabs=$('reqTabs');if(!tabs)return;tabs.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===reqView));$('reqListView').classList.toggle('hidden',reqView!=='list');$('reqEmpView').classList.toggle('hidden',reqView!=='emp');if(reqView!=='emp')return;$('empYearTitle').textContent='سنة '+empYear;$('empYearPrev').disabled=empYear<=EMP_MIN_YEAR;let a=`${empYear}-01-01`,b=`${empYear}-12-31`,reqs=state.requests.filter(r=>['معتمد','معدلة'].includes(r.status)&&r.to>=a&&r.from<=b),q=String(empQuery||'').trim().toLowerCase(),ranked=(x,y)=>rosterJobRank(x.job)-rosterJobRank(y.job)||String(x.job||'').localeCompare(String(y.job||''),'ar')||String(x.name||'').localeCompare(String(y.name||''),'ar'),html=state.branches.map(br=>{let people=state.staff.filter(s=>s.branchId===br.id&&(!q||String(s.name||'').toLowerCase().includes(q))).sort(ranked);if(!people.length)return '';if(!empInit&&empOpen.size===0)empOpen.add(br.id);let open=q?true:empOpen.has(br.id);return `<div class="ev-branch${open?' open':''}"><button type="button" class="ev-bhead" data-ebranch="${esc(br.id)}"><span class="ev-bname">${esc(br.name)}</span><span class="ev-btag">${people.length} موظف</span><span class="ev-chev">▾</span></button><div class="ev-bbody${open?'':' hidden'}">${people.map(p=>empPersonHtml(p,reqs)).join('')}</div></div>`}).join('');empInit=true;$('empLeaves').innerHTML=html||'<div class="empty">لا يوجد موظفون مطابقون.</div>'}
+function renderRequests(){renderRequestsList();renderEmpLeaves();adminPicker.render()}
+function renderRequestsList(){let rows=state.requests.slice().sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$('requestsTable').innerHTML=rows.length?`<div class="list">${rows.map(r=>`<div class="item"><div class="item-head"><b>${esc(r.employeeName)}</b>${statusTag(r.status)}</div><div class="item-meta"><span>${esc(r.type)}</span><span>${fmtDate(r.from)} إلى ${fmtDate(r.to)}</span><span>${r.days} يوم</span><span>${esc(r.branchName||'')}</span></div>${r.status==='معلق'||['معتمد','معدلة'].includes(r.status)?`<div class="actions">${r.status==='معلق'?`<button class="btn teal" data-decision="${r.id}" data-value="معتمد">موافقة</button><button class="btn red" data-decision="${r.id}" data-value="مرفوض">رفض</button>`:`<button class="btn" data-edit-approved="${r.id}">تعديل</button><button class="btn gold" data-cancel="${r.id}">إلغاء الإجازة</button>`}</div>`:''}</div>`).join('')}</div>`:'<div class="empty">لا توجد طلبات إجازة.</div>';$('requestsTable').querySelectorAll('[data-decision]').forEach(b=>b.onclick=()=>decide(b.dataset.decision,b.dataset.value));$('requestsTable').querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelApproved(b.dataset.cancel));$('requestsTable').querySelectorAll('[data-edit-approved]').forEach(b=>b.onclick=()=>editApproved(b.dataset.editApproved))}
+function statusTag(s){let c=s==='معتمد'||s==='معدلة'?'green':s==='مرفوض'||s==='ملغاة'?'red':'yellow';return `<span class="tag ${c}">${esc(s)}</span>`}
+function renderPolicies(){$('globalLimit').value=state.settings.global??4;$('yellowPercent').value=state.settings.yellow??75;$('typesInput').value=(state.settings.types||[]).join(', ')}
+function renderAudit(){$('auditList').innerHTML=state.logs.length?state.logs.slice().sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0)).map(x=>`<div class="audit"><b>${esc(x.action||'إجراء')} · ${esc(x.employeeName||'')}</b><div class="muted">${esc(x.details||'')}</div><small>بواسطة: ${esc(x.adminName||'المسؤول')} · ${x.at?.toDate?fmtDT(x.at.toDate()):''}</small></div>`).join(''):'<div class="empty">لا توجد قرارات مسجلة بعد.</div>'}
+function calendarPeopleForDay(day,calendar=state.calendar,excludeRequestId=null){let seen=new Set();return calendar.filter(x=>x.requestId!==excludeRequestId&&x.from<=day&&x.to>=day).filter(x=>{let key=x.staffId||x.employeeName;if(seen.has(key))return false;seen.add(key);return true})}
+function dailyCapacity(day,calendar=state.calendar,excludeRequestId=null){let limit=Math.max(0,Number(state.settings.global??4)),count=calendarPeopleForDay(day,calendar,excludeRequestId).length,yellow=Math.max(1,Number(state.settings.yellow??75));let level=limit<=0?'green':count>=limit?'red':count>=Math.ceil(limit*yellow/100)?'yellow':'green';return {limit,count,level}}
+function dailyCapacityIssues(from,to,calendar=state.calendar,excludeRequestId=null){let limit=Math.max(0,Number(state.settings.global??4));if(!limit)return [];let issues=[];for(let d=dateObj(from);ds(d)<=to;d=plusDays(d,1)){if([5,6].includes(d.getDay()))continue;let key=ds(d),c=dailyCapacity(key,calendar,excludeRequestId);if(c.count>=limit)issues.push(`${fmtDate(key)} (${c.count}/${limit})`)}return issues}
+function renderCalendar(){let fmt=d=>d.toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'}),endM=new Date(calStart.getFullYear(),calStart.getMonth()+calSpan-1,1,12);$('calTitle').textContent=calSpan===1?fmt(calStart):`${fmt(calStart)} – ${fmt(endM)}`;document.querySelectorAll('#rangeBar [data-span]').forEach(b=>b.classList.toggle('active',Number(b.dataset.span)===calSpan));let today=ds(new Date()),dows=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'],html='';for(let m=0;m<calSpan;m++){let first=new Date(calStart.getFullYear(),calStart.getMonth()+m,1,12),last=new Date(first.getFullYear(),first.getMonth()+1,0,12),a=ds(first),b=ds(last),total=state.calendar.filter(x=>x.from<=b&&x.to>=a).length,cells='',started=false;for(let d=new Date(first);d<=last;d=plusDays(d,1)){let g=d.getDay();if(g>4)continue;if(!started){started=true;cells+='<div class="mcell mpad"></div>'.repeat(g)}let key=ds(d),cap=dailyCapacity(key),countLabel=cap.count?String(cap.count):'';cells+=`<div class="mcell${cap.count?' capacity-'+cap.level+' has':''}${key===today?' today':''}" data-day="${key}" title="${cap.count?cap.count+' موظف في إجازة':'لا توجد إجازات'}${cap.count&&cap.limit?' من حد '+cap.limit:''}"><span>${d.getDate()}</span>${countLabel?`<em>${countLabel}</em>`:''}</div>`}html+=`<div class="monthblock"><div class="monthhead"><b>${fmt(first)}</b><span class="tag ${total?'green':'blue'}">${total} إجازة</span></div><div class="mgrid">${dows.map(x=>`<div class="mdow">${x}</div>`).join('')}${cells}</div></div>`}$('calendarGrid').innerHTML=html;$('calendarGrid').querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>openDay(x.dataset.day));renderRoster()}
+function rosterJobRank(job){let t=String(job||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');if(['head of operation','head of operations','رئيس العمليات','رئيس التشغيل'].includes(t))return 1;if(['customer advisor team leader','team leader customer advisor','قائد فريق مستشاري خدمة العملاء','قائد فريق خدمة العملاء'].includes(t))return 2;if(['senior customer advisor','كبير مستشاري خدمة العملاء','مستشار خدمة عملاء أول'].includes(t))return 3;if(['customer advisor','مستشار خدمة العملاء','مستشار خدمة عملاء'].includes(t))return 4;if(['cashier','كاشير','أمين صندوق','امين صندوق'].includes(t))return 5;return 99}
+function rosterWeekDates(){let start=startWeek(state.week);return Array.from({length:5},(_,i)=>plusDays(start,i))}
+const RS_FIXED={1:'#7c3aed',2:'#2563eb',3:'#0d9488',4:'#ea580c'},RS_PALETTE=['#db2777','#65a30d','#0891b2','#a16207','#475569','#9333ea','#dc2626'],DAY_SHORT=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+let rosterBranch='',rosterDay='',rosterOpen=new Set(),rosterInit=false;
+function jobColor(job){let r=rosterJobRank(job);if(RS_FIXED[r])return RS_FIXED[r];let t=String(job||'').trim();if(!t)return '#64748b';let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return RS_PALETTE[h%RS_PALETTE.length]}
+function jobStyle(job){let c=jobColor(job);return `--jc:${c};--jt:${c}1f`}
+function dKey(day){return 'd'+day.replace(/-/g,'')}
+function isWorkDate(d){let g=d.getDay();return g!==5&&g!==6}
+function staffById(id){return state.staff.find(s=>s.id===id)}
+function leaveOf(staffId,day){return state.calendar.find(c=>c.staffId===staffId&&c.from<=day&&c.to>=day)}
+function getRep(leave,day){let r=leave.replacements&&leave.replacements[dKey(day)];if(r&&r.id)return r;if(leave.replacementStaffId&&day>=leave.from&&day<=leave.to)return {id:leave.replacementStaffId,name:leave.replacementName||(staffById(leave.replacementStaffId)||{}).name||''};return null}
+function renderCoverageReminder(){let box=$('coverageReminderBanner');if(box){box.classList.add('hidden');box.innerHTML=''}}
+function firstName(n){return String(n||'').trim().split(/\s+/)[0]||''}
+function rosterPeople(branch){let seenNos=new Set(),seenNames=new Set();return state.staff.filter(s=>s.status!=='غير نشط'&&s.branchId===branch.id).filter(s=>{let no=normNo(s.no),name=String(s.name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('ar');if(no&&seenNos.has(no))return false;if(name&&seenNames.has(name))return false;if(no)seenNos.add(no);if(name)seenNames.add(name);return true}).sort((a,b)=>rosterJobRank(a.job)-rosterJobRank(b.job)||String(a.job||'').localeCompare(String(b.job||''),'ar')||String(a.name||'').localeCompare(String(b.name||''),'ar'))}
+function rosterGroups(people){let g=[];people.forEach(p=>{let j=String(p.job||'').trim(),last=g[g.length-1];if(last&&last.job===j)last.people.push(p);else g.push({job:j,people:[p]})});return g}
+function dayStats(people,day){let st={present:0,leave:0,covered:0,open:0};people.forEach(p=>{let l=leaveOf(p.id,day);if(!l){st.present++;return}st.leave++;if(getRep(l,day))st.covered++;else st.open++});return st}
+function weekOpenCount(people,dates){let n=0;people.forEach(p=>dates.forEach(d=>{if(!isWorkDate(d))return;let k=ds(d),l=leaveOf(p.id,k);if(l&&!getRep(l,k))n++}));return n}
+function rosterOptions(absence,day,currentId){let person=staffById(absence.staffId),bid=person&&person.branchId,taken=new Set(state.calendar.filter(c=>c.id!==absence.id&&c.from<=day&&c.to>=day).map(c=>(getRep(c,day)||{}).id).filter(Boolean));return state.staff.filter(s=>s.status!=='غير نشط'&&s.id!==absence.staffId&&!leaveOf(s.id,day)&&!taken.has(s.id)).sort((a,b)=>rosterJobRank(a.job)-rosterJobRank(b.job)||String(a.name||'').localeCompare(String(b.name||''),'ar'))}
+function rosterPersonHtml(p,dates){return `<tr class="rs-matrix-person"><th scope="row" class="rs-matrix-name"><b>${esc(p.name)}</b></th>${dates.map(d=>{let k=ds(d);if(!isWorkDate(d))return `<td class="rs-matrix-off">—</td>`;let l=leaveOf(p.id,k);if(!l)return `<td class="rs-matrix-present"><span>موجود</span></td>`;let r=getRep(l,k);return `<td class="rs-matrix-leave"><button type="button" class="rs-matrix-leavebtn ${r?'covered':'open'}" title="${esc(r?`إجازة · البديل ${r.name}`:'إجازة · بدون بديل')}" data-abs="${esc(l.id)}" data-day="${k}"><b>إجازة</b>${r?`<small>بديل: ${esc(firstName(r.name))}</small>`:'<small>بدون بديل</small>'}</button></td>`}).join('')}</tr>`}
+function rosterBranchHtml(branch,dates){let people=rosterPeople(branch);if(!people.length)return '';let st=dayStats(people,rosterDay),open=weekOpenCount(people,dates),isOpen=rosterOpen.has(branch.id),groups=rosterGroups(people).map(g=>`<tr class="rs-matrix-group" style="${jobStyle(g.job)}"><th colspan="${dates.length+1}"><span class="rs-dot"></span>${esc(g.job||'بدون مسمى')}<em>${g.people.length}</em></th></tr>${g.people.map(p=>rosterPersonHtml(p,dates)).join('')}`).join(''),head=dates.map(d=>`<th class="rs-matrix-day ${ds(d)===rosterDay?'selected':''}" data-rday="${ds(d)}"><span>${DAY_SHORT[d.getDay()]}</span><small>${shortDate(d)}</small></th>`).join('');return `<div class="rs-branch${isOpen?' open':''}" data-b="${esc(branch.id)}"><button type="button" class="rs-bhead" data-toggle="${esc(branch.id)}"><span class="rs-bname">${esc(branch.name)}</span><span class="rs-bmeta"><span class="tag blue">${people.length} موظف</span>${st.leave?`<span class="tag red">إجازة ${st.leave}</span>`:''}${open?`<span class="tag yellow">${open} بدون بديل</span>`:''}</span><span class="rs-chev">▾</span></button><div class="rs-bbody${isOpen?'':' hidden'}"><div class="rs-matrix-hint">اسحب الجدول أفقيًا لعرض جميع أيام الأسبوع.</div><div class="rs-matrix-scroll"><table class="rs-matrix"><thead><tr><th class="rs-matrix-name">الموظف</th>${head}</tr></thead><tbody>${groups}</tbody></table></div></div></div>`}
+function renderRoster(){ensurePrintBox();let employeeView=!isAdmin(),dates=rosterWeekDates(),keys=dates.map(ds);if(!rosterDay||!keys.includes(rosterDay)||!isWorkDate(dateObj(rosterDay))){let t=ds(new Date());rosterDay=keys.includes(t)&&isWorkDate(dateObj(t))?t:keys[dates.findIndex(isWorkDate)]}$('rosterWeekTitle').textContent=`${fmtDate(ds(dates[0]))} إلى ${fmtDate(ds(dates[dates.length-1]))}`;if(rosterBranch&&!state.branches.some(b=>b.id===rosterBranch))rosterBranch='';let sel=$('rosterBranch');sel.innerHTML='<option value="">كل الفروع</option>'+state.branches.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');sel.value=rosterBranch;$('rosterPrintOne').disabled=!rosterBranch;let branches=employeeView?state.branches:state.branches.filter(b=>!rosterBranch||b.id===rosterBranch);if(employeeView){$('rosterBranch').parentElement.classList.add('hidden');$('rosterPrintOne').classList.add('hidden');$('rosterPrintAll').classList.add('hidden');$('page-calendar').classList.add('employee-readonly')}else{$('rosterBranch').parentElement.classList.remove('hidden');$('rosterPrintOne').classList.remove('hidden');$('rosterPrintAll').classList.remove('hidden');$('page-calendar').classList.remove('employee-readonly')}if(!state.branches.length){$('rosterContent').innerHTML='<div class="empty">لا توجد فروع مسجلة.</div>';return}if(!rosterInit&&branches.length){rosterInit=true;let first=branches.find(b=>rosterPeople(b).length);if(first)rosterOpen.add(first.id)}let html=branches.map(b=>rosterBranchHtml(b,dates)).join('');$('rosterContent').innerHTML=html||'<div class="empty">لا يوجد موظفون نشطون في الفروع حاليًا.</div>';let box=$('rosterContent');box.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let id=b.dataset.toggle,card=b.closest('.rs-branch');if(rosterOpen.has(id))rosterOpen.delete(id);else rosterOpen.add(id);card.classList.toggle('open',rosterOpen.has(id));card.querySelector('.rs-bbody').classList.toggle('hidden',!rosterOpen.has(id))});if(isAdmin())box.querySelectorAll('[data-abs]').forEach(b=>b.onclick=()=>openRosterPicker(b.dataset.abs,b.dataset.day));box.querySelectorAll('[data-rday]').forEach(b=>b.onclick=()=>{rosterDay=b.dataset.rday;renderRoster()})}
+function openRosterPicker(absId,day){let abs=state.calendar.find(c=>c.id===absId);if(!abs)return;let cur=getRep(abs,day),opts=rosterOptions(abs,day,cur?cur.id:''),btn=x=>`<button type="button" class="rs-pick${cur&&cur.id===x.id?' on':''}" style="${jobStyle(x.job)}" data-pick="${esc(x.id)}"><span class="rs-dot"></span><b>${esc(x.name)}</b><small>${esc(x.job||'بدون مسمى')} · ${esc(branchName(x.branchId))}</small></button>`;$('modalTitle').textContent=`بديل ${abs.employeeName}`;$('modalPeople').innerHTML=`<p class="muted">${fmtDayLong(day)} · يمكن اختيار البديل من نفس الفرع أو من فرع آخر، بشرط ألا يكون في إجازة أو مكلفًا ببديل آخر في اليوم نفسه.${cur?` · البديل الحالي: <b>${esc(cur.name)}</b>`:''}</p>${cur?'<button type="button" class="btn red" id="rsClear" style="width:100%;margin-bottom:8px">إلغاء البديل لهذا اليوم</button>':''}${opts.length?'<div class="rs-sep">البدلاء المتاحون من جميع الفروع</div>'+opts.map(btn).join(''):'<div class="empty">لا يوجد بدلاء متاحون في أي فرع لهذا اليوم.</div>'}`;$('dayModal').classList.remove('hidden');$('modalPeople').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{$('dayModal').classList.add('hidden');saveRosterDay(absId,day,b.dataset.pick)});if($('rsClear'))$('rsClear').onclick=()=>{$('dayModal').classList.add('hidden');saveRosterDay(absId,day,'')}}
+async function saveRosterDay(absId,day,repId){let abs=state.calendar.find(c=>c.id===absId);if(!abs)return;let cand=repId?staffById(repId):null;if(repId){if(!cand||cand.status==='غير نشط'){alert('البديل يجب أن يكون موظفًا نشطًا.');return}let absentStaff=staffById(abs.staffId);if(!absentStaff){alert('تعذر تحديد بيانات الموظف صاحب الإجازة.');return}if(leaveOf(repId,day)){alert('هذا الموظف لديه إجازة في هذا اليوم.');return}if(state.calendar.some(c=>c.id!==absId&&c.from<=day&&c.to>=day&&(getRep(c,day)||{}).id===repId)){alert('هذا الموظف مكلف بالفعل ببديل آخر في نفس اليوم.');return}}let patch={};if(abs.replacementStaffId){for(let d=dateObj(abs.from),i=0;ds(d)<=abs.to&&i<400;d=plusDays(d,1),i++){let k=ds(d);if(!isWorkDate(d)||k===day)continue;if(!(abs.replacements&&abs.replacements[dKey(k)]))patch['replacements.'+dKey(k)]={id:abs.replacementStaffId,name:abs.replacementName||(staffById(abs.replacementStaffId)||{}).name||''}}patch.replacementStaffId=firebase.firestore.FieldValue.delete();patch.replacementName=firebase.firestore.FieldValue.delete()}patch['replacements.'+dKey(day)]=repId?{id:repId,name:cand.name}:firebase.firestore.FieldValue.delete();try{await db.collection('calendar').doc(absId).update(patch);await db.collection('audit').add({action:repId?'تحديد بديل في التشكيل':'إلغاء البديل في التشكيل',employeeName:abs.employeeName,details:repId?`يوم ${fmtDate(day)} · البديل: ${cand.name}`:`يوم ${fmtDate(day)} · إلغاء البديل`,adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){console.error(e);alert('تعذر حفظ البديل. تأكد من نشر قواعد Firestore المحدّثة. '+(e.message||''));renderRoster()}}
+function ensurePrintBox(){if(!$('rosterPrint')){let d=document.createElement('div');d.id='rosterPrint';document.body.appendChild(d)}}
+function rosterPrintHtml(branches){let dates=rosterWeekDates(),range=`${fmtDate(ds(dates[0]))} إلى ${fmtDate(ds(dates[dates.length-1]))}`;return branches.map(b=>{let people=rosterPeople(b);if(!people.length)return '';let leaveDays=0,covered=0,open=0;people.forEach(p=>dates.forEach(d=>{if(!isWorkDate(d))return;let k=ds(d),l=leaveOf(p.id,k);if(!l)return;leaveDays++;if(getRep(l,k))covered++;else open++}));let rows=rosterGroups(people).map(g=>{let c=jobColor(g.job);return `<tr class="jh"><td colspan="${dates.length+1}" style="background:${c}26;color:${c};border-inline-start:6px solid ${c}">${esc(g.job||'بدون مسمى')} (${g.people.length})</td></tr>`+g.people.map(p=>`<tr><td class="nm" style="border-inline-start:6px solid ${c}">${esc(p.name)}</td>${dates.map(d=>{if(!isWorkDate(d))return '<td class="off">عطلة</td>';let k=ds(d),l=leaveOf(p.id,k);if(!l)return '<td class="pr">موجود</td>';let r=getRep(l,k);return `<td class="lv"><b>إجازة</b>${r?`<span class="cv">بديل: ${esc(r.name)}</span>`:'<span class="nb">بدون بديل</span>'}</td>`}).join('')}</tr>`).join('')}).join('');return `<div class="rp-branch"><div class="rp-head"><h1>تشكيل فرع ${esc(b.name)}</h1><span>الأسبوع: ${range}</span></div><p class="rp-sum"><b>عدد الموظفين: ${people.length}</b><b>أيام الإجازة: ${leaveDays}</b><b>بدلاء محددون: ${covered}</b><b>بدون بديل: ${open}</b></p><table class="rp-table"><thead><tr><th>الموظف</th>${dates.map(d=>`<th>${DAY_SHORT[d.getDay()]}<br>${shortDate(d)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`}).join('')}
+function printRoster(one){let branches=one?state.branches.filter(b=>b.id===rosterBranch):state.branches,html=rosterPrintHtml(branches);if(!html){alert('لا توجد بيانات للطباعة.');return}ensurePrintBox();$('rosterPrint').innerHTML=html;document.body.classList.add('printing-roster');setTimeout(()=>window.print(),80)}
+function renderProfileRoster(){let dates=rosterWeekDates();$('profileWeekTitle').textContent=`${fmtDate(ds(dates[0]))} إلى ${fmtDate(ds(dates[dates.length-1]))}`;let html=state.branches.map(branch=>{let people=rosterPeople(branch);if(!people.length)return '';let head=dates.map(d=>`<th class="rs-matrix-day"><span>${DAY_SHORT[d.getDay()]}</span><small>${shortDate(d)}</small></th>`).join('');let groups=rosterGroups(people).map(g=>`<tr class="rs-matrix-group" style="${jobStyle(g.job)}"><th colspan="${dates.length+1}"><span class="rs-dot"></span>${esc(g.job||'بدون مسمى')}<em>${g.people.length}</em></th></tr>`+g.people.map(emp=>`<tr class="rs-matrix-person"><th scope="row" class="rs-matrix-name"><b>${esc(emp.name||'')}</b><small>${esc(emp.job||'بدون مسمى')}</small></th>${dates.map(d=>{if(!isWorkDate(d))return '<td class="rs-matrix-off">عطلة</td>';let leave=leaveOf(emp.id,ds(d));if(!leave)return '<td class="rs-matrix-present"><span>موجود</span></td>';let replacement=getRep(leave,ds(d));return `<td class="rs-matrix-leave"><b>إجازة</b>${replacement?`<small>بديل: ${esc(firstName(replacement.name))}</small>`:'<small>بدون بديل</small>'}</td>`}).join('')}</tr>`).join('')).join('');return `<div class="rs-branch profile-roster-branch"><div class="rs-bhead"><span class="rs-bname">${esc(branch.name)}</span><span class="rs-bmeta"><span class="tag blue">${people.length} موظف</span></span></div><div class="rs-bbody"><div class="rs-matrix-hint">التشكيل للاطلاع فقط، ولا يمكن تعديله من حساب الموظف.</div><div class="rs-matrix-scroll"><table class="rs-matrix"><thead><tr><th class="rs-matrix-name">الموظف</th>${head}</tr></thead><tbody>${groups}</tbody></table></div></div></div>`}).join('');$('profileRoster').innerHTML=html||'<div class="empty">لا يوجد موظفون نشطون مسجلون في الفروع.</div>'}
+
+function renderProfile(){let p=state.profile||{};if(state.forcePasswordChange)$('passwordChangeMessage').innerHTML='<b>يلزم تغيير كلمة المرور المؤقتة قبل استخدام النظام.</b>'; $('myProfile').innerHTML=`<div class="profile-card"><div class="profile-name"><span class="profile-avatar">${esc((p.name||'م').trim().charAt(0))}</span><b>${esc(p.name||'—')}</b></div><div class="profile-details"><div class="profile-detail"><span>الرقم الوظيفي</span><b>${esc(p.no||'—')}</b></div><div class="profile-detail"><span>الدرجة الوظيفية</span><b>${esc(p.job||'—')}</b></div><div class="profile-detail"><span>الفرع</span><b>${esc(branchName(p.branchId))}</b></div></div></div>`;let rs=state.requests.filter(r=>r.staffId===p.id).slice().sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$('myRequests').innerHTML=rs.length?`<div class="list my-request-list">${rs.map(r=>`<div class="item my-request-item"><div class="item-head"><b>${esc(r.type)}</b>${statusTag(r.status)}</div><div class="item-meta"><span>من ${fmtDate(r.from)}</span><span>إلى ${fmtDate(r.to)}</span><span>${r.days} يوم</span></div></div>`).join('')}</div>`:'<div class="empty my-request-empty">لا توجد طلبات سابقة حتى الآن.</div>'}
+function renderRequestForm(){let cur=$('requestType').value;$('requestType').innerHTML=(state.settings.types||[]).map(x=>`<option>${esc(x)}</option>`).join('');if(cur&&[...$('requestType').options].some(o=>o.value===cur))$('requestType').value=cur;renderRequestPicker()}
+function rqDayFull(k){try{return dailyCapacityIssues(k,k,state.calendar).length>0}catch(e){return false}}
+function makeRangePicker(cfg){let from='',to='',month=(()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),1,12)})();
+function summary(msg){let sum=$(cfg.summary);if(!sum)return;if(msg){sum.className='rq-sum warn';sum.textContent=msg;return}if(!from){sum.className='rq-sum';sum.textContent='اضغط على اليوم لاختياره، وإذا كانت الإجازة أكثر من يوم اضغط على آخر يوم فيها.';return}let days=workDays(from,to),full=dailyCapacityIssues(from,to,state.calendar),unit=days===1?'يوم عمل':'أيام عمل',txt=from===to?`${fmtDayLong(from)} · ${days} ${unit}`:`من ${fmtDayLong(from)} إلى ${fmtDayLong(to)} · ${days} ${unit}`;sum.className='rq-sum '+(full.length?'warn':'ok');sum.innerHTML=`<span>${txt}${full.length?' — تنبيه: يوجد يوم مكتمل في الفترة':''}</span> <button type="button" class="rq-clear" data-clear="1">مسح</button>`}
+function render(){let box=$(cfg.box);if(!box)return;let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1,12),last=new Date(y,m+1,0,12),today=ds(new Date()),cells='',started=false;for(let d=new Date(first);d<=last;d=plusDays(d,1)){let g=d.getDay();if(g>4)continue;if(!started){started=true;cells+='<span class="rq-day pad"></span>'.repeat(g)}let k=ds(d),full=rqDayFull(k),edge=k===from||k===to,inr=from&&to&&k>from&&k<to;cells+=`<button type="button" class="rq-day${edge?' edge':''}${inr?' inrange':''}${full?' full':''}${k===today?' today':''}${k<today?' past':''}" data-day="${k}">${d.getDate()}${full?'<small>مكتمل</small>':''}</button>`}box.innerHTML=`<div class="rq-head"><button type="button" class="rq-nav" data-nav="-1" aria-label="الشهر السابق">›</button><b>${first.toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}</b><button type="button" class="rq-nav" data-nav="1" aria-label="الشهر التالي">‹</button></div><div class="rq-grid">${['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'].map(x=>`<div class="rq-dow">${x}</div>`).join('')}${cells}</div>`;summary()}
+function pick(k){if(rqDayFull(k)){summary('هذا اليوم اكتمل فيه الحد الأقصى للإجازات. اختر يومًا آخر.');return}if(!from||from!==to){from=to=k}else if(k>from){to=k}else{from=to=k}$(cfg.from).value=from;$(cfg.to).value=to;render()}
+function clear(){from=to='';$(cfg.from).value='';$(cfg.to).value='';render()}
+let box=$(cfg.box),sum=$(cfg.summary);if(box)box.addEventListener('click',e=>{let nav=e.target.closest('[data-nav]');if(nav){month=new Date(month.getFullYear(),month.getMonth()+Number(nav.dataset.nav),1,12);render();return}let b=e.target.closest('[data-day]');if(b)pick(b.dataset.day)});if(sum)sum.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))clear()});
+return {render,clear}}
+const requestPicker=makeRangePicker({box:'requestCal',summary:'requestSummary',from:'requestFrom',to:'requestTo'});
+const adminPicker=makeRangePicker({box:'adminLeaveCal',summary:'adminLeaveSum',from:'adminLeaveFrom',to:'adminLeaveTo'});
+function renderRequestPicker(){requestPicker.render()}
+function clearRequestPicker(){requestPicker.clear()}
+async function decide(id,status){let r=state.requests.find(x=>x.id===id);if(!r)return;let days=r.days||1,emp=state.staff.find(x=>x.id===r.staffId),bal=emp?.balances?.[r.type];if(status==='معتمد'&&bal!==undefined&&bal<days&&!confirm('رصيد الموظف أقل من الأيام المطلوبة. هل تريد الاستمرار؟'))return;try{await db.runTransaction(async tx=>{let rr=await tx.get(db.collection('requests').doc(id));if(!rr.exists||rr.data().status!=='معلق')throw new Error('تم تحديث الطلب بالفعل.');let calSnap=status==='معتمد'?await db.collection('calendar').get():null,calendar=calSnap?calSnap.docs.map(d=>({id:d.id,...d.data()})):[];if(status==='معتمد'){let full=dailyCapacityIssues(r.from,r.to,calendar,id);if(full.length)throw new Error('لا يمكن اعتماد الإجازة؛ الحد اليومي مكتمل في: '+full.join('، '))}tx.update(rr.ref,{status,decidedAt:firebase.firestore.FieldValue.serverTimestamp(),decidedBy:state.user.uid});if(status==='معتمد'&&emp){let next={...(emp.balances||{})};if(next[r.type]!==undefined)next[r.type]=Math.max(0,Number(next[r.type])-days);tx.update(db.collection('staff').doc(emp.id),{balances:next})}if(status==='معتمد'){let cal={requestId:id,staffId:r.staffId,employeeName:r.employeeName,branchName:r.branchName,type:r.type,from:r.from,to:r.to};tx.set(db.collection('calendar').doc(id),cal)}tx.set(db.collection('audit').doc(),{action:status==='معتمد'?'اعتماد الإجازة':'رفض الإجازة',employeeName:r.employeeName,details:`${r.type} من ${fmtDate(r.from)} إلى ${fmtDate(r.to)}`,adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()})})}catch(e){alert(e.message||'تعذر تحديث الطلب.')}}
+async function editApproved(id){let r=state.requests.find(x=>x.id===id);if(!r)return;let nf0=prompt('تاريخ البداية الجديد (يوم/شهر/سنة):',fmtDate(r.from));if(!nf0)return;let nf=parseDateInput(nf0);if(!nf){alert('اكتب التاريخ بصيغة يوم/شهر/سنة، مثال 15/03/2027.');return}let nt0=prompt('تاريخ النهاية الجديد (يوم/شهر/سنة):',fmtDate(r.to));if(!nt0)return;let nt=parseDateInput(nt0);if(!nt){alert('اكتب التاريخ بصيغة يوم/شهر/سنة، مثال 15/03/2027.');return}if(nt<nf){alert('تاريخ النهاية لا يمكن أن يسبق البداية.');return}let typ=prompt('نوع الإجازة الجديد:',r.type);if(!typ)return;let reason=prompt('سبب التعديل:');if(!reason?.trim())return;let emp=state.staff.find(x=>x.id===r.staffId);let days=workDays(nf,nt);if(days<1){alert(NO_WORKDAYS);return}await db.runTransaction(async tx=>{let reqRef=db.collection('requests').doc(id),staffRef=db.collection('staff').doc(r.staffId),snap=await tx.get(reqRef),ss=emp?await tx.get(staffRef):null,calSnap=await db.collection('calendar').get();if(!snap.exists)throw new Error('الطلب غير موجود.');let fresh=snap.data(),calendar=calSnap.docs.map(d=>({id:d.id,...d.data()})),full=dailyCapacityIssues(nf,nt,calendar,id);if(full.length)throw new Error('لا يمكن تعديل الإجازة؛ الحد اليومي مكتمل في: '+full.join('، '));let balances={...(ss?.data()?.balances||{})};if(balances[fresh.type]!==undefined)balances[fresh.type]=Number(balances[fresh.type])+Number(fresh.days||0);if(balances[typ]!==undefined&&balances[typ]<days)throw new Error('رصيد الموظف لا يكفي لإتمام التعديل.');if(balances[typ]!==undefined)balances[typ]=Number(balances[typ])-days;tx.update(reqRef,{from:nf,to:nt,type:typ,days,status:'معدلة',modifiedAt:firebase.firestore.FieldValue.serverTimestamp(),modifiedReason:reason.trim()});if(ss)tx.update(staffRef,{balances});tx.set(db.collection('calendar').doc(id),{requestId:id,staffId:r.staffId,employeeName:r.employeeName,branchName:r.branchName,type:typ,from:nf,to:nt},{merge:true});tx.set(db.collection('audit').doc(),{action:'تعديل إجازة معتمدة',employeeName:r.employeeName,details:`${fresh.type} ${fmtDate(fresh.from)} إلى ${fmtDate(fresh.to)} ← ${typ} ${fmtDate(nf)} إلى ${fmtDate(nt)}. السبب: ${reason.trim()}`,adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()})})}
+async function cancelApproved(id){let r=state.requests.find(x=>x.id===id);if(!r)return;let reason=prompt('اكتب سبب إلغاء الإجازة المعتمدة:');if(!reason?.trim())return;let emp=state.staff.find(x=>x.id===r.staffId);await db.runTransaction(async tx=>{let next={...(emp?.balances||{})};if(next[r.type]!==undefined)next[r.type]=Number(next[r.type])+Number(r.days||0);tx.update(db.collection('requests').doc(id),{status:'ملغاة',cancelReason:reason.trim(),cancelledAt:firebase.firestore.FieldValue.serverTimestamp()});if(emp)tx.update(db.collection('staff').doc(emp.id),{balances:next});tx.delete(db.collection('calendar').doc(id));tx.set(db.collection('audit').doc(),{action:'إلغاء إجازة معتمدة',employeeName:r.employeeName,details:reason.trim(),adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()})})}
+function attachData(){clearSubs();const listen=(col,cb)=>state.unsubs.push(db.collection(col).onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error(col,e)));if(isAdmin()){listen('staff',x=>{state.staff=x;syncPublicRoster(x);refreshPage()});listen('branches',x=>{state.branches=x;refreshPage()});listen('requests',x=>{state.requests=x;refreshPage()});listen('calendar',x=>{state.calendar=x;refreshPage()});listen('users',x=>{state.users=x;refreshPage()});state.unsubs.push(db.collection('settings').doc('main').onSnapshot(d=>{if(d.exists)state.settings={...state.settings,...d.data()};refreshPage()}))}else{state.unsubs.push(db.collection('staff').doc(state.profile.id).onSnapshot(d=>{if(d.exists)state.profile={id:d.id,...d.data()};refreshPage()}));state.unsubs.push(db.collection('requests').where('staffId','==',state.profile.id).onSnapshot(s=>{state.requests=s.docs.map(d=>({id:d.id,...d.data()}));refreshPage()}));state.unsubs.push(db.collection('calendar').onSnapshot(s=>{state.calendar=s.docs.map(d=>({id:d.id,...d.data()}));refreshPage()},e=>console.error('calendar',e)));state.unsubs.push(db.collection('branches').onSnapshot(s=>{state.branches=s.docs.map(d=>({id:d.id,...d.data()}));refreshPage()}));state.staff=[];state.unsubs.push(db.collection('rosterPublic').onSnapshot(s=>{state.staff=s.docs.map(d=>({id:d.id,...d.data()}));refreshPage()},e=>console.error('public roster',e)))}}
+function refreshPage(){if(!$('appView').classList.contains('hidden')){renderCoverageReminder();renderHome();if(state.page!=='home')go(state.page)}}
+async function startSession(user){state.user=user;state.role=user.uid===ADMIN_UID?'admin':'employee';if(isAdmin()){state.profile={name:'مسؤول النظام'};$('appView').classList.add('admin-mode');$('homeAdminInfo').innerHTML='';$('adminFooterInfo').innerHTML=`مدير النظام · ${esc(user.email)}`;$('adminFooterInfo').classList.remove('hidden');showApp();$('roleTag').textContent='مدير النظام';$('whoLabel').textContent=user.email; $('branchLabel').textContent='صلاحيات كاملة';attachData();go('home')}else{$('appView').classList.remove('admin-mode');$('homeAdminInfo').innerHTML='';let d=await db.collection('users').doc(user.uid).get();if(!d.exists){await auth.signOut();msg('هذا الحساب غير مرتبط بملف موظف. تواصل مع مسؤول النظام.');showAuth();return}let u=d.data();state.authUserData=u;state.forcePasswordChange=u.mustChangePassword===true;let sd=await db.collection('staff').doc(u.employeeId).get();if(!sd.exists){await auth.signOut();msg('ملف الموظف غير موجود.');showAuth();return}state.profile={id:sd.id,...sd.data()};$('roleTag').textContent='موظف';$('whoLabel').textContent=state.profile.name;$('branchLabel').textContent=branchName(state.profile.branchId);showApp();attachData();go(state.forcePasswordChange?'profile':'home')}}
+function normNo(v){return String(v||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,'').trim()}
+function employeeLoginEmail(employeeNo){let value=normNo(employeeNo);if(!/^[A-Za-z0-9_-]{1,30}$/.test(value))throw new Error('الرقم الوظيفي غير صحيح. استخدم الحروف الإنجليزية أو الأرقام فقط.');let hex=Array.from(new TextEncoder().encode(value)).map(b=>b.toString(16).padStart(2,'0')).join('');return `emp-${hex}@leavemanagment-app.firebaseapp.com`}
+$('loginBtn').onclick=async()=>{try{msg('جارٍ تسجيل الدخول...');let identity=$('loginEmail').value.trim();if(!identity.includes('@'))identity=normNo(identity);let email=identity.includes('@')?identity:employeeLoginEmail(identity);await auth.signInWithEmailAndPassword(email,$('loginPassword').value)}catch(e){msg(firebaseError(e))}};
+let registering=false;
+$('registerBtn').onclick=async()=>{let code=$('inviteCode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),employeeNo=normNo($('regEmployeeNo').value),pass=$('regPassword').value;if(!code||!employeeNo||pass.length<8){msg('أدخل الرقم الوظيفي وكود التفعيل وكلمة مرور لا تقل عن 8 أحرف.');return}let email;try{email=employeeLoginEmail(employeeNo)}catch(e){msg(e.message);return}let cred;registering=true;try{msg('جارٍ إنشاء الحساب والتحقق من كود التفعيل...');cred=await auth.createUserWithEmailAndPassword(email,pass);let inv=await db.collection('invites').doc(code).get();if(!inv.exists||inv.data().used)throw new Error('كود التفعيل غير صحيح أو تم استخدامه.');if(String(inv.data().employeeNo||'').trim()!==employeeNo)throw new Error('الرقم الوظيفي لا يطابق كود التفعيل. اطلب كودًا جديدًا من المسؤول إذا كان الكود قديمًا.');await db.runTransaction(async tx=>{let ref=db.collection('invites').doc(code),fresh=await tx.get(ref);if(!fresh.exists||fresh.data().used)throw new Error('تم استخدام الكود بالفعل.');if(String(fresh.data().employeeNo||'').trim()!==employeeNo)throw new Error('الرقم الوظيفي لا يطابق كود التفعيل.');tx.update(ref,{used:true,claimedBy:cred.user.uid,claimedAt:firebase.firestore.FieldValue.serverTimestamp()});tx.set(db.collection('users').doc(cred.user.uid),{employeeId:fresh.data().employeeId,employeeNo,role:'employee',email,inviteCode:code,active:true})});await startSession(cred.user);registering=false}catch(e){console.error('register',e);registering=false;if(cred){try{await cred.user.delete()}catch{}try{await auth.signOut()}catch{}}msg(firebaseError(e))}};
+function firebaseError(e){let c=e?.code||'',m=e?.message||'حدث خطأ غير متوقع';if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')return'الرقم الوظيفي أو كلمة المرور غير صحيحة.';if(c==='auth/email-already-in-use')return'هذا الرقم الوظيفي له حساب مفعل بالفعل. ارجع لصفحة الدخول وسجّل دخولك.';if(c==='auth/weak-password')return'كلمة المرور ضعيفة (8 أحرف على الأقل).';if(c==='auth/operation-not-allowed')return'الدخول بالبريد وكلمة المرور غير مفعل في Firebase Authentication.';if(c==='auth/network-request-failed')return'تعذر الاتصال بالإنترنت.';if(c==='auth/too-many-requests')return'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.';if(c==='permission-denied'||/insufficient permissions/i.test(m))return'رفض Firestore الصلاحية. تأكد من نشر ملف firestore.rules الجديد في Firebase.';return m+(c?` (${c})`:'')}
+$('showRegister').onclick=()=>{$('loginPane').classList.add('hidden');$('registerPane').classList.remove('hidden');msg('')};$('showLogin').onclick=()=>{$('registerPane').classList.add('hidden');$('loginPane').classList.remove('hidden');msg('')};$('weekPrev').onclick=()=>{state.week=plusDays(state.week,-7);renderWeekSummary()};$('weekNext').onclick=()=>{state.week=plusDays(state.week,7);renderWeekSummary()};$('rosterPrev').onclick=()=>{state.week=plusDays(state.week,-7);rosterDay='';renderRoster()};$('rosterNext').onclick=()=>{state.week=plusDays(state.week,7);rosterDay='';renderRoster()};$('rosterBranch').onchange=()=>{rosterBranch=$('rosterBranch').value;if(rosterBranch)rosterOpen.add(rosterBranch);renderRoster()};$('rosterPrintOne').onclick=()=>printRoster(true);$('rosterPrintAll').onclick=()=>printRoster(false);$('calPrev').onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()-calSpan,1,12);renderCalendar()};$('calNext').onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()+calSpan,1,12);renderCalendar()};document.querySelectorAll('#rangeBar [data-span]').forEach(b=>b.onclick=()=>{calSpan=Number(b.dataset.span);renderCalendar()});$('modalClose').onclick=()=>$('dayModal').classList.add('hidden');$('dayModal').onclick=e=>{if(e.target===$('dayModal'))$('dayModal').classList.add('hidden')};
+$('staffForm').onsubmit=async e=>{e.preventDefault();let id=$('staffId').value||db.collection('staff').doc().id,old=state.staff.find(s=>s.id===id);let data={name:$('staffName').value.trim(),no:normNo($('staffNo').value),job:$('staffJob').value.trim(),branchId:$('staffBranch').value};if(state.staff.some(s=>s.id!==id&&normNo(s.no)===data.no)){alert('الرقم الوظيفي مستخدم بالفعل لموظف آخر. راجع السجل المكرر قبل الحفظ.');return}if(!old){data.status='نشط';data.uid=null}await db.collection('staff').doc(id).set(data,{merge:true});e.target.reset();$('staffId').value=''};$('staffCancel').onclick=()=>$('staffForm').reset();
+$('branchForm').onsubmit=async e=>{e.preventDefault();let id=$('branchId').value||db.collection('branches').doc().id;await db.collection('branches').doc(id).set({name:$('branchName').value.trim()},{merge:true});e.target.reset();$('branchId').value=''};$('branchCancel').onclick=()=>$('branchForm').reset();
+$('savePolicy').onclick=async()=>{let settings={global:+$('globalLimit').value,yellow:+$('yellowPercent').value,types:$('typesInput').value.split(',').map(x=>x.trim()).filter(Boolean)};await db.collection('settings').doc('main').set(settings);alert('تم حفظ الإعدادات.')};
+$('reqTabs').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(!b)return;reqView=b.dataset.view;renderEmpLeaves()});
+$('empYearPrev').onclick=()=>{if(empYear>EMP_MIN_YEAR){empYear--;renderEmpLeaves()}};$('empYearNext').onclick=()=>{empYear++;renderEmpLeaves()};
+$('empSearch').addEventListener('input',e=>{empQuery=e.target.value;renderEmpLeaves()});
+$('empLeaves').addEventListener('click',e=>{let b=e.target.closest('[data-ebranch]');if(!b)return;let id=b.dataset.ebranch,card=b.closest('.ev-branch');if(empOpen.has(id))empOpen.delete(id);else empOpen.add(id);card.classList.toggle('open',empOpen.has(id));card.querySelector('.ev-bbody').classList.toggle('hidden',!empOpen.has(id))});
+$('adminLeaveForm').onsubmit=async e=>{e.preventDefault();let staffId=$('adminLeaveEmployee').value,emp=state.staff.find(x=>x.id===staffId),from=$('adminLeaveFrom').value,to=$('adminLeaveTo').value,type=$('adminLeaveType').value,note=$('adminLeaveNote').value.trim();if(!emp||!from||!to||to<from){$('adminLeaveMessage').textContent='راجع الموظف وتواريخ الإجازة.';return}let days=workDays(from,to),available=Number(emp.balances?.[type]??0);if(days<1){$('adminLeaveMessage').textContent=NO_WORKDAYS;return}if(emp.balances?.[type]!==undefined&&available<days&&!confirm(`الرصيد المتاح ${available} يوم، والإجازة ${days} يوم. هل تريد الاستمرار؟`))return;let reqRef=db.collection('requests').doc(),staffRef=db.collection('staff').doc(staffId);try{await db.runTransaction(async tx=>{let ss=await tx.get(staffRef),calSnap=await db.collection('calendar').get();if(!ss.exists)throw new Error('ملف الموظف غير موجود.');let calendar=calSnap.docs.map(d=>({id:d.id,...d.data()})),full=dailyCapacityIssues(from,to,calendar);if(full.length)throw new Error('لا يمكن تسجيل الإجازة؛ الحد اليومي مكتمل في: '+full.join('، '));let fresh=ss.data(),balances={...(fresh.balances||{})};if(balances[type]!==undefined)balances[type]=Math.max(0,Number(balances[type])-days);tx.set(reqRef,{staffId,employeeName:fresh.name,branchId:fresh.branchId||'',branchName:branchName(fresh.branchId),type,from,to,days,note,status:'معتمد',adminCreated:true,createdBy:state.user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),decidedAt:firebase.firestore.FieldValue.serverTimestamp(),decidedBy:state.user.uid});tx.update(staffRef,{balances});tx.set(db.collection('calendar').doc(reqRef.id),{requestId:reqRef.id,staffId,employeeName:fresh.name,branchName:branchName(fresh.branchId),type,from,to});tx.set(db.collection('audit').doc(),{action:'تسجيل إجازة مباشرة بواسطة المدير',employeeName:fresh.name,details:`${type} من ${fmtDate(from)} إلى ${fmtDate(to)} (${days} يوم)${note?' · '+note:''}`,adminName:state.user.email,at:firebase.firestore.FieldValue.serverTimestamp()})});e.target.reset();adminPicker.clear();$('adminLeaveMessage').textContent='تم تسجيل الإجازة واعتمادها وتحديث الرصيد والتقويم.'}catch(err){console.error(err);$('adminLeaveMessage').textContent='تعذر تسجيل الإجازة: '+(err.message||firebaseError(err))}};
+$('passwordChangeForm').onsubmit=async e=>{e.preventDefault();let current=$('currentPassword').value,next=$('newPassword').value,confirmPass=$('confirmPassword').value,out=$('passwordChangeMessage');out.style.color='#b32632';if(next.length<8){out.textContent='كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف.';return}if(next!==confirmPass){out.textContent='تأكيد كلمة المرور لا يطابق كلمة المرور الجديدة.';return}let user=auth.currentUser;if(!user){out.textContent='انتهت الجلسة؛ سجّل الدخول مرة أخرى.';return}try{let credential=firebase.auth.EmailAuthProvider.credential(user.email,current);await user.reauthenticateWithCredential(credential);await user.updatePassword(next);if(state.authUserData?.mustChangePassword){await db.collection('users').doc(user.uid).update({mustChangePassword:false,passwordChangedAt:firebase.firestore.FieldValue.serverTimestamp()});state.authUserData={...state.authUserData,mustChangePassword:false};state.forcePasswordChange=false}e.target.reset();out.style.color='#187348';out.textContent='تم تغيير كلمة المرور بنجاح.'}catch(err){out.textContent=err.code==='auth/wrong-password'||err.code==='auth/invalid-credential'?'كلمة المرور الحالية غير صحيحة.':err.code==='auth/requires-recent-login'?'تعذر التحقق. سجّل الخروج ثم الدخول وأعد المحاولة.':'تعذر تغيير كلمة المرور: '+firebaseError(err)}};
+
+$('requestForm').onsubmit=async e=>{
+ e.preventDefault();
+ const message=$('requestMessage');
+ message.style.color='#b32632';
+ message.style.fontWeight='bold';
+ let from=$('requestFrom').value,to=$('requestTo').value;
+ if(!from||!to||to<from){message.textContent='اختر تاريخ الإجازة من الجدول أولًا.';return}
+ let days=workDays(from,to);
+ if(days<1){message.textContent=NO_WORKDAYS;return}
+ // فحص فوري قبل الإرسال: إذا اكتمل الحد اليومي في أي يوم من الفترة، يُرفض الطلب.
+ let immediateFull=dailyCapacityIssues(from,to,state.calendar);
+ if(immediateFull.length){
+   message.textContent='تجاوز الحد الأقصى لليوم: '+immediateFull.join('، ')+'. اختر يومًا آخر أو عدّل فترة الإجازة.';
+   return;
+ }
+ let reqRef=db.collection('requests').doc();
+ try{
+   await db.runTransaction(async tx=>{
+     let calSnap=await db.collection('calendar').get();
+     let calendar=calSnap.docs.map(d=>({id:d.id,...d.data()}));
+     let full=dailyCapacityIssues(from,to,calendar);
+     if(full.length)throw new Error('تجاوز الحد الأقصى لليوم: '+full.join('، ')+'. اختر يومًا آخر أو عدّل فترة الإجازة.');
+     tx.set(reqRef,{
+       staffId:state.profile.id,
+       employeeName:state.profile.name,
+       branchId:state.profile.branchId,
+       branchName:branchName(state.profile.branchId),
+       type:$('requestType').value,
+       from,to,days,
+       note:$('requestNote').value.trim(),
+       status:'معلق',
+       createdAt:firebase.firestore.FieldValue.serverTimestamp()
+     });
+   });
+   $('requestForm').reset();clearRequestPicker();
+   message.style.color='#187348';
+   message.style.fontWeight='bold';
+   message.textContent='تم إرسال طلبك بنجاح وهو في انتظار مراجعة المسؤول.';
+ }catch(err){
+   message.style.color='#b32632';
+   message.style.fontWeight='bold';
+   message.textContent=err.message||'تعذر إرسال الطلب.';
+ }
+};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+auth.onAuthStateChanged(async user=>{if(user&&registering)return;if(!user){state.user=null;state.role=null;state.profile=null;showAuth();return}try{await startSession(user)}catch(e){console.error(e);await auth.signOut();showAuth();msg('تعذر تحميل بيانات الحساب: '+firebaseError(e))}});
+})();
+</script>
+</body></html>
