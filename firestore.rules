@@ -65,8 +65,16 @@ service cloud.firestore {
 
     match /calendar/{id} {
       allow read: if admin() || employee();
-      allow create, update: if admin()
+      // New calendar documents are restricted to the known schema.
+      allow create: if admin()
         && request.resource.data.keys().hasOnly([
+          'requestId','staffId','employeeName','branchName','type','from','to',
+          'replacementStaffId','replacementName','replacements','replacementChains'
+        ]);
+      // Updates validate only changed fields. Older calendar records may contain
+      // legacy fields, and should still allow an administrator to edit a chain.
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'requestId','staffId','employeeName','branchName','type','from','to',
           'replacementStaffId','replacementName','replacements','replacementChains'
         ]);
