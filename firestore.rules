@@ -81,6 +81,11 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    match /tariffs/{id} {
+      allow read: if admin() || employee();
+      allow create, update, delete: if admin();
+    }
+
     match /settings/{id} {
       allow read: if admin() || employee();
       allow write: if admin();
