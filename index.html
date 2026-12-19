@@ -1140,7 +1140,7 @@ function tariffIsActive(t){return t.active!==false}
 function normalizeTariffText(v){return String(v??'').toLocaleLowerCase('ar').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ـ\s]+/g,' ').trim()}
 function tariffCategoryStyle(category){let h=0;for(const ch of String(category||'بدون تصنيف'))h=(h*31+ch.charCodeAt(0))%360;return `--tariff-hue:${h};border-color:hsl(${h} 58% 62%);background:hsl(${h} 70% 97%);`}
 function tariffIcon(category){const c=String(category||'').toLowerCase();if(/بنوك|حساب|تحويل/.test(c))return '▥';if(/بطاق|كارت/.test(c))return '▣';if(/خدم/.test(c))return '▤';return '▦'}
-function renderTariffWatermark(){const name=String(state.profile?.name||state.user?.email||'مستخدم النظام').trim();$('tariffEmployeeName').textContent=name;const layer=$('tariffWatermark');if(!layer)return;layer.innerHTML=Array.from({length:18},()=>`<span>${esc(name)}</span>`).join('')}
+function renderTariffWatermark(){const name=String(state.profile?.name||state.user?.email||'مستخدم النظام').trim();$('tariffEmployeeName').textContent=name;const layer=$('tariffWatermark');if(!layer)return;layer.innerHTML=Array.from({length:96},()=>`<span>${esc(name)}</span>`).join('')}
 function renderTariffs(){
  renderTariffWatermark();
  const admin=isAdmin(),panel=$('tariffAdminPanel');if(panel){panel.classList.toggle('hidden',!admin);panel.style.display=admin?'':'none'}

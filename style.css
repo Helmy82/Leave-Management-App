@@ -601,3 +601,53 @@ button:focus-visible {
  #page-tariffs .tariffs-watermark{grid-template-columns:repeat(2,1fr);grid-auto-rows:125px}
 }
 body:has(#appView.is-tariffs) main{max-width:none;margin:0;padding:0;background:#fff}
+
+
+/* V65: force the directory layout and extend the employee watermark over the full page */
+#appView.is-tariffs .topbar { display:none !important; }
+#appView.is-tariffs main { max-width:none !important; width:100%; margin:0 !important; padding:0 !important; }
+#appView.is-tariffs #page-tariffs { width:100%; margin:0; padding:0; }
+#page-tariffs .tariffs-screen {
+  position:relative; isolation:isolate; overflow:visible;
+  min-height:100vh; padding:0 0 26px;
+}
+#page-tariffs .tariffs-watermark {
+  position:absolute; inset:0; z-index:3; pointer-events:none;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:clamp(105px,13vw,165px); align-content:start;
+  opacity:1; overflow:hidden;
+}
+#page-tariffs .tariffs-watermark span {
+  color:rgba(20,48,94,.17); font-size:clamp(17px,2.3vw,31px);
+  font-weight:800; white-space:nowrap; transform:rotate(-28deg);
+  text-shadow:0 1px 0 rgba(255,255,255,.2);
+}
+#page-tariffs .tariffs-header,
+#page-tariffs .tariffs-security,
+#page-tariffs .tariffs-toolbar,
+#page-tariffs .tariff-results,
+#page-tariffs .tariff-admin-panel { position:relative; z-index:1; }
+#page-tariffs .tariff-card {
+  grid-template-columns:1.1fr 3.5fr 1.1fr;
+  direction:ltr;
+}
+#page-tariffs .tariff-kind { grid-column:3; grid-row:1; }
+#page-tariffs .tariff-detail { grid-column:2; grid-row:1; direction:rtl; text-align:right; }
+#page-tariffs .tariff-fee { grid-column:1; grid-row:1; direction:rtl; }
+@media(max-width:650px) {
+  #page-tariffs .tariffs-watermark {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:112px;
+  }
+  #page-tariffs .tariff-card {
+    grid-template-columns:minmax(88px,.9fr) minmax(0,2.5fr);
+    grid-template-rows:auto auto;
+    direction:ltr;
+  }
+  #page-tariffs .tariff-kind { grid-column:2; grid-row:1 / span 2; }
+  #page-tariffs .tariff-detail { grid-column:1; grid-row:1; }
+  #page-tariffs .tariff-fee { grid-column:1; grid-row:2; margin:0 7px 7px; }
+  #page-tariffs .tariffs-security { flex-wrap:wrap; }
+  #page-tariffs .tariffs-security-note { flex:1 1 45%; }
+  #page-tariffs .tariffs-security strong { flex:1 1 100%; text-align:center; }
+}
