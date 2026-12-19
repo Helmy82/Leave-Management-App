@@ -902,21 +902,20 @@ body.auth-mode>main{padding:18px 12px!important}
 #page-staff .leave-balance{background:#edf8f5!important;border-color:#cfe9df!important;color:#236b58!important;font-weight:700!important}
 @media(max-width:480px){.rq-day{min-height:23px!important;font-size:10px!important}.rq-dow{font-size:7px!important}.mcell{min-height:21px!important;font-size:8px!important}.mcell em{font-size:6.5px!important}}
 
-/* V64 tariff rows: category icon | details card | fee card */
-.tf-row{display:grid;grid-template-columns:68px minmax(0,1fr) minmax(86px,32%);gap:10px;align-items:stretch;margin:12px 0}
-.tf-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-width:0}
-.tf-cat-ico{width:56px;height:56px;border-radius:20px 20px 20px 8px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,hsl(var(--tariff-hue) 75% 62%),hsl(calc(var(--tariff-hue) + 28) 70% 42%));box-shadow:0 6px 14px hsl(var(--tariff-hue) 60% 45%/.35),inset 0 0 0 2px rgba(255,255,255,.28)}
-.tf-cat-ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tf-cat-name{font-size:10.5px;font-weight:700;line-height:1.3;color:hsl(var(--tariff-hue) 45% 28%);overflow-wrap:anywhere}
-.tf-card{background:#fff;border:2px solid hsl(var(--tariff-hue) 55% 78%);border-radius:18px;padding:12px;box-shadow:0 3px 10px hsl(var(--tariff-hue) 40% 40%/.10);min-width:0}
-.tf-card h3{margin:0 0 6px;font-size:14.5px;line-height:1.5;color:#1f2d3a;overflow-wrap:anywhere}
-.tf-notes{background:hsl(var(--tariff-hue) 70% 97%);border:1px solid hsl(var(--tariff-hue) 35% 85%);border-radius:12px;padding:9px 10px;line-height:1.9;font-size:12.5px;overflow-wrap:anywhere}
-.tf-page{margin-top:8px;font-size:11px;color:#6b7785}
-.tf-fee{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border-radius:18px;padding:12px 8px;background:linear-gradient(160deg,hsl(var(--tariff-hue) 80% 96%),hsl(var(--tariff-hue) 70% 90%));border:2px dashed hsl(var(--tariff-hue) 50% 62%)}
-.tf-fee small{font-size:10.5px;font-weight:700;color:hsl(var(--tariff-hue) 40% 32%)}
-.tf-fee b{font-size:15px;line-height:1.4;color:hsl(var(--tariff-hue) 55% 24%);overflow-wrap:anywhere}
+/* V64 tariff card: one tinted box */
+.tf-box{margin:14px 0;padding:14px;border-radius:22px;border:2px solid hsl(var(--tariff-hue) 55% 72%);background:linear-gradient(160deg,hsl(var(--tariff-hue) 85% 96%),hsl(var(--tariff-hue) 70% 90%));box-shadow:0 10px 22px hsl(var(--tariff-hue) 55% 40%/.22),0 2px 4px hsl(var(--tariff-hue) 40% 40%/.12)}
+.tf-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tf-cat{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.tf-cat-ico{flex:0 0 auto;width:46px;height:46px;border-radius:16px 16px 16px 6px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,hsl(var(--tariff-hue) 75% 60%),hsl(calc(var(--tariff-hue) + 28) 70% 40%));box-shadow:0 5px 12px hsl(var(--tariff-hue) 60% 40%/.35),inset 0 0 0 2px rgba(255,255,255,.28)}
+.tf-cat-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tf-cat-name{font-size:13px;font-weight:800;line-height:1.35;color:hsl(var(--tariff-hue) 50% 24%);overflow-wrap:anywhere}
+.tf-fee{flex:0 0 auto;max-width:44%;text-align:center;padding:7px 12px;border-radius:14px;background:rgba(255,255,255,.8);border:1.5px dashed hsl(var(--tariff-hue) 50% 55%)}
+.tf-fee small{display:block;font-size:10px;font-weight:700;color:hsl(var(--tariff-hue) 40% 32%)}
+.tf-fee b{display:block;font-size:15px;line-height:1.4;color:hsl(var(--tariff-hue) 60% 22%);overflow-wrap:anywhere}
+.tf-box h3{margin:12px 0 8px;font-size:15px;line-height:1.6;color:#1f2d3a;overflow-wrap:anywhere}
+.tf-notes{background:rgba(255,255,255,.78);border:1px solid hsl(var(--tariff-hue) 35% 82%);border-radius:14px;padding:10px 12px;line-height:1.9;font-size:13px;color:#2a3745;overflow-wrap:anywhere}
+.tf-page{margin-top:8px;font-size:11px;color:#5d6b79}
 .tf-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-@media(max-width:360px){.tf-row{grid-template-columns:58px minmax(0,1fr) 80px;gap:7px}.tf-cat-ico{width:48px;height:48px}}
 </style>
 </head>
 <body>
@@ -1158,7 +1157,8 @@ function tariffIsActive(t){return t.active!==false}
 function normalizeTariffText(v){return String(v??'').toLocaleLowerCase('ar').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ـ\s]+/g,' ').trim()}
 function tariffCategoryStyle(category){let h=0;for(const ch of String(category||'بدون تصنيف'))h=(h*31+ch.charCodeAt(0))%360;return `--tariff-hue:${h};border-color:hsl(${h} 58% 62%);background:hsl(${h} 70% 97%);`}
 const TF_ICONS=[[/تحويل|حواله|حوال|transfer/,'<path d="M4 8h14l-3-3M20 16H6l3 3"/>'],[/بطاق|فيزا|ماستر|card/,'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/>'],[/قرض|تمويل|سلف|ائتمان|loan/,'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>'],[/شيك|شيكات|cheque|check/,'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h5M15 10l1.5 1.5L19 9"/>'],[/حساب|ايداع|سحب|account|وديع|ودائع|توفير/,'<path d="M3 10 12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>'],[/خزن|خزائن|locker/,'<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V10M12 14v1.5"/>'],[/عمل|عملات|صرف|اجنبي|forex/,'<circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/>'],[/ضمان|خطاب|اعتماد|مستند/,'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/>'],[/نت|انترنت|موبايل|محفظ|الكترون|رقم|mobile|online/,'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']];
-function tariffCatIcon(c){const n=normalizeTariffText(c||'');const f=TF_ICONS.find(([r])=>r.test(n));return f?f[1]:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'}
+function tariffHue(category){let h=0;for(const ch of String(category||'بدون تصنيف'))h=(h*31+ch.charCodeAt(0))%360;return h}
+function tariffCatIcon(c,name){const clean=v=>String(v||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/ة/g,'ه');const hit=t=>TF_ICONS.find(([r])=>r.test(clean(t)));const f=hit(c)||hit(name);return f?f[1]:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'}
 function renderTariffs(){
  const admin=isAdmin(),panel=$('tariffAdminPanel');if(panel){panel.classList.toggle('hidden',!admin);panel.style.display=admin?'':'none'}
  const search=$('tariffSearch'),cs=$('tariffCategoryFilter');
@@ -1166,7 +1166,7 @@ function renderTariffs(){
  const cats=[...new Set(state.tariffs.map(t=>t.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
  cs.innerHTML='<option value="">كل التصنيفات</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');cs.value=cats.includes(selected)?selected:'';const cat=cs.value;
  const rows=state.tariffs.filter(t=>{const hay=normalizeTariffText(Object.entries(t).filter(([k])=>!['id','active','createdAt','updatedAt','createdBy','updatedBy','code','extra','year','tariffYear','effectiveFrom','effectiveTo'].includes(k)).map(([,v])=>typeof v==='object'?JSON.stringify(v):String(v??'')).join(' '));return tariffIsActive(t)&&(!cat||t.category===cat)&&(!terms.length||terms.some(term=>hay.includes(term)))}).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
- $('tariffResults').innerHTML=rows.length?rows.map(t=>`<article class="tf-row" style="${tariffCategoryStyle(t.category).replace(/border-color:[^;]+;|background:[^;]+;/g,'')}"><div class="tf-cat"><div class="tf-cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${tariffCatIcon(t.category)}</svg></div><span class="tf-cat-name">${esc(t.category||'بدون تصنيف')}</span></div><div class="tf-card"><h3>${esc(t.name||'خدمة بدون اسم')}</h3>${t.notes?`<div class="tf-notes">${esc(t.notes).replace(/\r?\n/g,'<br>')}</div>`:''}${t.page?`<div class="tf-page">صفحة الدفتر: ${esc(t.page)}</div>`:''}${admin?`<div class="tf-actions"><button class="btn" type="button" data-tariff-edit="${t.id}">تعديل</button><button class="btn red" type="button" data-tariff-remove="${t.id}">حذف نهائي</button></div>`:''}</div><div class="tf-fee"><small>رسوم الخدمة</small><b>${esc(t.fee||'غير محددة')}</b></div></article>`).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</div>';
+ $('tariffResults').innerHTML=rows.length?rows.map(t=>`<article class="tf-box" style="--tariff-hue:${tariffHue(t.category)}"><div class="tf-head"><div class="tf-cat"><div class="tf-cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${tariffCatIcon(t.category,t.name)}</svg></div><span class="tf-cat-name">${esc(t.category||'بدون تصنيف')}</span></div><div class="tf-fee"><small>رسوم الخدمة</small><b>${esc(t.fee||'غير محددة')}</b></div></div><h3>${esc(t.name||'خدمة بدون اسم')}</h3>${t.notes?`<div class="tf-notes">${esc(t.notes).replace(/\r?\n/g,'<br>')}</div>`:''}${t.page?`<div class="tf-page">صفحة الدفتر: ${esc(t.page)}</div>`:''}${admin?`<div class="tf-actions"><button class="btn" type="button" data-tariff-edit="${t.id}">تعديل</button><button class="btn red" type="button" data-tariff-remove="${t.id}">حذف نهائي</button></div>`:''}</article>`).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</div>';
  const form=$('tariffForm');if(form&&!form.dataset.bound){form.dataset.bound='1';form.onsubmit=saveTariff;$('tariffCancel').onclick=()=>resetTariffForm()}
  if(!window.__tariffSearchBound){window.__tariffSearchBound=true;$('tariffSearchBtn').onclick=()=>renderTariffs();$('tariffSearchClear').onclick=()=>{search.value='';renderTariffs()};search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderTariffs()}});search.addEventListener('input',renderTariffs);cs.addEventListener('change',renderTariffs);$('tariffResults').addEventListener('click',async e=>{const eb=e.target.closest('[data-tariff-edit]'),rb=e.target.closest('[data-tariff-remove]');if(eb&&isAdmin())editTariff(eb.dataset.tariffEdit);if(rb&&isAdmin())await permanentlyDeleteTariff(rb.dataset.tariffRemove)})}
 }
