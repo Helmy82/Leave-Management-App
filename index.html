@@ -905,6 +905,19 @@ body.auth-mode>main{padding:18px 12px!important}
 /* V68 watermark */
 #wmLayer{position:fixed;inset:0;z-index:2147483000;pointer-events:none;user-select:none;-webkit-user-select:none;background-repeat:repeat}
 @media print{#wmLayer{display:block!important}}
+
+/* V69 compact tariff cards */
+.tf-mini{margin:8px 0;padding:9px 12px;border-radius:14px;background:#fff;border:1.5px solid #cfe3ea;border-inline-start:5px solid #2fb3a5;box-shadow:0 3px 9px rgba(30,70,90,.13)}
+.tf-mini-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tf-mini-name{font-size:14px;line-height:1.5;color:#1f2d3a;overflow-wrap:anywhere;flex:1;min-width:0}
+.tf-mini-fee{flex:0 0 auto;max-width:42%;text-align:center;padding:2px 10px;border-radius:999px;background:#e3f6f2;color:#0b5a50;font-weight:800;font-size:12.5px;line-height:1.7;overflow-wrap:anywhere}
+.tf-mini-notes{margin-top:5px;font-size:12.5px;line-height:1.65;color:#3a4856;overflow-wrap:anywhere}
+.tf-mini-notes.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.tf-mini-notes.clamp.open{display:block;-webkit-line-clamp:unset}
+.tf-mini-more{font-size:10px;color:#8a97a3;margin-top:2px}
+.tf-mini-page{margin-top:4px;font-size:10.5px;color:#7a8794}
+.tf-mini-actions{display:flex;gap:6px;margin-top:7px}
+.tf-mini-actions .btn{padding:4px 12px;min-height:0;font-size:12px}
 </style>
 </head>
 <body>
@@ -935,7 +948,7 @@ body.auth-mode>main{padding:18px 12px!important}
  <section id="page-tariffs" class="hidden">
   <div class="panel"><h2>دليل التعريفات والمصروفات</h2><p class="muted">ابحث باسم الخدمة أو الكود أو أي كلمة في الوصف. يمكنك تصفح التعريفات حسب السنة، بما فيها السنوات السابقة.</p>
    <div class="field"><label for="tariffSearch">بحث سريع</label><input id="tariffSearch" type="search" placeholder="ابحث بأي كلمة في اسم أو بيان أو تفاصيل التعريفة" autocomplete="off"><div class="actions" style="margin-top:4px"><button type="button" class="btn primary" id="tariffSearchBtn">بحث</button><button type="button" class="btn" id="tariffSearchClear">مسح البحث</button></div></div>
-   <div class="field"><label for="tariffCategoryFilter">التصنيف</label><select id="tariffCategoryFilter"><option value="">كل التصنيفات</option></select></div>
+   
    <div id="tariffResults"></div>
   </div>
   <div class="panel admin-only" id="tariffAdminPanel"><h2>إدارة التعريفات</h2><form id="tariffForm"><input type="hidden" id="tariffId"><div class="grid"><div class="field"><label>اسم الخدمة *</label><input id="tariffName" required maxlength="160"></div><div class="field"><label>التصنيف</label><input id="tariffCategory" placeholder="مثال: تحويلات، حسابات"></div><div class="field"><label>رسوم الخدمة</label><input id="tariffFee" placeholder="اكتب القيمة كما وردت بالتعريفة"></div><div class="field"><label>رقم الصفحة في الدفتر</label><input id="tariffPage" inputmode="numeric"></div></div><div class="field"><label>بيان التعريفة بالتفصيل</label><textarea id="tariffNotes" rows="7" placeholder="اكتب بيان التعريفة بشكل مبسط ومنظم، مع وضع كل نقطة في سطر مستقل:
@@ -1156,15 +1169,13 @@ function normalizeTariffText(v){return String(v??'').toLocaleLowerCase('ar').rep
 function tariffCategoryStyle(category){let h=0;for(const ch of String(category||'بدون تصنيف'))h=(h*31+ch.charCodeAt(0))%360;return `--tariff-hue:${h};border-color:hsl(${h} 58% 62%);background:hsl(${h} 70% 97%);`}
 function renderTariffs(){
  const admin=isAdmin(),panel=$('tariffAdminPanel');if(panel){panel.classList.toggle('hidden',!admin);panel.style.display=admin?'':'none'}
- const search=$('tariffSearch'),cs=$('tariffCategoryFilter');
- const q=normalizeTariffText(search?.value||''),terms=q.split(' ').filter(Boolean),selected=cs?.value||'';
- const cats=[...new Set(state.tariffs.map(t=>t.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
- cs.innerHTML='<option value="">كل التصنيفات</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');cs.value=cats.includes(selected)?selected:'';const cat=cs.value;
- const hasSearch=terms.length>0||!!cat;
- const rows=state.tariffs.filter(t=>{const hay=normalizeTariffText(Object.entries(t).filter(([k])=>!['id','active','createdAt','updatedAt','createdBy','updatedBy','code','extra','year','tariffYear','effectiveFrom','effectiveTo'].includes(k)).map(([,v])=>typeof v==='object'?JSON.stringify(v):String(v??'')).join(' '));return tariffIsActive(t)&&(!cat||t.category===cat)&&(!terms.length||terms.some(term=>hay.includes(term)))}).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
- $('tariffResults').innerHTML=!hasSearch?'<div class="empty">ابحث باسم الخدمة أو اختر تصنيفًا لعرض التعريفات.</div>':rows.length?rows.map(t=>`<article class="panel tariff-card" style="${tariffCategoryStyle(t.category)}margin:10px 0;padding:14px;border-width:2px;border-radius:14px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(t.name||'خدمة بدون اسم')}</b><span class="pill" style="background:hsl(var(--tariff-hue) 55% 88%);color:#263238">${esc(t.category||'بدون تصنيف')}</span></div><div style="margin-top:10px;display:grid;gap:9px"><div><b>رسوم الخدمة:</b> ${esc(t.fee||'غير محددة')}</div>${t.notes?`<div class="tariff-notes" style="background:#fff;border-radius:10px;padding:12px;border:1px solid hsl(var(--tariff-hue) 35% 82%);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere"><b>بيان التعريفة:</b><div style="margin-top:5px">${esc(t.notes).replace(/\r?\n/g,'<br>')}</div></div>`:''}${t.page?`<div class="muted">صفحة الدفتر: ${esc(t.page)}</div>`:''}</div>${admin?`<div class="actions" style="margin-top:10px"><button class="btn" type="button" data-tariff-edit="${t.id}">تعديل</button><button class="btn red" type="button" data-tariff-remove="${t.id}">حذف نهائي</button></div>`:''}</article>`).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</div>';
+ const search=$('tariffSearch');
+ const q=normalizeTariffText(search?.value||''),terms=q.split(' ').filter(Boolean);
+ const hasSearch=terms.length>0;
+ const rows=state.tariffs.filter(t=>{const hay=normalizeTariffText(Object.entries(t).filter(([k])=>!['id','active','createdAt','updatedAt','createdBy','updatedBy','code','extra','year','tariffYear','effectiveFrom','effectiveTo'].includes(k)).map(([,v])=>typeof v==='object'?JSON.stringify(v):String(v??'')).join(' '));return tariffIsActive(t)&&(!terms.length||terms.some(term=>hay.includes(term)))}).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+ $('tariffResults').innerHTML=!hasSearch?'<div class="empty">اكتب أي كلمة في اسم التعريفة أو بيانها لعرض النتائج.</div>':rows.length?rows.map(t=>{const long=(t.notes||'').length>120;return `<article class="tf-mini"><div class="tf-mini-top"><b class="tf-mini-name">${esc(t.name||'خدمة بدون اسم')}</b><span class="tf-mini-fee">${esc(t.fee||'غير محددة')}</span></div>${t.notes?`<div class="tf-mini-notes${long?' clamp':''}"${long?' onclick="this.classList.toggle(\'open\')"':''}>${esc(t.notes).replace(/\r?\n/g,'<br>')}</div>${long?'<div class="tf-mini-more">اضغط على البيان لعرضه كاملاً أو لطيّه</div>':''}`:''}${t.page?`<div class="tf-mini-page">صفحة الدفتر: ${esc(t.page)}</div>`:''}${admin?`<div class="tf-mini-actions"><button class="btn" type="button" data-tariff-edit="${t.id}">تعديل</button><button class="btn red" type="button" data-tariff-remove="${t.id}">حذف نهائي</button></div>`:''}</article>`}).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>';
  const form=$('tariffForm');if(form&&!form.dataset.bound){form.dataset.bound='1';form.onsubmit=saveTariff;$('tariffCancel').onclick=()=>resetTariffForm()}
- if(!window.__tariffSearchBound){window.__tariffSearchBound=true;$('tariffSearchBtn').onclick=()=>renderTariffs();$('tariffSearchClear').onclick=()=>{search.value='';renderTariffs()};search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderTariffs()}});search.addEventListener('input',renderTariffs);cs.addEventListener('change',renderTariffs);$('tariffResults').addEventListener('click',async e=>{const eb=e.target.closest('[data-tariff-edit]'),rb=e.target.closest('[data-tariff-remove]');if(eb&&isAdmin())editTariff(eb.dataset.tariffEdit);if(rb&&isAdmin())await permanentlyDeleteTariff(rb.dataset.tariffRemove)})}
+ if(!window.__tariffSearchBound){window.__tariffSearchBound=true;$('tariffSearchBtn').onclick=()=>renderTariffs();$('tariffSearchClear').onclick=()=>{search.value='';renderTariffs()};search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderTariffs()}});search.addEventListener('input',renderTariffs);$('tariffResults').addEventListener('click',async e=>{const eb=e.target.closest('[data-tariff-edit]'),rb=e.target.closest('[data-tariff-remove]');if(eb&&isAdmin())editTariff(eb.dataset.tariffEdit);if(rb&&isAdmin())await permanentlyDeleteTariff(rb.dataset.tariffRemove)})}
 }
 function resetTariffForm(){if(!$('tariffForm'))return;$('tariffForm').reset();$('tariffId').value='';$('tariffMessage').textContent=''}
 function editTariff(id){let t=state.tariffs.find(x=>x.id===id);if(!t)return;[['tariffId','id'],['tariffName','name'],['tariffCategory','category'],['tariffFee','fee'],['tariffPage','page'],['tariffNotes','notes']].forEach(([a,b])=>$(a).value=t[b]||'');$('tariffForm').scrollIntoView({behavior:'smooth',block:'start'})}
