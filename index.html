@@ -953,6 +953,14 @@ body.auth-mode>main{padding:18px 12px!important}
 .tfc-mark-soft{background:#fff1a6;color:inherit;border-radius:3px;padding:0 1px}
 .tf-count{margin:8px 2px 0;font-size:11px}
 @media(min-width:720px){.tfc-body{grid-template-columns:1fr 1fr}}
+
+/* V75 English service name */
+.tfc-name-en{margin-top:1px;font-size:11px;font-weight:600;line-height:1.35;letter-spacing:.1px;color:#7a5410;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+
+/* V76 English name inline, inside a box */
+.tfc-name{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tfc-name-ar{flex:1 1 auto;min-width:0}
+.tfc-name-en{flex:0 1 auto;max-width:100%;margin:0;padding:1px 9px;background:rgba(255,255,255,.85);border:1px solid #ecc977;border-radius:8px;box-shadow:0 1px 3px rgba(120,80,0,.12);font-size:11px;font-weight:700;line-height:1.5;color:#6b4700;text-align:left;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -985,7 +993,7 @@ body.auth-mode>main{padding:18px 12px!important}
    <div class="tf-search"><svg class="tf-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tariffSearch" type="search" aria-label="بحث في التعريفات" placeholder="ابحث باسم الخدمة أو بكلمة من تعريفة الأفراد أو الشركات" autocomplete="off"><button type="button" class="tf-search-clear" id="tariffSearchClear" aria-label="مسح البحث">✕</button><button type="button" class="tf-search-go" id="tariffSearchBtn">بحث</button></div>
    <div id="tariffResults"></div>
   </div>
-  <div class="panel admin-only" id="tariffAdminPanel"><h2>إدارة التعريفات</h2><form id="tariffForm"><input type="hidden" id="tariffId"><div class="field"><label>اسم الخدمة *</label><input id="tariffName" required maxlength="160"></div><div class="grid"><div class="field"><label>تعريفة الأفراد</label><textarea id="tariffIndividuals" rows="7" placeholder="اكتب تعريفة الأفراد بالتفصيل، كل معلومة في سطر مستقل."></textarea></div><div class="field"><label>تعريفة الشركات</label><textarea id="tariffCompanies" rows="7" placeholder="اكتب تعريفة الشركات بالتفصيل، كل معلومة في سطر مستقل."></textarea></div></div><small class="muted">افصل بيانات الأفراد عن الشركات لتكون نتائج البحث أوضح وأكثر دقة.</small><div class="actions"><button class="btn teal" type="submit">حفظ التعريفة</button><button class="btn" type="button" id="tariffCancel">مسح الحقول</button></div><div id="tariffMessage" class="statusline"></div></form><div class="hint">لا تدخل بيانات سرية للعملاء. أدخل التعريفة المعتمدة فقط، وحدد سنة التعريفة بدقة.</div></div>
+  <div class="panel admin-only" id="tariffAdminPanel"><h2>إدارة التعريفات</h2><form id="tariffForm"><input type="hidden" id="tariffId"><div class="field"><label>اسم الخدمة *</label><input id="tariffName" required maxlength="160"></div><div class="field"><label>اسم الخدمة بالإنجليزية (اختياري)</label><input id="tariffNameEn" maxlength="160" dir="ltr" lang="en" autocapitalize="words" placeholder="Service name in English" style="text-align:left"></div><div class="grid"><div class="field"><label>تعريفة الأفراد</label><textarea id="tariffIndividuals" rows="7" placeholder="اكتب تعريفة الأفراد بالتفصيل، كل معلومة في سطر مستقل."></textarea></div><div class="field"><label>تعريفة الشركات</label><textarea id="tariffCompanies" rows="7" placeholder="اكتب تعريفة الشركات بالتفصيل، كل معلومة في سطر مستقل."></textarea></div></div><small class="muted">افصل بيانات الأفراد عن الشركات لتكون نتائج البحث أوضح وأكثر دقة.</small><div class="actions"><button class="btn teal" type="submit">حفظ التعريفة</button><button class="btn" type="button" id="tariffCancel">مسح الحقول</button></div><div id="tariffMessage" class="statusline"></div></form><div class="hint">لا تدخل بيانات سرية للعملاء. أدخل التعريفة المعتمدة فقط، وحدد سنة التعريفة بدقة.</div></div>
  </section>
  <section id="page-profile" class="hidden"><div class="panel"><h2>بياناتي</h2><div id="myProfile"></div></div><div class="panel"><h2>تغيير كلمة المرور</h2><form id="passwordChangeForm"><div class="grid"><div class="field"><label>كلمة المرور الحالية</label><input id="currentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div></div><button class="btn teal" type="submit">حفظ كلمة المرور الجديدة</button><div id="passwordChangeMessage" class="statusline"></div></form></div><div class="panel"><h2>طلباتي السابقة</h2><div id="myRequests"></div></div></section>
  <section id="page-newrequest" class="hidden"><div class="panel"><h2>تقديم طلب إجازة</h2><form id="requestForm" class="rq-form"><div class="field"><label>نوع الإجازة</label><select id="requestType"></select></div><div class="field"><label>اختر التاريخ من الجدول</label><div class="rq-cal" id="requestCal"></div><div class="rq-sum" id="requestSummary"></div></div><input id="requestFrom" type="hidden"><input id="requestTo" type="hidden"><div class="field"><label>ملاحظات خاصة للمسؤول (اختياري)</label><textarea id="requestNote"></textarea></div><button class="btn teal rq-send">إرسال الطلب</button></form><div id="requestMessage" class="statusline"></div></div></section>
@@ -1212,14 +1220,14 @@ function renderTariffs(){
  const rows=state.tariffs.filter(t=>{
   if(!tariffIsActive(t))return false;
   if(!terms.length)return true;
-  const rates=getTariffRates(t),hay=normalizeTariffText([t.name,rates.individuals,rates.companies].join(' '));
+  const rates=getTariffRates(t),hay=normalizeTariffText([t.name,t.nameEn,rates.individuals,rates.companies].join(' '));
   return terms.some(term=>hay.includes(term));
  }).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar',{numeric:true}));
  const countTxt=terms.length?`${rows.length} ${rows.length===1?'تعريفة مطابقة':'تعريفات مطابقة'}`:`${rows.length} ${rows.length===1?'تعريفة':'تعريفات'} بالترتيب الأبجدي`;
  $('tariffResults').innerHTML=rows.length?`<div class="tf-count">${countTxt}</div>`+rows.map(t=>{
   const rates=getTariffRates(t),individuals=rates.individuals,companies=rates.companies;
   const box=(cls,label,value)=>value?`<section class="tfc-box ${cls}"><div class="tfc-label">${label}</div><div class="tfc-text">${tfHighlight(value,terms,'tfc-mark-soft').replace(/\r?\n/g,'<br>')}</div></section>`:'';
-  return `<article class="tfc"><header class="tfc-name">${tfHighlight(t.name||'خدمة بدون اسم',terms,'tfc-mark')}</header><div class="tfc-body">${box('ind','تعريفة الأفراد',individuals)}${box('com','تعريفة الشركات',companies)}${!individuals&&!companies?'<div class="tfc-text">لم يتم إدخال تفاصيل التعريفة بعد.</div>':''}</div>${admin?`<div class="tf-mini-actions tfc-actions"><button class="btn" type="button" data-tariff-edit="${t.id}">تعديل</button><button class="btn red" type="button" data-tariff-remove="${t.id}">حذف نهائي</button></div>`:''}</article>`
+  return `<article class="tfc"><header class="tfc-name"><span class="tfc-name-ar">${tfHighlight(t.name||'خدمة بدون اسم',terms,'tfc-mark')}</span>${t.nameEn?`<span class="tfc-name-en" dir="ltr" lang="en">${tfHighlight(t.nameEn,terms,'tfc-mark')}</span>`:''}</header><div class="tfc-body">${box('ind','تعريفة الأفراد',individuals)}${box('com','تعريفة الشركات',companies)}${!individuals&&!companies?'<div class="tfc-text">لم يتم إدخال تفاصيل التعريفة بعد.</div>':''}</div>${admin?`<div class="tf-mini-actions tfc-actions"><button class="btn" type="button" data-tariff-edit="${t.id}">تعديل</button><button class="btn red" type="button" data-tariff-remove="${t.id}">حذف نهائي</button></div>`:''}</article>`
  }).join(''):`<div class="tf-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 8.5l5 5M13.5 8.5l-5 5"/></svg><div>${terms.length?'لا توجد نتائج مطابقة، جرّب كلمة أخرى':'لا توجد تعريفات مضافة بعد'}</div></div>`;
  const form=$('tariffForm');if(form&&!form.dataset.bound){form.dataset.bound='1';form.onsubmit=saveTariff;$('tariffCancel').onclick=()=>resetTariffForm()}
  if(!window.__tariffSearchBound){window.__tariffSearchBound=true;$('tariffSearchBtn').onclick=()=>renderTariffs();$('tariffSearchClear').onclick=()=>{search.value='';renderTariffs()};search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderTariffs()}});search.addEventListener('input',renderTariffs);$('tariffResults').addEventListener('click',async e=>{const eb=e.target.closest('[data-tariff-edit]'),rb=e.target.closest('[data-tariff-remove]');if(eb&&isAdmin())editTariff(eb.dataset.tariffEdit);if(rb&&isAdmin())await permanentlyDeleteTariff(rb.dataset.tariffRemove)})}
@@ -1230,6 +1238,7 @@ function editTariff(id){
  const rates=getTariffRates(t);
  $('tariffId').value=t.id||'';
  $('tariffName').value=t.name||'';
+ $('tariffNameEn').value=t.nameEn||'';
  $('tariffIndividuals').value=rates.individuals;
  $('tariffCompanies').value=rates.companies;
  $('tariffForm').scrollIntoView({behavior:'smooth',block:'start'})
@@ -1240,6 +1249,7 @@ async function saveTariff(e){
  if(!name){$('tariffMessage').textContent='أدخل اسم الخدمة.';return}
  const data={
   name,
+  nameEn:$('tariffNameEn').value.trim(),
   individualsRate:$('tariffIndividuals').value.trim(),
   companiesRate:$('tariffCompanies').value.trim(),
   active:true,
