@@ -936,20 +936,22 @@ body.auth-mode>main{padding:18px 12px!important}
 .tf-empty{margin:26px 0 10px;text-align:center;color:#7a8d99;font-size:13px;line-height:1.8}
 .tf-empty svg{width:44px;height:44px;fill:none;stroke:#a9bcc6;stroke-width:1.6;stroke-linecap:round;display:block;margin:0 auto 8px}
 
-/* V72 tariff cards: name bar + blue individuals box + green companies box */
-.tfc{margin:12px 0;background:#fff;border:1px solid #dbe6ec;border-radius:18px;box-shadow:0 4px 14px rgba(30,70,90,.10);overflow:hidden}
-.tfc-name{padding:11px 14px;background:linear-gradient(135deg,#fff4d9,#ffe9b8);color:#4d3100;font-size:16.5px;font-weight:800;line-height:1.6;border-bottom:1px solid #f1d99a;overflow-wrap:anywhere}
-.tfc-body{display:grid;grid-template-columns:1fr;gap:10px;padding:12px}
-.tfc-box{border-radius:14px;padding:11px 13px;border:1px solid transparent;box-shadow:0 2px 6px rgba(30,70,90,.07)}
+/* V73 tariff cards (compact): name bar + blue individuals box + green companies box */
+.tfc{margin:8px 0;background:#fff;border:1px solid #dbe6ec;border-radius:14px;box-shadow:0 2px 8px rgba(30,70,90,.09);overflow:hidden}
+.tfc-name{padding:7px 11px;background:linear-gradient(135deg,#fff4d9,#ffe9b8);color:#4d3100;font-size:14px;font-weight:800;line-height:1.45;border-bottom:1px solid #f1d99a;overflow-wrap:anywhere}
+.tfc-body{display:grid;grid-template-columns:1fr;gap:6px;padding:8px}
+.tfc-box{border-radius:10px;padding:6px 10px 7px;border:1px solid transparent}
 .tfc-box.ind{background:#e7f1ff;border-color:#bfd9f7}
 .tfc-box.com{background:#e5f6eb;border-color:#b8e1c6}
-.tfc-label{display:inline-block;margin-bottom:6px;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.75)}
+.tfc-label{display:inline-block;margin-bottom:2px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.7;background:rgba(255,255,255,.75)}
 .tfc-box.ind .tfc-label{color:#1b5da6}
 .tfc-box.com .tfc-label{color:#18733f}
-.tfc-text{font-size:15px;line-height:2;color:#26323d;overflow-wrap:anywhere}
-.tfc-actions{padding:0 12px 12px;margin-top:0}
-.tfc-mark{background:#ffd54a;color:#3b2800;border-radius:6px;padding:0 4px;box-shadow:0 0 0 2px rgba(255,213,74,.45)}
-.tfc-mark-soft{background:#fff1a6;color:inherit;border-radius:4px;padding:0 2px}
+.tfc-text{font-size:13px;line-height:1.7;color:#26323d;overflow-wrap:anywhere}
+.tfc-actions{padding:0 8px 8px;margin-top:0}
+.tfc-actions .btn{padding:3px 11px;min-height:0;font-size:11.5px}
+.tfc-mark{background:#ffd54a;color:#3b2800;border-radius:5px;padding:0 3px;box-shadow:0 0 0 2px rgba(255,213,74,.45)}
+.tfc-mark-soft{background:#fff1a6;color:inherit;border-radius:3px;padding:0 1px}
+.tf-count{margin:10px 2px 0;font-size:11.5px}
 @media(min-width:720px){.tfc-body{grid-template-columns:1fr 1fr}}
 </style>
 </head>
