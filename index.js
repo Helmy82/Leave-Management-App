@@ -6,32 +6,57 @@ admin.initializeApp();
 const ADMIN_UID = '7F8O3GEfg7dBRURVILlCFWLNPLB2';
 
 exports.adminResetEmployeePassword = functions.https.onCall(async (data, context) => {
-  if (!context.auth || context.auth.uid !== ADMIN_UID) {
-    throw new functions.https.HttpsError('permission-denied', 'مدير النظام فقط يمكنه إعادة تعيين كلمة المرور.');
+  let stage = 'authorization';
+  try {
+    if (!context.auth || context.auth.uid !== ADMIN_UID) {
+      throw new functions.https.HttpsError('permission-denied', 'مدير النظام فقط يمكنه إعادة تعيين كلمة المرور.');
+    }
+    const employeeId = String(data && data.employeeId || '').trim();
+    if (!employeeId || employeeId.length > 128) {
+      throw new functions.https.HttpsError('invalid-argument', 'معرّف الموظف غير صحيح.');
+    }
+    stage = 'read-employee';
+    const staffSnap = await admin.firestore().collection('staff').doc(employeeId).get();
+    if (!staffSnap.exists || staffSnap.data().status === 'غير نشط') {
+      throw new functions.https.HttpsError('not-found', 'الموظف غير موجود أو موقوف.');
+    }
+    stage = 'find-login-account';
+    const users = await admin.firestore().collection('users').where('employeeId', '==', employeeId).limit(2).get();
+    if (users.size !== 1) {
+      throw new functions.https.HttpsError('failed-precondition', users.empty ? 'لا يوجد حساب دخول مرتبط بهذا الموظف.' : 'يوجد أكثر من حساب مرتبط بالسجل؛ أصلح التكرار أولًا.');
+    }
+    const userDoc = users.docs[0];
+    const uid = userDoc.id;
+    // Build a strong temporary password that always contains upper, lower, digit and symbol.
+    const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnopqrstuvwxyz', '23456789', '!@#$%'];
+    const all = sets.join('');
+    const chars = sets.map(set => set[crypto.randomInt(set.length)]);
+    while (chars.length < 16) chars.push(all[crypto.randomInt(all.length)]);
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = crypto.randomInt(i + 1);
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    const temporaryPassword = chars.join('');
+    stage = 'update-auth-password';
+    await admin.auth().updateUser(uid, { password: temporaryPassword });
+    stage = 'mark-must-change';
+    await userDoc.ref.set({ mustChangePassword: true, passwordResetAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    return { temporaryPassword };
+  } catch (err) {
+    if (err instanceof functions.https.HttpsError) throw err;
+    const code = String(err && err.code || '');
+    console.error('adminResetEmployeePassword failed', { stage, code, message: err && err.message });
+    if (code === 'auth/user-not-found') {
+      throw new functions.https.HttpsError('failed-precondition', 'حساب الدخول مسجل في قاعدة البيانات لكنه غير موجود في Firebase Authentication (ربما حُذف). يلزم إنشاء الحساب من جديد بكود تفعيل.');
+    }
+    if (code === 'auth/invalid-password' || code === 'auth/password-does-not-meet-requirements') {
+      throw new functions.https.HttpsError('failed-precondition', 'سياسة كلمات المرور في Firebase رفضت كلمة المرور المؤقتة. راجع إعدادات سياسة كلمات المرور في Authentication.');
+    }
+    if (code === 'permission-denied' || code === 'auth/insufficient-permission' || /permission|iam/i.test(String(err && err.message))) {
+      throw new functions.https.HttpsError('permission-denied', 'حساب الخدمة الخاص بالدالة لا يملك صلاحية تعديل مستخدمي Authentication. راجع صلاحيات IAM.');
+    }
+    throw new functions.https.HttpsError('internal', 'فشل إعادة التعيين في مرحلة (' + stage + ') — ' + (code || (err && err.message) || 'خطأ غير معروف'));
   }
-  const employeeId = String(data && data.employeeId || '').trim();
-  if (!employeeId || employeeId.length > 128) {
-    throw new functions.https.HttpsError('invalid-argument', 'معرّف الموظف غير صحيح.');
-  }
-  const staffSnap = await admin.firestore().collection('staff').doc(employeeId).get();
-  if (!staffSnap.exists || staffSnap.data().status === 'غير نشط') {
-    throw new functions.https.HttpsError('not-found', 'الموظف غير موجود أو موقوف.');
-  }
-  const users = await admin.firestore().collection('users').where('employeeId', '==', employeeId).limit(2).get();
-  if (users.size !== 1) {
-    throw new functions.https.HttpsError('failed-precondition', users.empty ? 'لا يوجد حساب دخول مرتبط بهذا الموظف.' : 'يوجد أكثر من حساب مرتبط بالسجل؛ أصلح التكرار أولًا.');
-  }
-  const userDoc = users.docs[0];
-  const uid = userDoc.id;
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
-  const random = crypto.randomBytes(24);
-  let temporaryPassword = '';
-  for (let i = 0; i < 18; i++) temporaryPassword += alphabet[random[i] % alphabet.length];
-  // Ensure the temporary credential satisfies common Firebase password requirements.
-  temporaryPassword = 'A7!' + temporaryPassword.slice(3);
-  await admin.auth().updateUser(uid, { password: temporaryPassword });
-  await userDoc.ref.set({ mustChangePassword: true, passwordResetAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
-  return { temporaryPassword };
 });
 
 exports.adminDeleteEmployeeAndLeaves = functions.runWith({ timeoutSeconds: 120, memory: '512MB' }).https.onCall(async (data, context) => {
